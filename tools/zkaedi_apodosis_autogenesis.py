@@ -149,9 +149,11 @@ printf '{"compiler":"gcc-wsl","uname_m":"%s","build_1_sha256":"%s","build_2_sha2
         b1, b2 = Path(td1) / "kern", Path(td2) / "kern"
         c1.write_text(_DETERMINISTIC_C99_SRC, encoding="utf-8")
         c2.write_text(_DETERMINISTIC_C99_SRC, encoding="utf-8")
-        link_flags = ["-lm", "-Wl,-no_uuid"] if sys.platform == "darwin" else ["-lm"]
-        subprocess.check_call([cc, "-O2", "-fno-fast-math", str(c1), "-o", str(b1), *link_flags])
-        subprocess.check_call([cc, "-O2", "-fno-fast-math", str(c2), "-o", str(b2), *link_flags])
+        link_flags = ["-lm"]
+        env_cc = dict(os.environ)
+        env_cc["ZERO_AR_DATE"] = "1"
+        subprocess.check_call([cc, "-O2", "-fno-fast-math", str(c1), "-o", str(b1), *link_flags], env=env_cc)
+        subprocess.check_call([cc, "-O2", "-fno-fast-math", str(c2), "-o", str(b2), *link_flags], env=env_cc)
         o1 = subprocess.check_output([str(b1)], text=True).strip()
         o2 = subprocess.check_output([str(b2)], text=True).strip()
         s1 = _sha256_bytes(b1.read_bytes())
