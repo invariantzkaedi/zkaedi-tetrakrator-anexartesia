@@ -1,0 +1,22 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-SBOM-V10-1",
+  "generated_at": "2026-12-04T07:32:02Z",
+  "python_version": "3.15.2",
+  "hardened_modules": [
+    "tools/zkaedi_tetrakrator_receipts.py",
+    "tools/zkaedi_tetrakrator_numerical.py",
+    "tools/zkaedi_tetrakrator_api.py",
+    "tools/zkaedi_tetrakrator_snapshot.py",
+    "tools/zkaedi_tetrakrator_fuzzer.py",
+    "tools/zkaedi_tetrakrator_mcp.py",
+    "tools/zkaedi_quad_dml_worker.py",
+    "tools/zkaedi_quad_silicon_engine.py",
+    "tools/zkaedi_tetrakrator_v10_1_campaigns.py",
+    "tools/zkaedi_tetrakrator_v10_1_seal.py",
+    "tools/TETRAKRATOR_V10_1_VERIFY.py",
+    "tools/TETRAKRATOR_V10_1_EXTERNAL_AUDITOR.py",
+    "tools/TETRAKRATOR_VERIFY.py"
+  ],
+  "zero_external_crypto_deps": true,
+  "durable_replay_backend": "stdlib sqlite3 (WAL)"
+}

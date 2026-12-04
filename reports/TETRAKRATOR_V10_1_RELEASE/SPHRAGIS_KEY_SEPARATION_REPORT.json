@@ -1,0 +1,22 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-SPHRAGIS-KEY-SEPARATION-V10-1",
+  "generated_at": "2026-12-04T07:24:02Z",
+  "passed": true,
+  "authorities": {
+    "release_key_id": "d2157ee73ce960ea",
+    "runtime_active_key_id": "3778480be49a579c",
+    "ephemeral_probe_key_id": "43dd3f65c2e84265",
+    "distinct_authorities_count": 3
+  },
+  "checks": {
+    "distinct_three_authorities": true,
+    "builder_blocked_release_receipt": true,
+    "verifier_blocked_release_key": true,
+    "rotated_key_still_verifies_prior_receipt": true,
+    "rotated_new_key_verifies": true,
+    "revoked_key_immediately_rejected": true,
+    "post_revocation_replacement_key_verifies": true,
+    "ephemeral_test_authority_ok": true
+  },
+  "elapsed_s": 0.054
+}

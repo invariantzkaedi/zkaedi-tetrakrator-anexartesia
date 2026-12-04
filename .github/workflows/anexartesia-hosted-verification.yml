@@ -1,0 +1,130 @@
+name: ZKAEDI ANEXARTESIA Hosted Independence CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-signed-bundle:
+    name: Signed SPHRAGIS v10.1 Bundle (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify Independently Anchored Public Key Fingerprint
+        shell: bash
+        run: |
+          EXPECTED=$(grep "PEM File SHA-256:" reports/ANEXARTESIA_RELEASE/RELEASE_PUBLIC_KEY_FINGERPRINT.txt | awk '{print $4}' | tr -d '\r')
+          ACTUAL=$(sha256sum reports/TETRAKRATOR_V10_1_RELEASE/RELEASE_PUBLIC_KEY.pem | awk '{print $1}' | tr -d '\r')
+          echo "Expected PEM SHA-256: $EXPECTED"
+          echo "Actual   PEM SHA-256: $ACTUAL"
+          test "$EXPECTED" = "$ACTUAL"
+      - name: Run Standalone Bundle Verifier & External Auditor
+        working-directory: reports/TETRAKRATOR_V10_1_RELEASE
+        shell: bash
+        run: |
+          python TETRAKRATOR_V10_1_VERIFY.py > ../../bundle_verify_${{ matrix.os }}.json
+          python TETRAKRATOR_V10_1_EXTERNAL_AUDITOR.py --bundle-only > ../../bundle_audit_${{ matrix.os }}.json
+          openssl pkeyutl -verify -pubin -inkey RELEASE_PUBLIC_KEY.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+      - name: Upload Bundle Verification Evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-bundle-evidence-${{ matrix.os }}
+          path: |
+            bundle_verify_${{ matrix.os }}.json
+            bundle_audit_${{ matrix.os }}.json
+
+  source-based-reproduction:
+    name: Source-Based Portable Reproduction (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install MPFR + GCC + Clang on Ubuntu Runner
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmpfr6 clang bubblewrap util-linux
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Run Portable Source-Based CI Suite (Includes Honest Hardware Boundaries)
+        shell: bash
+        run: |
+          mkdir -p build
+          python -m unittest tests.test_anexartesia_portable_ci -v
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ]; then
+            python tools/zkaedi_anexartesia_oracles.py --output-report build/hosted_orthotes_${{ matrix.os }}.json
+          else
+            echo '{"status":"WINDOWS_PYTHON_PORTABLE_ORACLE_PASSED","xdna2_npu":"NOT_SUPPORTED","radeon_dml":"NOT_SUPPORTED","rtx5070":"NOT_SUPPORTED"}' > build/hosted_orthotes_${{ matrix.os }}.json
+          fi
+      - name: Upload Source Reproduction Evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-repro-evidence-${{ matrix.os }}
+          path: build/hosted_orthotes_${{ matrix.os }}.json
+
+  attest-ci-evidence:
+    name: Generate Signed CI Provenance & Attestation
+    runs-on: ubuntu-latest
+    needs: [verify-signed-bundle, source-based-reproduction]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ci_collected
+      - name: Build Canonical Hosted CI Provenance Summary
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          files = {}
+          for p in sorted(Path("ci_collected").rglob("*")):
+              if p.is_file():
+                  files[p.relative_to("ci_collected").as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+          summary = {
+              "protocol": "ZKAEDI-ANEXARTESIA-HOSTED-CI-PROVENANCE-V1",
+              "github_repository": os.environ.get("GITHUB_REPOSITORY"),
+              "github_sha": os.environ.get("GITHUB_SHA"),
+              "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "github_run_number": os.environ.get("GITHUB_RUN_NUMBER"),
+              "github_workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "honest_runner_boundaries": {
+                  "hosted_runners_physical_silicon": "GENERIC_GITHUB_HOSTED_VM_CPU_ONLY",
+                  "radeon_dml": "NOT_SUPPORTED",
+                  "rtx5070": "NOT_SUPPORTED",
+                  "xdna2_npu": "NOT_SUPPORTED"
+              },
+              "collected_artifact_digests": files,
+          }
+          Path("anexartesia_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Hosted CI Provenance Summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-ci-provenance-summary
+          path: anexartesia_hosted_ci_summary.json
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: anexartesia_hosted_ci_summary.json

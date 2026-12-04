@@ -1,0 +1,96 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-V10-1-SPHRAGIS-RELEASE",
+  "codename": "SPHRAGIS",
+  "generated_at": "2026-12-04T07:32:04Z",
+  "overall_status": "LOCAL_PASS",
+  "local_checklist_passed": "13/13",
+  "hosted_ci_status": "PENDING_GITHUB_ACTIONS_EXECUTION",
+  "external_certification": "PENDING_OFF_HOST_REPRODUCTION",
+  "repo_source_sha256": "e8486ac62c1d4c21eba6859b41b2169af6df40e6fde329dafaa5b0277e74accc",
+  "v10_0_genesis_anchor_sha256": "f2c2db26c71dc8bc991c6cafb11eadcd23cd713a491f4ec90a726d6151b0fe0e",
+  "release_public_key_id": "d2157ee73ce960ea",
+  "runtime_active_key_id": "3778480be49a579c",
+  "stop_gate": {
+    "files_scanned": 159,
+    "violation_count": 0
+  },
+  "honest_hardware_boundaries": {
+    "xdna2_vitisai_ep": "NOT_SUPPORTED",
+    "xdna2_physical_xrt": "SUPPORTED",
+    "cpu_radeon_energy": "TELEMETRY_UNAVAILABLE",
+    "rtx5070_energy": "MEASURED_NVIDIA_SMI",
+    "attestation_boundary": "RUNTIME_OBSERVED_AND_CRYPTOGRAPHIC_SIGNATURE_ONLY_NOT_HARDWARE_ATTESTATION"
+  },
+  "release_authorization_checklist_14": [
+    {
+      "id": 1,
+      "title": "Release and runtime keys separated",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "title": "Zero private keys in exported snapshots",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "title": "Backend attribution independently checked",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "title": "Numerical contracts verified per operation",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "title": "Capture-time snapshot attacks rejected",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "title": "Durable replay protection verified",
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "title": "Authenticated semantic mutations rejected",
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "title": "Distinct-content concurrency championship passed",
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "title": "6/6 MCP tools tested over stdio",
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "title": "30/30 EXOUSIA endpoints passed",
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "title": "30/30 NEMESIS suites passed",
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "title": "All mandatory legacy regression gates passed",
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "title": "Independent verifier and OpenSSL checks passed",
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "title": "Hosted Windows and Linux CI reproduced",
+      "status": "PENDING_GITHUB_ACTIONS_EXECUTION"
+    }
+  ]
+}

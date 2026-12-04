@@ -1,0 +1,60 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-V10-1-PREREGISTRATION",
+  "generated_at": "2026-12-04T07:15:36Z",
+  "release_codename": "SPHRAGIS",
+  "v10_0_genesis_freeze_sha256": "a3ce2db9eaf6201603dcd83b7ffb3526609db7fc746e8b3064bc6eb09e7bd1f8",
+  "championship_thresholds": {
+    "SPHRAGIS_I": {
+      "distinct_authorities": 3,
+      "rotation_and_revocation_verified": true,
+      "exported_private_keys_max": 0,
+      "subprocess_privkey_env_vars_max": 0
+    },
+    "ALETHEIA_I": {
+      "spoof_attempts_min": 10000,
+      "false_attributions_max": 0,
+      "ort_placement_profile_verified": true
+    },
+    "ORTHOTES_I": {
+      "differential_cases_min": 100000,
+      "false_verification_claims_max": 0,
+      "exact_int64_arbitrary_precision": true,
+      "five_status_taxonomy": [
+        "VERIFIED_NATIVE",
+        "VERIFIED_FALLBACK",
+        "NOT_SUPPORTED",
+        "NOT_TESTED",
+        "FAILED"
+      ]
+    },
+    "AKINESIA_II": {
+      "capture_adversarial_trials_min": 10000,
+      "accepted_corrupted_snapshots_max": 0,
+      "isolated_subprocess_public_key_only": true
+    },
+    "MNEMOSYNE_I": {
+      "replay_rejections_min": 100000,
+      "cross_restart_persistence": true,
+      "stateless_verify_separated_from_consume": true
+    },
+    "ANTIMARTYRIA_I": {
+      "clean_baseline_required": true,
+      "authenticated_semantic_mutations_min": 12,
+      "exact_predicate_assertions": true
+    },
+    "SYNCHRONIA_II": {
+      "processes": 16,
+      "competing_writes_min": 100000,
+      "torn_or_corrupted_artifacts_max": 0,
+      "deadlocks_max": 0
+    },
+    "DIALEKTOS_I": {
+      "mcp_tools_with_schema": 6,
+      "stdio_subprocess_lifecycle": true,
+      "negative_controls_verified": true
+    }
+  },
+  "checklist_items_total": 14,
+  "local_checklist_required": 13,
+  "hosted_ci_item_policy": "PENDING_GITHUB_ACTIONS_EXECUTION"
+}

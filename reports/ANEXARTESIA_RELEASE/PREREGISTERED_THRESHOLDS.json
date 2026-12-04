@@ -1,0 +1,81 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-PREREGISTRATION",
+  "generated_at": "2026-12-04T07:50:18Z",
+  "v10_1_genesis_freeze_sha256": "84f345f22c7840695de3e1c455534e69cafc74d9e3da624476c7a155776b028a",
+  "release_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "target_github_repo": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "target_visibility": "PUBLIC",
+  "championships_12": {
+    "ARCHETYPE": {
+      "frozen_v10_0_files_intact": 30,
+      "frozen_v10_1_files_intact": 24
+    },
+    "SPHRAGIS_II": {
+      "export_private_keys_max": 0,
+      "hardcoded_personal_paths_max": 0,
+      "pinned_fingerprint_required": true
+    },
+    "CHRONOS": {
+      "rollback_downgrade_attacks_min": 10000,
+      "rejected_pct": 100.0,
+      "five_key_states": [
+        "ACTIVE",
+        "RETIRED",
+        "REVOKED",
+        "COMPROMISED",
+        "UNKNOWN"
+      ]
+    },
+    "SYNCHRONIA_III": {
+      "processes": 16,
+      "distinct_writes_min": 100000,
+      "dedup_trials_min": 25000,
+      "torn_or_corrupted_max": 0,
+      "deadlocks_max": 0
+    },
+    "ALETHEIA_II": {
+      "live_http_spoof_requests_min": 10000,
+      "http_400_rejected_min": 10000,
+      "false_attributions_max": 0,
+      "post_attack_liveness_200": true
+    },
+    "ORTHOTES_II": {
+      "mpfr_differential_cases_min": 1000000,
+      "mpfr_mismatches_max": 0,
+      "compilers_tested": [
+        "gcc",
+        "clang_if_available",
+        "zcc_if_available"
+      ]
+    },
+    "TARTARUS": {
+      "linux_bwrap_prlimit_nc_all_caught": true,
+      "windows_job_object_nc_all_caught": true
+    },
+    "MNEMOSYNE_II": {
+      "crash_recovery_trials_min": 10000,
+      "duplicate_committed_effects_max": 0
+    },
+    "METRON_III": {
+      "randomized_ab_trials_min": 300,
+      "warmup_separated": true,
+      "report_95_ci": true,
+      "withdraw_v10_1_45pct_claim": true
+    },
+    "POLYGLOTTA": {
+      "local_windows_pass": true,
+      "local_wsl_linux_pass": true,
+      "note": "WSL_NOT_SEPARATE_PHYSICAL_MACHINE"
+    },
+    "AMPHIMARTYRIA": {
+      "hosted_windows_ci_pass": true,
+      "hosted_ubuntu_ci_pass": true,
+      "genuine_run_id_and_logs_bound": true
+    },
+    "ANEXARTESIA": {
+      "off_host_second_physical_machine": "HONEST_STATUS_PENDING_OR_PASS",
+      "third_party_audit": "HONEST_STATUS_PENDING_OR_PASS"
+    }
+  },
+  "tracker_items_total": 17
+}

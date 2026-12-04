@@ -1,0 +1,161 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-METRON-SECURITY-OVERHEAD-V10-1",
+  "generated_at": "2026-12-04T07:29:41Z",
+  "passed": true,
+  "v10_0_baseline": {
+    "v10_0_mean_sign_plus_verify_ms": 4.0309,
+    "v10_0_backends": {
+      "zen5_python_fp64": {
+        "latency": {
+          "p50_ms": 314.8289,
+          "p95_ms": 758.5788,
+          "p99_ms": 758.5788,
+          "mean_ms": 469.8286
+        },
+        "throughput_qps": 136.22,
+        "energy_telemetry_status": "TELEMETRY_UNAVAILABLE",
+        "energy_joules_measured": null
+      },
+      "zcc_wasm32_route_64q": {
+        "latency": {
+          "p50_ms": 19.9599,
+          "p95_ms": 23.5615,
+          "p99_ms": 23.5615,
+          "mean_ms": 31.3021
+        },
+        "energy_telemetry_status": "TELEMETRY_UNAVAILABLE",
+        "energy_joules_measured": null
+      },
+      "zen5_cpu_ort": {
+        "cold_startup_ms": 296.971,
+        "cold_load_ms": 10.881,
+        "warm_load_ms": 0.0711,
+        "active_providers": [
+          "CPUExecutionProvider"
+        ],
+        "iterations": 25,
+        "queries_per_iter": 64,
+        "total_queries": 1600,
+        "wall_latency": {
+          "p50_ms": 16.1038,
+          "p95_ms": 20.0698,
+          "p99_ms": 21.1333,
+          "mean_ms": 16.899
+        },
+        "kernel_latency": {
+          "p50_ms": 0.1695,
+          "p95_ms": 0.256,
+          "p99_ms": 0.29,
+          "mean_ms": 0.1927
+        },
+        "transfer_overhead_mean_ms": 16.7063,
+        "throughput_qps": 3787.2,
+        "peak_host_ram_mib": 0.434,
+        "peak_vram_mib": null,
+        "energy_joules_measured": null,
+        "joules_per_1k_queries": null,
+        "energy_telemetry_status": "TELEMETRY_UNAVAILABLE",
+        "max_abs_diff_vs_fp64": 2.692e-08
+      },
+      "radeon_dml1": {
+        "cold_startup_ms": 208.48,
+        "cold_load_ms": 99.604,
+        "warm_load_ms": 0.0078,
+        "active_providers": [
+          "DmlExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "iterations": 30,
+        "queries_per_iter": 64,
+        "total_queries": 1920,
+        "wall_latency": {
+          "p50_ms": 15.8459,
+          "p95_ms": 18.1821,
+          "p99_ms": 18.3267,
+          "mean_ms": 16.0028
+        },
+        "kernel_latency": {
+          "p50_ms": 0.938,
+          "p95_ms": 1.1978,
+          "p99_ms": 1.2168,
+          "mean_ms": 1.0036
+        },
+        "transfer_overhead_mean_ms": 14.9992,
+        "throughput_qps": 3999.3,
+        "peak_host_ram_mib": 0.434,
+        "peak_vram_mib": null,
+        "energy_joules_measured": null,
+        "joules_per_1k_queries": null,
+        "energy_telemetry_status": "TELEMETRY_UNAVAILABLE",
+        "max_abs_diff_vs_fp64": 2.692e-08
+      },
+      "rtx5070_dml0": {
+        "cold_startup_ms": 214.456,
+        "cold_load_ms": 255.865,
+        "warm_load_ms": 0.0078,
+        "active_providers": [
+          "DmlExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "iterations": 30,
+        "queries_per_iter": 64,
+        "total_queries": 1920,
+        "wall_latency": {
+          "p50_ms": 15.7129,
+          "p95_ms": 18.3686,
+          "p99_ms": 18.4368,
+          "mean_ms": 15.9121
+        },
+        "kernel_latency": {
+          "p50_ms": 1.1728,
+          "p95_ms": 1.4841,
+          "p99_ms": 1.6007,
+          "mean_ms": 1.3027
+        },
+        "transfer_overhead_mean_ms": 14.6094,
+        "throughput_qps": 4022.11,
+        "peak_host_ram_mib": 0.433,
+        "peak_vram_mib": 4252.0,
+        "energy_joules_measured": 9.369,
+        "joules_per_1k_queries": 4.88,
+        "energy_telemetry_status": "MEASURED_NVIDIA_SMI",
+        "max_abs_diff_vs_fp64": 2.692e-08
+      }
+    }
+  },
+  "v10_1_security_benchmarks": {
+    "ed25519_sign": {
+      "samples": 100,
+      "mean_ms": 3.8223,
+      "p50_ms": 3.7227,
+      "p95_ms": 4.9247
+    },
+    "ed25519_stateless_verify": {
+      "samples": 100,
+      "mean_ms": 3.9619,
+      "p50_ms": 3.8991,
+      "p95_ms": 5.1466
+    },
+    "ed25519_sign_plus_verify_mean_ms": 7.7842,
+    "sqlite_wal_fresh_consume_incl_verify": {
+      "samples": 100,
+      "mean_ms": 10.0721,
+      "p50_ms": 9.8932,
+      "p95_ms": 12.409
+    },
+    "sqlite_wal_replay_reject_incl_verify": {
+      "samples": 100,
+      "mean_ms": 7.0609,
+      "p50_ms": 6.9443,
+      "p95_ms": 8.9042
+    },
+    "orthotes_exact_int64_check": {
+      "samples": 100,
+      "mean_ms": 0.0215,
+      "p50_ms": 0.0208,
+      "p95_ms": 0.0258
+    },
+    "signing_plus_verify_delta_vs_v10_0_ms": 3.7533
+  },
+  "kairos_scheduler_thermal_constraint_preserved": true
+}

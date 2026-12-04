@@ -1,0 +1,14 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-MNEMOSYNE-I-V10-1",
+  "generated_at": "2026-12-04T07:25:57Z",
+  "passed": true,
+  "stateless_verify_repeatable_3x": true,
+  "initial_consumes_succeeded": 500,
+  "expired_receipt_rejected": true,
+  "replay_attempts_tested": 100000,
+  "replay_attempts_rejected": 100000,
+  "replay_false_accepts": 0,
+  "cross_restart_subprocess_rejected": true,
+  "storage_engine": "SQLite WAL (PRAGMA journal_mode=WAL, synchronous=FULL)",
+  "elapsed_s": 111.764
+}

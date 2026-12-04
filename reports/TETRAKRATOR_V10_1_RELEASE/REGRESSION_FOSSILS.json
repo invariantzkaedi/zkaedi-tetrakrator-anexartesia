@@ -1,0 +1,69 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-REGRESSION-FOSSILS-V10-1",
+  "generated_at": "2026-12-04T07:27:10Z",
+  "confirmed_defects_closed": [
+    {
+      "id": "DEFECT-1-SPHRAGIS-KEY-EXPOSURE",
+      "severity": "CRITICAL",
+      "root_cause": "v10.0 reused single build/tetrakrator_v10_ed25519_private.key across sealing and runtime and copied *.key/.sphragis_key into snapshots.",
+      "fix_module": "tools/zkaedi_tetrakrator_receipts.py + tools/zkaedi_tetrakrator_snapshot.py",
+      "campaign": "SPHRAGIS_I"
+    },
+    {
+      "id": "DEFECT-2-ALETHEIA-BACKEND-SPOOF",
+      "severity": "CRITICAL",
+      "root_cause": "v10.0 routed any backend != zen5_cpu_ort to dml_worker while echoing requested backend into signed receipts.",
+      "fix_module": "tools/zkaedi_tetrakrator_api.py + tools/zkaedi_quad_dml_worker.py",
+      "campaign": "ALETHEIA_I"
+    },
+    {
+      "id": "DEFECT-3-ORTHOTES-HARDCODED-TOLERANCE",
+      "severity": "HIGH",
+      "root_cause": "v10.0 /v1/compute/verified ran only Identity and hardcoded tolerance_passed=True across batch/cast/matmul/reduce/topk/rag.",
+      "fix_module": "tools/zkaedi_tetrakrator_numerical.py + tools/zkaedi_tetrakrator_api.py",
+      "campaign": "ORTHOTES_I"
+    },
+    {
+      "id": "DEFECT-4-AKINESIA-CAPTURE-RACE",
+      "severity": "HIGH",
+      "root_cause": "v10.0 mutator started after snapshot capture and ran verification in-process rather than in an isolated child subprocess.",
+      "fix_module": "tools/zkaedi_tetrakrator_snapshot.py",
+      "campaign": "AKINESIA_II"
+    },
+    {
+      "id": "DEFECT-5-MNEMOSYNE-EPHEMERAL-LRU",
+      "severity": "HIGH",
+      "root_cause": "v10.0 ReceiptReplayGuard stored nonces in process-local OrderedDict lost across restarts and coupled verification with consumption.",
+      "fix_module": "tools/zkaedi_tetrakrator_receipts.py (DurableReceiptConsumer)",
+      "campaign": "MNEMOSYNE_I"
+    },
+    {
+      "id": "DEFECT-6-ANTIMARTYRIA-UNAUTHENTICATED-MUTATIONS",
+      "severity": "HIGH",
+      "root_cause": "v10.0 meta-verifier mutated JSON without re-signing sandbox SHA256SUMS, tripping generic SHA-256 checks rather than semantic gates.",
+      "fix_module": "tools/TETRAKRATOR_V10_1_VERIFY.py + tools/TETRAKRATOR_VERIFY.py",
+      "campaign": "ANTIMARTYRIA_I"
+    },
+    {
+      "id": "DEFECT-7-SYNCHRONIA-IDENTICAL-BRANCHES",
+      "severity": "HIGH",
+      "root_cause": "v10.0 F17 wrote identical bytes in both if/else branches, testing same-content dedup rather than competing distinct replacements.",
+      "fix_module": "tools/zkaedi_tetrakrator_fuzzer.py + tools/zkaedi_quad_silicon_engine.py",
+      "campaign": "SYNCHRONIA_II"
+    },
+    {
+      "id": "DEFECT-8-DIALEKTOS-MCP-SCHEMA-AND-STDIO",
+      "severity": "MEDIUM",
+      "root_cause": "v10.0 MCP tools lacked inputSchema and --smoke called handle_mcp_call in-process instead of driving stdio JSON-RPC.",
+      "fix_module": "tools/zkaedi_tetrakrator_mcp.py",
+      "campaign": "DIALEKTOS_I"
+    }
+  ],
+  "safeguards_enforced": [
+    "No private keys injected via environment variables into verification subprocesses.",
+    "Arbitrary-precision Python int oracle prevents silent FP64 precision loss on INT64 > 2^53.",
+    "Pre/post capture inventory hash + symlink rejection + pinned trust root stops adversarial capture races.",
+    "Stateless idempotent public-key verification strictly separated from SQLite WAL transactional consumption.",
+    "Runtime-observed ORT placement profiling + strict_native preserved distinct from hardware TEE attestation."
+  ]
+}

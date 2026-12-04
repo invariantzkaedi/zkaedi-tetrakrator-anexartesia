@@ -1,0 +1,18 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-SYNCHRONIA-II-100K-V10-1",
+  "generated_at": "2026-12-04T07:26:34Z",
+  "passed": true,
+  "processes": 16,
+  "shared_slots": 16,
+  "distinct_variants_per_slot": 4,
+  "publications_attempted": 100000,
+  "publications_succeeded": 100000,
+  "distinct_content_writes": 80000,
+  "content_addressed_dedup_hits": 20000,
+  "digest_verified_count": 100000,
+  "corrupted_or_torn_artifacts": 0,
+  "deadlocks": 0,
+  "elapsed_s": 37.814,
+  "ops_per_sec": 2644.52,
+  "issues": []
+}

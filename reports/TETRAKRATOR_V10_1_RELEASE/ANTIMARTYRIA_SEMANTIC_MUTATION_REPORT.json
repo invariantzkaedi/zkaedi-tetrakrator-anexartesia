@@ -1,0 +1,94 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-ANTIMARTYRIA-I-V10-1",
+  "generated_at": "2026-12-04T07:32:04Z",
+  "passed": true,
+  "clean_baseline_passed": true,
+  "mutations_caught": 12,
+  "total_mutations": 12,
+  "mutations": {
+    "01_ed25519_sig_tamper": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "3_ed25519_and_openssl",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "02_verifier_exclusion_signed": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "2_sha256sums_zero_exclusions",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "03_false_hosted_ci_claim": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "5_honest_ci_and_hardware_boundaries",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "04_xdna2_vitisai_falsified": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "5_honest_ci_and_hardware_boundaries",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "05_sphragis_key_overlap": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "6_sphragis_key_sovereignty",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "06_secret_leak_flag": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "7_zero_private_keys_exported",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "07_aletheia_false_attribution": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "8_aletheia_backend_truth",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "08_orthotes_false_claim": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "9_orthotes_numerical_truth",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "09_mnemosyne_replay_bypass": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "10_mnemosyne_durable_replay",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "10_synchronia_torn_artifact": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "11_synchronia_ii_100k",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "11_akinesia_corrupted_snapshot": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "12_akinesia_capture_integrity",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "12_dialektos_missing_schema": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "13_dialektos_mcp_protocol",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    }
+  }
+}

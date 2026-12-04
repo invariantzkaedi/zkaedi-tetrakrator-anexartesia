@@ -1,0 +1,32 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-DIALEKTOS-I-V10-1",
+  "passed": true,
+  "subprocess_stdio": true,
+  "initialize_ok": true,
+  "tool_count": 6,
+  "schemas_valid_count": 6,
+  "schema_checks": {
+    "tetrakrator_topology": true,
+    "tetrakrator_capabilities": true,
+    "tetrakrator_schedule": true,
+    "tetrakrator_verified_compute": true,
+    "tetrakrator_verify_receipt": true,
+    "tetrakrator_snapshot_status": true
+  },
+  "tools_tested_over_stdio": {
+    "tetrakrator_topology": true,
+    "tetrakrator_capabilities": true,
+    "tetrakrator_schedule": true,
+    "tetrakrator_verified_compute": true,
+    "tetrakrator_snapshot_status": true,
+    "tetrakrator_verify_receipt": true
+  },
+  "negative_controls": {
+    "malformed_json_minus_32700": true,
+    "unknown_method_minus_32601": true,
+    "unknown_tool_minus_32602": true,
+    "invalid_params_minus_32602": true,
+    "post_error_liveness_ok": true
+  },
+  "elapsed_s": 2.568
+}

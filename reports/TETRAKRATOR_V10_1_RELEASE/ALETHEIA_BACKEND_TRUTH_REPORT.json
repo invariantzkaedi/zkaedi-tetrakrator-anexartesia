@@ -1,0 +1,25 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-ALETHEIA-I-V10-1",
+  "generated_at": "2026-12-04T07:24:04Z",
+  "passed": true,
+  "allowlisted_backends": [
+    "radeon_dml1",
+    "zen5_cpu_ort"
+  ],
+  "spoof_attempts_tested": 10000,
+  "spoof_attempts_rejected": 10000,
+  "http_spoof_400_rejected": "5/5",
+  "false_execution_attributions": 0,
+  "dxgi_vendor_mismatch_rejected": true,
+  "ort_operator_placement_profile": {
+    "radeon_dml1_nodes": {
+      "DmlExecutionProvider": 1
+    },
+    "zen5_cpu_nodes": {
+      "CPUExecutionProvider": 1
+    }
+  },
+  "dml_node_placement_verified": true,
+  "cpu_node_placement_verified": true,
+  "elapsed_s": 1.476
+}

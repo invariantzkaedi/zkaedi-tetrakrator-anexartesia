@@ -1,0 +1,37 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-AKINESIA-II-V10-1",
+  "generated_at": "2026-12-04T07:29:34Z",
+  "passed": true,
+  "baseline_clean_ok": true,
+  "adversarial_trials_total": 10000,
+  "adversarial_trials_rejected": 10000,
+  "accepted_corrupted_snapshots": 0,
+  "live_capture_time_race_rejected": true,
+  "live_repo_isolated_subprocess": {
+    "passed": true,
+    "isolated_child_subprocess": true,
+    "child_returncode": 0,
+    "private_key_env_vars_injected": 0,
+    "snapshot_source_sha256": "b47a5722921a705fae1b4e2ca5bf84273b9553c1a4720d94dff25d1986539be5",
+    "snapshot_tree_sha256": "15dcda8142815dcc7bc24d737737ce8b2e918cc06f170d74d29d8806924a3df9",
+    "snapshot_secret_count": 0,
+    "child_verification": {
+      "ok": true,
+      "integrity": {
+        "ok": true,
+        "errors": [],
+        "file_count": 395,
+        "secret_count": 0
+      },
+      "stop_gate_violations": 0,
+      "tetrakrator_v10_ok": true,
+      "tetrakrator_v10_errors": [],
+      "meta_v10_ok": true,
+      "teleios_v9_ok": true,
+      "teleios_v9_errors": [],
+      "tetrakrator_v10_1_ok": null,
+      "tetrakrator_v10_1_errors": null
+    }
+  },
+  "elapsed_s": 43.548
+}

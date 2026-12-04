@@ -1,0 +1,98 @@
+{
+  "protocol": "ZKAEDI-TETRAKRATOR-ORTHOTES-I-V10-1",
+  "generated_at": "2026-12-04T07:24:05Z",
+  "passed": true,
+  "differential_cases_total": 100000,
+  "clean_cases_passed": 50000,
+  "perturbed_cases_rejected": 50000,
+  "false_verification_claims": 0,
+  "large_int64_above_2p53_trap_caught": true,
+  "refused_to_sign_verified_on_failure": true,
+  "live_hardware_execution_matrix": [
+    {
+      "op": "MatMul",
+      "dtype": "float32",
+      "backend": "zen5_cpu_ort",
+      "status": "VERIFIED_NATIVE",
+      "contract": {
+        "passed": true,
+        "dtype": "float32",
+        "reference_backend": "python_decimal50_ieee754",
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "max_ulp_diff": 0,
+        "reason": "float_contract_passed"
+      }
+    },
+    {
+      "op": "MatMul",
+      "dtype": "float32",
+      "backend": "radeon_dml1",
+      "status": "VERIFIED_NATIVE",
+      "contract": {
+        "passed": true,
+        "dtype": "float32",
+        "reference_backend": "python_decimal50_ieee754",
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "max_ulp_diff": 0,
+        "reason": "float_contract_passed"
+      }
+    },
+    {
+      "op": "Identity_BigInt64",
+      "dtype": "int64",
+      "backend": "zen5_cpu_ort",
+      "status": "VERIFIED_NATIVE",
+      "contract": {
+        "passed": true,
+        "dtype": "int64",
+        "reference_backend": "python_exact_int",
+        "max_abs_diff": 0.0,
+        "max_abs_int_diff": 0,
+        "max_rel_diff": 0.0,
+        "max_ulp_diff": 0,
+        "reason": "exact_integer_match"
+      }
+    },
+    {
+      "op": "Identity_BigInt64",
+      "dtype": "int64",
+      "backend": "radeon_dml1",
+      "status": "VERIFIED_NATIVE",
+      "contract": {
+        "passed": true,
+        "dtype": "int64",
+        "reference_backend": "python_exact_int",
+        "max_abs_diff": 0.0,
+        "max_abs_int_diff": 0,
+        "max_rel_diff": 0.0,
+        "max_ulp_diff": 0,
+        "reason": "exact_integer_match"
+      }
+    },
+    {
+      "op": "MatMul_StrictNative",
+      "dtype": "float64",
+      "backend": "radeon_dml1",
+      "status": "NOT_SUPPORTED",
+      "reason": "QuadDmlWorkerSession RPC error: Fail: [ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+    },
+    {
+      "op": "MatMul_NonStrict",
+      "dtype": "float64",
+      "backend": "radeon_dml1",
+      "status": "VERIFIED_FALLBACK",
+      "contract": {
+        "passed": true,
+        "dtype": "float64",
+        "reference_backend": "python_decimal50_ieee754",
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "max_ulp_diff": 0,
+        "reason": "float_contract_passed"
+      }
+    }
+  ],
+  "elapsed_s": 1.013
+}
