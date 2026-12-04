@@ -1,0 +1,39 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-MNEMOSYNE-III-V1",
+  "generated_at": "2026-12-04T10:29:24Z",
+  "passed": true,
+  "linux_sigkill_10k_campaign": {
+    "status": "PASSED",
+    "mechanism": "POSIX fork() + kill(pid, SIGKILL) against libsqlite3.so.0 WAL",
+    "passed": true,
+    "trials": 10000,
+    "before_commit_sigkill": 3334,
+    "during_commit_sigkill": 3333,
+    "after_commit_before_ack_sigkill": 3333,
+    "phantom_before_commits": 0,
+    "acknowledged_loss": 0,
+    "total_rows": 10000,
+    "distinct_rows": 10000,
+    "duplicate_effects": 0,
+    "integrity_checks_run": 40,
+    "integrity_failures": 0,
+    "synchronous": "FULL (2)"
+  },
+  "windows_terminate_process_campaign": {
+    "status": "PASSED",
+    "passed": true,
+    "mechanism": "Win32 TerminateProcess (Popen.kill())",
+    "trials": 100,
+    "phantom_before_commits": 0,
+    "acknowledged_loss": 0,
+    "total_rows": 100,
+    "duplicate_effects": 0,
+    "integrity_check": "ok",
+    "elapsed_s": 4.612
+  },
+  "failure_model_boundaries": {
+    "os_process_termination_verified": "SIGKILL + TerminateProcess",
+    "physical_power_loss_testing": "NOT_RUN_SEPARATE_FAILURE_MODEL"
+  },
+  "elapsed_s": 16.788
+}

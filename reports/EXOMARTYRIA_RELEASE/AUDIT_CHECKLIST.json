@@ -1,0 +1,46 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-AUDIT-CHECKLIST-V1",
+  "generated_at": "2026-12-04T11:10:31Z",
+  "items": [
+    {
+      "id": 1,
+      "item": "Native ARM64 (aarch64) verification (ubuntu-24.04-arm)",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "item": "Independent external numerical holdout (CPython v3.12.8 + MPFR 4.2.2)",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "item": "Hosted CI actions upgraded to Node 24 & SHA-pinned (0 Node 20 warnings)",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "item": "Durable WAL group-commit >=5x speedup with PRAGMA synchronous=FULL",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "item": "External trust anchor & Sigstore/Rekor provenance verified",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "item": "Second physical machine hardware reproduction (HETEROSILICON)",
+      "status": "PENDING"
+    },
+    {
+      "id": 7,
+      "item": "Independent third-party security & numerical audit (TELEIOS II)",
+      "status": "PENDING"
+    },
+    {
+      "id": 8,
+      "item": "Critical external audit findings resolved and retested",
+      "status": "PENDING"
+    }
+  ]
+}

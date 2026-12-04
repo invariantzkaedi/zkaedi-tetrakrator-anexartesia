@@ -1,0 +1,32 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-PUBLIC-PROVENANCE-V1",
+  "generated_at": "2026-12-04T11:10:31Z",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "repository_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "visibility": "PUBLIC",
+  "commit_sha": "828eec5bc91170e72b6fa5cf553e2dc037243907",
+  "hosted_ci_run_id": "47313585214",
+  "hosted_ci_run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214",
+  "sigstore_attestation": {
+    "verified": true,
+    "subject_sha256": "c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5",
+    "provenance_summary_sha256": "c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "source_repository_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+    "source_repository_ref": "refs/heads/main",
+    "build_signer_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/exomartyria-hosted-verification.yml@refs/heads/main",
+    "run_invocation_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/attempts/1",
+    "rekor_timestamps": [
+      {
+        "type": "Tlog",
+        "uri": "https://rekor.sigstore.dev",
+        "timestamp": "2026-12-04T02:12:24-08:00"
+      }
+    ],
+    "predicate_type": "https://slsa.dev/provenance/v1"
+  },
+  "release_tag": "v10.2-exomartyria",
+  "release_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/releases/tag/v10.2-exomartyria",
+  "pinned_release_key_id": "d2157ee73ce960ea",
+  "pinned_release_pubkey_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+}

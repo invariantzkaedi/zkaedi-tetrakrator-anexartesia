@@ -1,0 +1,37 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-RELEASE-V1",
+  "codename": "EXOMARTYRIA",
+  "generated_at": "2026-12-04T11:10:33Z",
+  "assurance_tiers": {
+    "LOCAL_PASS": "PASS",
+    "HOSTED_REPRODUCTION_PASS": "PASS",
+    "OFF_HOST_HARDWARE_PASS": "PENDING",
+    "INDEPENDENT_AUDIT_PASS": "PENDING"
+  },
+  "external_blockers": {
+    "HETEROSILICON": "PENDING_SECOND_PHYSICAL_MACHINE",
+    "TELEIOS_II": "PENDING_THIRD_PARTY_HUMAN_AUDIT"
+  },
+  "exomartyria_readiness": "5/8",
+  "repo_source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+  "genesis_anchors": {
+    "v10_0_freeze_sha256": "a3ce2db9eaf6201603dcd83b7ffb3526609db7fc746e8b3064bc6eb09e7bd1f8",
+    "v10_1_freeze_sha256": "84f345f22c7840695de3e1c455534e69cafc74d9e3da624476c7a155776b028a",
+    "anexartesia_freeze_sha256": "aeef7148d5b3a163bc067d8af72d504d586da018dc4ed1fa89bbcf183c48cc11"
+  },
+  "release_public_key_id": "d2157ee73ce960ea",
+  "release_public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "hosted_ci": {
+    "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+    "commit_sha": "828eec5bc91170e72b6fa5cf553e2dc037243907",
+    "run_id": "47313585214",
+    "node20_deprecation_warnings": 0,
+    "github_attestation_verified": true
+  },
+  "stop_gate": {
+    "files_scanned": 176,
+    "violation_count": 0
+  },
+  "nemesis_meta_passed": true,
+  "openssl_signature_verified": true
+}

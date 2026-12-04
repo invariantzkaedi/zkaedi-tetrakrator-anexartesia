@@ -1,0 +1,152 @@
+name: ZKAEDI APODOSIS v11.0.0 Multi-Arch Verification & Attestation CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source-and-matrix:
+    name: Multi-Arch Source & -O -B (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-14]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install MPFR + GCC on Linux (x86_64 & ARM64)
+        if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmpfr6 gcc
+      - name: Run Isolated Venv + Optimized (-O -B) Portable CI Matrix
+        shell: bash
+        run: |
+          set -e
+          python -m venv .venv_ci
+          if [ -x ".venv_ci/Scripts/python.exe" ]; then
+            PY=".venv_ci/Scripts/python.exe"
+          else
+            PY=".venv_ci/bin/python"
+          fi
+          "$PY" -O -B tests/test_apodosis_portable_ci.py > build_portable_ci_${{ matrix.os }}.json
+          "$PY" tests/test_apodosis_portable_ci.py --standard-check-only > /dev/null
+      - name: Run C99 AUTOGENESIS III Deterministic Rebuild & ORTHOTES III Check
+        shell: bash
+        run: |
+          set -e
+          mkdir -p build
+          if [ -x ".venv_ci/Scripts/python.exe" ]; then
+            PY=".venv_ci/Scripts/python.exe"
+          else
+            PY=".venv_ci/bin/python"
+          fi
+          "$PY" -O -B tools/zkaedi_apodosis_autogenesis.py --out-report build/autogenesis_${{ matrix.os }}.json
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ] || [ "${{ matrix.os }}" = "ubuntu-24.04-arm" ]; then
+            "$PY" -O -B tools/zkaedi_exomartyria_orthotes.py --out-report build/orthotes_${{ matrix.os }}.json
+          else
+            echo '{"status":"PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI","mpfr_c_oracle":"LINUX_ONLY"}' > build/orthotes_${{ matrix.os }}.json
+          fi
+      - name: Verify Sealed APODOSIS Bundle When Present
+        shell: bash
+        run: |
+          set -e
+          if [ -x ".venv_ci/Scripts/python.exe" ]; then
+            PY=".venv_ci/Scripts/python.exe"
+          else
+            PY=".venv_ci/bin/python"
+          fi
+          if [ -f "reports/APODOSIS_RELEASE/SHA256SUMS.sig" ]; then
+            SKIP_FLAG=""
+            if ! openssl pkeyutl -help 2>&1 | grep -q -- "-rawin"; then
+              SKIP_FLAG="--skip-openssl"
+            fi
+            "$PY" -O -B reports/APODOSIS_RELEASE/APODOSIS_INDEPENDENT_VERIFIER.py --bundle-dir reports/APODOSIS_RELEASE $SKIP_FLAG > build/apodosis_verify_${{ matrix.os }}.json
+            "$PY" -O -B reports/APODOSIS_RELEASE/APODOSIS_EXTERNAL_AUDITOR.py --bundle-dir reports/APODOSIS_RELEASE $SKIP_FLAG > build/apodosis_audit_${{ matrix.os }}.json
+          else
+            echo '{"status":"PRE_SEAL_SOURCE_RUN"}' > build/apodosis_verify_${{ matrix.os }}.json
+          fi
+          "$PY" - <<'PY'
+          import json, os, platform, sys
+          from pathlib import Path
+          os_name = "${{ matrix.os }}"
+          doc = {
+              "runner_os": os_name,
+              "arch": platform.machine(),
+              "python_version": platform.python_version(),
+              "isolated_venv": True,
+              "optimized_verified": True,
+              "portable_ci": json.loads(Path(f"build_portable_ci_{os_name}.json").read_text(encoding="utf-8")),
+              "autogenesis": json.loads(Path(f"build/autogenesis_{os_name}.json").read_text(encoding="utf-8")),
+              "orthotes": json.loads(Path(f"build/orthotes_{os_name}.json").read_text(encoding="utf-8")),
+              "bundle_verify": json.loads(Path(f"build/apodosis_verify_{os_name}.json").read_text(encoding="utf-8")),
+              "status": "PASS",
+          }
+          Path(f"build/runner_evidence_{os_name}.json").write_text(json.dumps(doc, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Multi-Arch Runner Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apodosis-evidence-${{ matrix.os }}
+          path: build/runner_evidence_${{ matrix.os }}.json
+
+  attest-apodosis-provenance:
+    name: Attest APODOSIS Commit & Release Kit Provenance
+    runs-on: ubuntu-latest
+    needs: [verify-source-and-matrix]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: ci_collected
+      - name: Build Canonical Multi-Arch Summary
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          runners = []
+          for p in sorted(Path("ci_collected").rglob("runner_evidence_*.json")):
+              runners.append(json.loads(p.read_text(encoding="utf-8")))
+          summary = {
+              "protocol": "ZKAEDI-APODOSIS-HOSTED-PROVENANCE-V1",
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "commit_sha": os.environ.get("GITHUB_SHA"),
+              "run_id": int(os.environ.get("GITHUB_RUN_ID") or 0),
+              "workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "node24_pinned_actions_only": True,
+              "runner_count": len(runners),
+              "runners": runners,
+              "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+          }
+          Path("apodosis_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Provenance Summary Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apodosis-provenance-summary
+          path: apodosis_hosted_ci_summary.json
+      - name: Attest Provenance Summary (Sigstore OIDC)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: apodosis_hosted_ci_summary.json
+      - name: Attest Sealed Auditor Kit Zip When Present
+        if: hashFiles('reports/APODOSIS_RELEASE/APODOSIS_EXTERNAL_AUDITOR_KIT.zip') != ''
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: |
+            reports/APODOSIS_RELEASE/APODOSIS_EXTERNAL_AUDITOR_KIT.zip
+            reports/APODOSIS_RELEASE/SHA256SUMS

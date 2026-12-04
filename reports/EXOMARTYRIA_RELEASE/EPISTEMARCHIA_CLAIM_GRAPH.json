@@ -1,0 +1,251 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-EPISTEMARCHIA-DAG-V1",
+  "generated_at": "2026-12-04T11:10:33Z",
+  "passed": true,
+  "claim_count": 14,
+  "verified_pass_claims": 12,
+  "pending_external_claims": 2,
+  "claims": [
+    {
+      "claim_id": "C01_AMPHIMARTYRIA_II",
+      "predicate": "Zero Node-20 deprecation warnings across 7 SHA-pinned multi-arch jobs",
+      "supported_environment": "Hosted GitHub Actions (ubuntu-latest, ubuntu-24.04-arm, windows-latest)",
+      "preregistered_threshold": "node20_deprecation_warnings == 0; jobs == 7",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "AMPHIMARTYRIA_II_HOSTED_CI_REPORT.json",
+      "artifact_sha256": "ca36fc81822b814a04a9cbff3b893b4abbe58a94b0bb0334cbbef52bb6e6611d",
+      "reproduction_command": "python tools/zkaedi_exomartyria_export.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "05_hidden_node20_deprecation_warning"
+      ],
+      "known_limitations": "Hosted cloud VMs only",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C02_ARCHITEKTON",
+      "predicate": "Native x86_64 Linux, ARM64 (aarch64) Linux, and x86_64 Windows execution with GCC+Clang+1M MPFR",
+      "supported_environment": "ubuntu-latest, ubuntu-24.04-arm, windows-latest",
+      "preregistered_threshold": "0 MPFR mismatches on x86_64 & aarch64",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "ARCHITEKTON_CROSS_ARCH_REPORT.json",
+      "artifact_sha256": "0c09bf98b14eb6bd7f644003a5df888b3352adc75fed5f0e15060a965c650bbe",
+      "reproduction_command": "python -m unittest tests.test_exomartyria_portable_ci -v",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "07_arm64_architecture_spoof"
+      ],
+      "known_limitations": "Hosted VMs lack Radeon/RTX/XDNA2",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C03_AUTOGENESIS",
+      "predicate": "Two clean C99 builds per Linux ISA match byte-for-byte; cross-ISA matches semantically",
+      "supported_environment": "x86_64 & aarch64 GCC 13.3",
+      "preregistered_threshold": "same_arch_byte_identical == True",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "AUTOGENESIS_DETERMINISTIC_BUILD_REPORT.json",
+      "artifact_sha256": "49cab53419692cdcf370ff3f3ea648757b23315c42e57fc54842097dc0cff44c",
+      "reproduction_command": "SOURCE_DATE_EPOCH=1700000000 gcc -O2 -g0 ...",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "cross_arch_byte_identical_not_faked"
+      ],
+      "known_limitations": "Different ISAs yield different ELFs",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C04_METRON_IV",
+      "predicate": ">=5x measured receipt throughput gain across batch sizes 1..256 preserving PRAGMA synchronous=FULL",
+      "supported_environment": "Windows/Linux OpenSSL3 + SQLite WAL",
+      "preregistered_threshold": "max_speedup >= 5.0; synchronous == FULL (2)",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "METRON_IV_GROUP_COMMIT_REPORT.json",
+      "artifact_sha256": "e99f143b29a8c51288c92d6f3652c9f99841643e72b1a12d7cd82517fd2c1649",
+      "reproduction_command": "python tools/zkaedi_exomartyria_persistence.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "08_metron_iv_weakened_sync_off",
+        "backpressure_queue_full"
+      ],
+      "known_limitations": "CPU/storage wall power telemetry disconnected",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C05_MNEMOSYNE_III",
+      "predicate": "10,000 real SIGKILL + 100 Win32 TerminateProcess kills yield 0 ack loss and 0 duplicates",
+      "supported_environment": "WSL2 C99 fork()+SIGKILL + Win32 TerminateProcess",
+      "preregistered_threshold": "trials >= 10000; ack_loss == 0; dups == 0",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "MNEMOSYNE_III_ABRUPT_CRASH_REPORT.json",
+      "artifact_sha256": "bc74dae604b3ed78300c78b71f1827b71738d7bb407f985ba588a0a821f00c61",
+      "reproduction_command": "python tools/zkaedi_exomartyria_crash.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "09_mnemosyne_iii_acknowledged_loss"
+      ],
+      "known_limitations": "Physical power-loss NOT_RUN (separate model)",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C06_ORTHOTES_III",
+      "predicate": "Pinned CPython v3.12.8 math_testcases (433 vectors) verified against GNU MPFR 4.2.2",
+      "supported_environment": "Windows + WSL/Linux x86_64 & ARM64",
+      "preregistered_threshold": "unexplained_divergences == 0",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "ORTHOTES_III_EXTERNAL_CORPUS_REPORT.json",
+      "artifact_sha256": "6163b8f0bc42422f60ab8ade8945ea799cd2b0f45873cc89a38544205686a279",
+      "reproduction_command": "python tools/zkaedi_exomartyria_orthotes.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "10_orthotes_iii_unexplained_divergence"
+      ],
+      "known_limitations": "11 documented Win UCRT lgamma rel_tol=1e-12",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C07_CHRONOS_II",
+      "predicate": "Delegation certificate window, expiration, compromise rollover, and isolated backup/restore verified",
+      "supported_environment": "Windows & Linux",
+      "preregistered_threshold": "7/7 recovery drills pass",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "CHRONOS_II_RECOVERY_DRILL_REPORT.json",
+      "artifact_sha256": "00510521d767415aae5011c87ecbbae92080326cf09ef25f20c142b0009b1c6d",
+      "reproduction_command": "python tools/zkaedi_exomartyria_trust.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "expired_cert_rejected",
+        "rollback_after_restore_rejected"
+      ],
+      "known_limitations": "Drills execute with ephemeral keys",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C08_SPHRAGIS_III_EXPORT",
+      "predicate": "Public allowlist export (66 files) passes zero-secret and zero-personal-path scan",
+      "supported_environment": "Windows/Git Export Tree",
+      "preregistered_threshold": "violation_count == 0",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "SPHRAGIS_III_EXPORT_AUDIT_REPORT.json",
+      "artifact_sha256": "47fff873304ce239d0ac0ad61df32358fb240ca42b32532153038df50ab3bbd2",
+      "reproduction_command": "python tools/zkaedi_exomartyria_export.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "04_injected_private_key_leak"
+      ],
+      "known_limitations": "Does not inspect external forks",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C09_SPHRAGIS_III_PROVENANCE",
+      "predicate": "GitHub Sigstore attestation verified against OIDC issuer, workflow identity, and subject digest",
+      "supported_environment": "Public GitHub Release & Rekor",
+      "preregistered_threshold": "verified == True",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "SPHRAGIS_III_EXTERNAL_TRUST_REPORT.json",
+      "artifact_sha256": "ce1ace07cae7dc59ed50e6c7bf8ae59b8d17ee3c93aa494fac84b532774042f7",
+      "reproduction_command": "gh attestation verify ... --repo invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "06_wrong_attestation_signer_repo"
+      ],
+      "known_limitations": "Relies on GitHub Actions OIDC + Sigstore Tlog",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C10_AUDITOR_HANDOFF_KIT",
+      "predicate": "Standalone public-key-only auditor bundle, checklist, SBOM, raw CSV, and single-command entrypoint",
+      "supported_environment": "Offline / Clean Host",
+      "preregistered_threshold": "AUDIT_NOW.py + EXOMARTYRIA_VERIFY exit 0",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "AUDIT_CHECKLIST.json",
+      "artifact_sha256": "5477d8607b97d270b41089e63ee333d83d038b907e8ae6fb495c45b5bd512576",
+      "reproduction_command": "python AUDIT_NOW.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "01_forged_ed25519_sig",
+        "02_manifest_verifier_exclusion"
+      ],
+      "known_limitations": "Requires independent human execution for TELEIOS II",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C11_EPISTEMARCHIA_DAG",
+      "predicate": "100% of declared EXOMARTYRIA claims bound to SHA-256 artifacts and explicit statuses",
+      "supported_environment": "EXOMARTYRIA Bundle",
+      "preregistered_threshold": "100% claim coverage",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "EXOMARTYRIA_RELEASE_REPORT.json",
+      "artifact_sha256": "e4dfdba17c470a67bd2e5fc92b65fc4c16e2d260ed6bb6e7977189229702c639",
+      "reproduction_command": "python EXOMARTYRIA_VERIFY.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "11_epistemarchia_stale_artifact_hash"
+      ],
+      "known_limitations": "Wait on external human audit",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C12_NEMESIS_META",
+      "predicate": "15/15 authenticated evidence-infrastructure attacks rejected by intended predicates",
+      "supported_environment": "EXOMARTYRIA Meta-Verifier",
+      "preregistered_threshold": "mutations_caught == 15",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "NEMESIS_EXOMARTYRIA_REPORT.json",
+      "artifact_sha256": "80b80edca59faf3d982aa12eac2d5d76fd1cf0a313eea5805cee2c71822a5496",
+      "reproduction_command": "python EXOMARTYRIA_VERIFY.py",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "01..15_authenticated_adversarial_mutations"
+      ],
+      "known_limitations": "Automated adversarial coverage only",
+      "epistemic_status": "PASS"
+    },
+    {
+      "claim_id": "C13_HETEROSILICON",
+      "predicate": "Reproduce sealed accelerator workloads on an independent second physical machine",
+      "supported_environment": "Second Physical Host",
+      "preregistered_threshold": "Second physical host execution",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "SECOND_MACHINE_REPRODUCTION.md",
+      "artifact_sha256": "16b07373816bb40e1b772e37ff5eabc2c638fb12be1e9a06363e4a2f93a31010",
+      "reproduction_command": "Follow SECOND_MACHINE_REPRODUCTION.md on 2nd host",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "12_false_heterosilicon_pass_declaration"
+      ],
+      "known_limitations": "Cloud VMs & WSL2 do not satisfy this gate",
+      "epistemic_status": "PENDING"
+    },
+    {
+      "claim_id": "C14_TELEIOS_II",
+      "predicate": "Independent third-party human cryptographic/numerical audit and retest of findings",
+      "supported_environment": "External Human Auditor",
+      "preregistered_threshold": "Published external audit & retest",
+      "source_sha256": "875626e8560889c5859622c955f0b260c0f0e7187f02f220da5f82e2ae0dd19d",
+      "artifact_file": "KNOWN_LIMITATIONS.md",
+      "artifact_sha256": "2c747a5feba5d24c785b66a66ff4b1e12f7573a1d64ca7ad2423449513e923fa",
+      "reproduction_command": "External auditor executes AUDIT_NOW.py + code review",
+      "hosted_ci_run_id": "47313585214",
+      "trust_root_key_id": "d2157ee73ce960ea",
+      "negative_controls": [
+        "12_false_heterosilicon_pass_declaration"
+      ],
+      "known_limitations": "Awaiting independent external auditor",
+      "epistemic_status": "PENDING"
+    }
+  ]
+}

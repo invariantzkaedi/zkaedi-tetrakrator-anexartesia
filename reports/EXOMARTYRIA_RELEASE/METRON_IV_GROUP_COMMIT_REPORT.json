@@ -1,0 +1,106 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-METRON-IV-V1",
+  "generated_at": "2026-12-04T10:26:13Z",
+  "passed": true,
+  "ed25519_backend": "OpenSSL3_libcrypto_ctypes",
+  "durability_invariants": {
+    "pragma_journal_mode": "wal",
+    "pragma_synchronous": "FULL (2)",
+    "ack_only_after_commit": true,
+    "backpressure_negative_control_ok": true,
+    "integrity_check": "ok",
+    "duplicate_commits": 0
+  },
+  "batch_size_benchmarks": {
+    "1": {
+      "batch_size": 1,
+      "trials": 20,
+      "mean_batch_ms": 0.9475,
+      "p50_batch_ms": 0.8382,
+      "p95_batch_ms": 1.3027,
+      "p99_batch_ms": 3.2499,
+      "amortized_ms_per_receipt": 0.9475,
+      "throughput_receipts_s": 1055.41,
+      "speedup_vs_batch1": 1.0
+    },
+    "8": {
+      "batch_size": 8,
+      "trials": 20,
+      "mean_batch_ms": 2.1903,
+      "p50_batch_ms": 1.8594,
+      "p95_batch_ms": 4.9471,
+      "p99_batch_ms": 7.1358,
+      "amortized_ms_per_receipt": 0.2738,
+      "throughput_receipts_s": 3652.48,
+      "speedup_vs_batch1": 3.46
+    },
+    "16": {
+      "batch_size": 16,
+      "trials": 20,
+      "mean_batch_ms": 3.0657,
+      "p50_batch_ms": 2.8569,
+      "p95_batch_ms": 4.3155,
+      "p99_batch_ms": 4.8384,
+      "amortized_ms_per_receipt": 0.1916,
+      "throughput_receipts_s": 5218.98,
+      "speedup_vs_batch1": 4.94
+    },
+    "32": {
+      "batch_size": 32,
+      "trials": 20,
+      "mean_batch_ms": 5.0167,
+      "p50_batch_ms": 4.4745,
+      "p95_batch_ms": 7.2262,
+      "p99_batch_ms": 10.6336,
+      "amortized_ms_per_receipt": 0.1568,
+      "throughput_receipts_s": 6378.65,
+      "speedup_vs_batch1": 6.04
+    },
+    "64": {
+      "batch_size": 64,
+      "trials": 20,
+      "mean_batch_ms": 8.4978,
+      "p50_batch_ms": 7.1908,
+      "p95_batch_ms": 14.6957,
+      "p99_batch_ms": 15.4163,
+      "amortized_ms_per_receipt": 0.1328,
+      "throughput_receipts_s": 7531.38,
+      "speedup_vs_batch1": 7.14
+    },
+    "128": {
+      "batch_size": 128,
+      "trials": 20,
+      "mean_batch_ms": 14.161,
+      "p50_batch_ms": 13.287,
+      "p95_batch_ms": 20.3267,
+      "p99_batch_ms": 26.0817,
+      "amortized_ms_per_receipt": 0.1106,
+      "throughput_receipts_s": 9038.9,
+      "speedup_vs_batch1": 8.56
+    },
+    "256": {
+      "batch_size": 256,
+      "trials": 20,
+      "mean_batch_ms": 27.3642,
+      "p50_batch_ms": 23.6328,
+      "p95_batch_ms": 39.6758,
+      "p99_batch_ms": 58.5203,
+      "amortized_ms_per_receipt": 0.1069,
+      "throughput_receipts_s": 9355.28,
+      "speedup_vs_batch1": 8.86
+    }
+  },
+  "max_measured_speedup_vs_batch1": 8.86,
+  "peak_throughput_receipts_s": 9355.28,
+  "concurrent_service_8_threads": {
+    "requests": 256,
+    "acknowledged": 256,
+    "elapsed_ms": 75.94,
+    "throughput_receipts_s": 3371.01,
+    "integrity_check": "ok"
+  },
+  "memory_peak_mib": 0.03,
+  "energy_telemetry_boundary": "TELEMETRY_UNAVAILABLE_FOR_CPU_STORAGE_WALL_POWER",
+  "raw_samples_csv": "METRON_IV_RAW_SAMPLES.csv",
+  "elapsed_s": 1.774
+}

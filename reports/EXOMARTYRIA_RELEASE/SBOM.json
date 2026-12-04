@@ -1,0 +1,36 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-SBOM-V1",
+  "generated_at": "2026-12-04T11:10:31Z",
+  "components": [
+    {
+      "name": "zkaedi_exomartyria_orthotes.py",
+      "purpose": "Pinned CPython v3.12.8 external IEEE-754 corpus + GNU MPFR 4.2.2 oracle"
+    },
+    {
+      "name": "zkaedi_exomartyria_persistence.py",
+      "purpose": "METRON IV SQLite WAL group-commit engine + OpenSSL 3 libcrypto Ed25519"
+    },
+    {
+      "name": "zkaedi_exomartyria_crash.py",
+      "purpose": "MNEMOSYNE III C99 fork()+SIGKILL 10K + Win32 TerminateProcess crash suite"
+    },
+    {
+      "name": "zkaedi_exomartyria_trust.py",
+      "purpose": "CHRONOS II delegation/expiry/compromise/backup-restore drills"
+    },
+    {
+      "name": "zkaedi_exomartyria_export.py",
+      "purpose": "Node-24 SHA-pinned multi-arch (x86_64/aarch64/Windows) public CI exporter"
+    },
+    {
+      "name": "EXOMARTYRIA_VERIFY.py",
+      "purpose": "Standalone public-key-only release & claim-graph verifier + NEMESIS meta-verifier"
+    }
+  ],
+  "external_dependencies": {
+    "external_oracle_corpus": "CPython v3.12.8 Lib/test/math_testcases.txt (PSF-2.0, sha256=bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985)",
+    "gnu_mpfr": "4.2.2 (libmpfr.so.6)",
+    "openssl": "OpenSSL 3.x libcrypto",
+    "github_actions": "v7 checkout/upload-artifact, v7.1.0 setup-python, v8.0.2 download-artifact, v4.2.2 attest-build-provenance (40-char SHA-pinned, 0 Node 20 warnings)"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-ORTHOTES-III-V1",
+  "generated_at": "2026-12-04T10:29:07Z",
+  "passed": true,
+  "architecture": "AMD64",
+  "corpus_manifest": {
+    "protocol": "ZKAEDI-EXOMARTYRIA-EXTERNAL-ORACLE-CORPUS-V1",
+    "name": "cpython_v3_12_8_math_testcases.txt",
+    "upstream_url": "https://raw.githubusercontent.com/python/cpython/v3.12.8/Lib/test/math_testcases.txt",
+    "upstream_ref": "v3.12.8",
+    "upstream_git_blob_sha": "958518824376f8258b0716ed9a400190f927d3cb",
+    "license": "PSF-2.0",
+    "bytes": 23742,
+    "sha256": "bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985"
+  },
+  "cases_evaluated": 433,
+  "unexplained_divergences": 0,
+  "documented_platform_libm_bounds": 11,
+  "documented_platform_libm_sample": [
+    {
+      "test_id": "lgam0031",
+      "op": "lgamma",
+      "detail": "ulp_diff=15.000 abs_diff=2.082e-16"
+    },
+    {
+      "test_id": "lgam0032",
+      "op": "lgamma",
+      "detail": "ulp_diff=8.000 abs_diff=4.441e-16"
+    },
+    {
+      "test_id": "lgam0036",
+      "op": "lgamma",
+      "detail": "ulp_diff=74.000 abs_diff=5.135e-16"
+    },
+    {
+      "test_id": "lgam0150",
+      "op": "lgamma",
+      "detail": "ulp_diff=12815302002756070.000 abs_diff=1.580e-16"
+    },
+    {
+      "test_id": "lgam0151",
+      "op": "lgamma",
+      "detail": "ulp_diff=8311702375385577.000 abs_diff=2.049e-16"
+    }
+  ],
+  "unexplained_failures_sample": [],
+  "mpfr_external_cross_check": {
+    "status": "PASSED",
+    "passed": true,
+    "mpfr_version": "4.2.2",
+    "cases_checked": 433,
+    "mismatches": 0,
+    "gt1_ulp_documented_subnormal": 2,
+    "max_ulp": 5.0
+  },
+  "elapsed_s": 0.338
+}

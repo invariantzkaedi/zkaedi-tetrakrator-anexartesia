@@ -1,0 +1,44 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-COMPATIBILITY-V1",
+  "generated_at": "2026-12-04T11:10:31Z",
+  "hosted_architectures": {
+    "linux_x86_64": {
+      "runner": "ubuntu-latest",
+      "uname_m": "x86_64",
+      "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+      "mpfr_1m_mismatches": 0,
+      "mpfr_1m_total": 1000000,
+      "external_corpus_mpfr_mismatches": 0,
+      "external_corpus_cases": 433
+    },
+    "linux_arm64": {
+      "runner": "ubuntu-24.04-arm",
+      "uname_m": "aarch64",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "mpfr_1m_mismatches": 0,
+      "mpfr_1m_total": 1000000,
+      "external_corpus_mpfr_mismatches": 0,
+      "external_corpus_cases": 433
+    },
+    "windows_x86_64": {
+      "runner": "windows-latest",
+      "uname_m": "AMD64",
+      "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "external_corpus_cases": 433,
+      "external_corpus_unexplained_divergences": 0
+    }
+  },
+  "cross_arch_relation": "SEMANTIC_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+  "local_environments": {
+    "windows_native": "SUPPORTED",
+    "local_wsl2_ubuntu": "SUPPORTED (LOCAL_WSL_SAME_PHYSICAL_HOST_NOT_SEPARATE_PHYSICAL_MACHINE)"
+  },
+  "external_blockers": {
+    "HETEROSILICON": "PENDING_SECOND_PHYSICAL_MACHINE",
+    "TELEIOS_II": "PENDING_THIRD_PARTY_HUMAN_AUDIT"
+  }
+}

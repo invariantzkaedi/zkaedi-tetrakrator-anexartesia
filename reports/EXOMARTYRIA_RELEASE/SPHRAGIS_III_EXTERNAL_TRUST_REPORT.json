@@ -1,0 +1,25 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-SPHRAGIS-III-V1",
+  "generated_at": "2026-12-04T10:13:55Z",
+  "passed": true,
+  "pinned_release_key_id": "d2157ee73ce960ea",
+  "pinned_release_pubkey_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "sigstore_attestation": {
+    "verified": true,
+    "subject_sha256": "c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5",
+    "provenance_summary_sha256": "c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "source_repository_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+    "source_repository_ref": "refs/heads/main",
+    "build_signer_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/exomartyria-hosted-verification.yml@refs/heads/main",
+    "run_invocation_uri": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/attempts/1",
+    "rekor_timestamps": [
+      {
+        "type": "Tlog",
+        "uri": "https://rekor.sigstore.dev",
+        "timestamp": "2026-12-04T02:12:24-08:00"
+      }
+    ],
+    "predicate_type": "https://slsa.dev/provenance/v1"
+  }
+}

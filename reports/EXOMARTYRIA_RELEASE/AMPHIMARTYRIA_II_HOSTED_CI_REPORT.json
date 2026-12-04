@@ -1,0 +1,70 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-AMPHIMARTYRIA-II-V1",
+  "generated_at": "2026-12-04T10:13:55Z",
+  "passed": true,
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "repository_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "visibility": "PUBLIC",
+  "commit_sha": "828eec5bc91170e72b6fa5cf553e2dc037243907",
+  "run_id": "47313585214",
+  "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214",
+  "workflow_name": "ZKAEDI EXOMARTYRIA Multi-Arch Hosted Independence CI",
+  "jobs_count": 7,
+  "jobs_summary": [
+    {
+      "name": "ARCHITEKTON Source + AUTOGENESIS (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974829317"
+    },
+    {
+      "name": "Signed Bundles (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974829910"
+    },
+    {
+      "name": "ARCHITEKTON Source + AUTOGENESIS (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974829929"
+    },
+    {
+      "name": "ARCHITEKTON Source + AUTOGENESIS (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974830035"
+    },
+    {
+      "name": "Signed Bundles (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974830043"
+    },
+    {
+      "name": "Signed Bundles (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144974830091"
+    },
+    {
+      "name": "Attest Cross-Arch Provenance & Equivalence",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47313585214/job/144975144046"
+    }
+  ],
+  "total_annotations": 0,
+  "node20_deprecation_warnings": 0,
+  "all_actions_sha_pinned": true,
+  "artifact_sha256_map": {
+    "architekton-evidence-ubuntu-24.04-arm/arch_evidence_ubuntu-24.04-arm.json": "1dd477ae526ebf5d6af952cebd6b02e124b46510bc8a6ccf2834bcb6bc1e26fb",
+    "architekton-evidence-ubuntu-latest/arch_evidence_ubuntu-latest.json": "7b7202b8dd356e1264f1ae0c6c7f060fd5675a3be87386d589cd03a3ae00bd4d",
+    "architekton-evidence-windows-latest/arch_evidence_windows-latest.json": "337d398991411da417bc845e6c5a4b33447a64800e03f87eb874beafb6633aab",
+    "signed-bundles-ubuntu-24.04-arm/anex_verify_ubuntu-24.04-arm.json": "bfd17f69746cb57c376f8518b9eb437224bde2c75170d8e4a7fb61533e21f56d",
+    "signed-bundles-ubuntu-24.04-arm/v10_1_audit_ubuntu-24.04-arm.json": "1f98e66aaa4a90bf5eedd219bbc2bb2585610e3ff81558fc949e4cc5ab441e11",
+    "signed-bundles-ubuntu-24.04-arm/v10_1_verify_ubuntu-24.04-arm.json": "247625734a37943d29618981652a9715d7ca179c806e097c898a1da059f43f41",
+    "signed-bundles-ubuntu-latest/anex_verify_ubuntu-latest.json": "4abdd0a5cd539c463118c08babf796bec5f22e13ab988cb27017196caaa46713",
+    "signed-bundles-ubuntu-latest/v10_1_audit_ubuntu-latest.json": "13454f92fb26313afac884b8ab79ef0ec03538102bfe71b7be4292739bf1705b",
+    "signed-bundles-ubuntu-latest/v10_1_verify_ubuntu-latest.json": "6478dc06405a5a659c78d9cb7e4d64c380564786f557c4fc6b8edd100604d9ea",
+    "signed-bundles-windows-latest/anex_verify_windows-latest.json": "270b4f43ab4a953c56a028ceccb4ec9432f4087745b89348ffc3c4fb59eb98cc",
+    "signed-bundles-windows-latest/v10_1_audit_windows-latest.json": "4ed68a1693540cce06692b79eb60846e176faa98ed31e4b4eabd1bd5c65be903",
+    "signed-bundles-windows-latest/v10_1_verify_windows-latest.json": "7b561e82e2fc37e190e32be6fec875d8723df27e1793b60d12c21720d3ed818d"
+  },
+  "artifact_digest_mismatches": [],
+  "provenance_summary_sha256": "c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5",
+  "github_attestation_verified": true
+}

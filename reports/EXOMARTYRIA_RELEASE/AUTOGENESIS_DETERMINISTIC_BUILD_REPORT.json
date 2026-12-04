@@ -1,0 +1,19 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-AUTOGENESIS-V1",
+  "generated_at": "2026-12-04T10:13:55Z",
+  "passed": true,
+  "linux_x86_64": {
+    "build1_sha256": "3266e4667a1c8ac61041e89f9a473a0587c20f660b64cccf8caa77ed86a770d6",
+    "build2_sha256": "3266e4667a1c8ac61041e89f9a473a0587c20f660b64cccf8caa77ed86a770d6",
+    "same_arch_byte_identical": true,
+    "stdout_checksum": "000c0df9b217c56a"
+  },
+  "linux_arm64": {
+    "build1_sha256": "8a3014e53d701077b0bdb0229cedfce5ac02043f6f72ceca57f1b8ed17fde780",
+    "build2_sha256": "8a3014e53d701077b0bdb0229cedfce5ac02043f6f72ceca57f1b8ed17fde780",
+    "same_arch_byte_identical": true,
+    "stdout_checksum": "000c0df9b217c56a"
+  },
+  "cross_arch_binary_byte_identical": false,
+  "cross_arch_classification": "SEMANTIC_EQUIVALENCE_EXPECTED_DIFFERENT_ISA_ELFS"
+}

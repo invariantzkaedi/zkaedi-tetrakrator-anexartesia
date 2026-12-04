@@ -171,6 +171,13 @@ int main(int argc, char **argv) {
     fn_unary f_log1p = (fn_unary)dlsym(h, "mpfr_log1p");
     fn_unary f_expm1 = (fn_unary)dlsym(h, "mpfr_expm1");
     fn_unary f_log2 = (fn_unary)dlsym(h, "mpfr_log2");
+    if (!get_ver || !init2 || !clear || !set_d || !set_str || !get_d ||
+        !nan_p || !inf_p || !zero_p || !sbit || !f_erf || !f_erfc ||
+        !f_gamma || !f_lgamma || !f_log1p || !f_expm1 || !f_log2) {
+        fprintf(stderr, "dlsym libmpfr symbol resolution failed\n");
+        dlclose(h);
+        return 5;
+    }
 
     mpfr_t mx_d, mx_s, my_d, my_s;
     init2(mx_d, 53);
@@ -245,12 +252,23 @@ def _run_mpfr_corpus_check(txt_path: Path) -> Dict[str, Any]:
         if on_windows:
             wc = _to_wsl_path(c_p)
             wt = _to_wsl_path(txt_path)
-            cmd = [
-                "wsl",
-                "bash",
-                "-c",
-                f"set -e; gcc -O2 -fno-fast-math '{wc}' -o /tmp/zk_orth3 -ldl -lm; /tmp/zk_orth3 '{wt}'; rm -f /tmp/zk_orth3",
-            ]
+            script = (
+                "set -e\n"
+                "tmpd=$(mktemp -d)\n"
+                "trap 'rm -rf \"$tmpd\"' EXIT\n"
+                f"gcc -O2 -fno-fast-math '{wc}' -o \"$tmpd/zk_orth3\" -ldl -lm\n"
+                f"\"$tmpd/zk_orth3\" '{wt}'\n"
+            )
+            p = subprocess.run(
+                ["wsl", "bash", "-s"],
+                input=script.encode("utf-8"),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=60,
+            )
+            rc = p.returncode
+            out_s = p.stdout.decode("utf-8", errors="replace")
+            err_s = p.stderr.decode("utf-8", errors="replace")
         else:
             if not (Path("/usr/lib/x86_64-linux-gnu/libmpfr.so.6").exists() or Path("/usr/lib/aarch64-linux-gnu/libmpfr.so.6").exists()):
                 if not shutil.which("gcc"):
@@ -258,10 +276,13 @@ def _run_mpfr_corpus_check(txt_path: Path) -> Dict[str, Any]:
             exe = Path(td) / "zk_orth3"
             subprocess.check_call(["gcc", "-O2", "-fno-fast-math", str(c_p), "-o", str(exe), "-ldl", "-lm"])
             cmd = [str(exe), str(txt_path)]
-        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=60)
-        if p.returncode != 0:
-            return {"status": "FAILED", "passed": False, "error": (p.stdout + "\n" + p.stderr).strip()}
-        last = [ln.strip() for ln in p.stdout.splitlines() if ln.strip().startswith("{")][-1]
+            p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=60)
+            rc = p.returncode
+            out_s = p.stdout
+            err_s = p.stderr
+        if rc != 0:
+            return {"status": "FAILED", "passed": False, "error": (out_s + "\n" + err_s).strip()}
+        last = [ln.strip() for ln in out_s.splitlines() if ln.strip().startswith("{")][-1]
         doc = json.loads(last)
         return {"status": "PASSED", "passed": int(doc.get("mismatches", 1)) == 0, **doc}
 

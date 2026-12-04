@@ -1,0 +1,115 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-NEMESIS-V1",
+  "generated_at": "2026-12-04T11:10:33Z",
+  "passed": true,
+  "clean_baseline_passed": true,
+  "mutations_caught": 15,
+  "total_mutations": 15,
+  "mutations": {
+    "01_forged_ed25519_sig": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "3_ed25519_and_openssl",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "02_manifest_verifier_exclusion": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "2_sha256sums_zero_exclusions",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "03_forged_pubkey_fingerprint": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "4_pinned_pubkey_fingerprint",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "04_injected_private_key_leak": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "5_zero_private_keys_exported",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "05_hidden_node20_deprecation_warning": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "6_amphimartyria_ii_node24_zero_warnings",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "06_wrong_attestation_signer_repo": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "10_orthotes_iii_chronos_ii_sphragis_iii",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "07_arm64_architecture_spoof": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "7_architekton_arm64_and_autogenesis",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "08_metron_iv_weakened_sync_off": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "8_metron_iv_group_commit_synchronous_full",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "09_mnemosyne_iii_acknowledged_loss": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "9_mnemosyne_iii_10k_abrupt_kills",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "10_orthotes_iii_unexplained_divergence": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "10_orthotes_iii_chronos_ii_sphragis_iii",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "11_epistemarchia_stale_artifact_hash": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "11_epistemarchia_claim_graph",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "12_false_heterosilicon_pass_declaration": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "12_release_honesty_boundaries",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "13_sha256sums_path_traversal_entry": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "2_sha256sums_zero_exclusions",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "14_rogue_unhashed_file_injected": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "2_sha256sums_zero_exclusions",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "15_tampered_auditor_kit_zip_entry": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "14_auditor_kit_zip_100pct_coverage",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    }
+  }
+}

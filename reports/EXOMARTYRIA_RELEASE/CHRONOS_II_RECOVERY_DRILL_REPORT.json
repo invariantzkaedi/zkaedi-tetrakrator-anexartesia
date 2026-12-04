@@ -1,0 +1,17 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-CHRONOS-II-V1",
+  "generated_at": "2026-12-04T10:28:01Z",
+  "passed": true,
+  "drills": {
+    "delegation_valid_window_accepted": true,
+    "delegation_expired_rejected": true,
+    "compromised_unanchored_receipt_rejected": true,
+    "compromised_precompromise_anchored_verified": true,
+    "compromised_delegation_revoked_live": true,
+    "emergency_replacement_key_delegation_active": true,
+    "isolated_backup_restore_and_rollback_guard_intact": true,
+    "tampered_backup_manifest_rejected": true,
+    "delegation_key_id_spoof_rejected": true
+  },
+  "elapsed_s": 0.072
+}
