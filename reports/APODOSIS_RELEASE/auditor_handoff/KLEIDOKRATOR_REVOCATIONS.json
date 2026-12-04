@@ -1,0 +1,9 @@
+{
+  "protocol": "ZKAEDI-KLEIDOKRATOR-CRL-V1",
+  "algorithm": "Ed25519-RFC8032-V1",
+  "root_key_id": "ec00ba4a10dd4858",
+  "crl_epoch": 1,
+  "generated_at_utc": "2026-12-04T12:19:01Z",
+  "revocations": [],
+  "signature_hex": "7d79891d5fc48266f9e1e159243eb65b753e1666aebe1d34f982fe78f6680100bd3c84ff91eeb96b6372053ad6253f266794ecb2d296526bd53118f77a911c08"
+}

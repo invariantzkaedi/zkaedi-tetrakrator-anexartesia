@@ -1,0 +1,4 @@
+ZKAEDI APODOSIS v11.0.0 — Pinned Release Ed25519 Public Key Fingerprint
+Key ID (16-hex): d2157ee73ce960ea
+PEM File SHA-256: e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112
+Raw Public Key Hex: 76430eb2a324237316e2816956b3546ae5d29b749931f88998192d1b220280f4

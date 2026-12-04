@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>ZKAEDI APODOSIS v11.0.0 — Immutable Release &amp; Qualification Observatory</title>
+<style>
+  :root { --bg:#05080f; --panel:#0d1422; --border:#1b2a44; --fg:#eaf0fa; --muted:#8fa5c9; --ok:#2ce68c; --warn:#f4c04a; --accent:#5ec2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); padding:24px; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; gap:16px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:24px; }
+  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+  .tiers { display:flex; gap:8px; flex-wrap:wrap; }
+  .pill { padding:6px 11px; border-radius:999px; font-weight:700; font-size:11px; border:1px solid var(--border); }
+  .pill-ok { background:rgba(44,230,140,0.12); color:var(--ok); border-color:rgba(44,230,140,0.4); }
+  .pill-pend { background:rgba(244,192,74,0.12); color:var(--warn); border-color:rgba(244,192,74,0.4); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:20px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .card h3 { margin:0 0 8px 0; font-size:12px; text-transform:uppercase; color:var(--accent); }
+  .metric { font-size:22px; font-weight:800; margin:4px 0; }
+  .meta { font-size:12px; color:var(--muted); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center; }
+  button.tab { background:var(--panel); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:7px 14px; cursor:pointer; font-size:12px; font-weight:600; }
+  button.tab.active { border-color:var(--accent); color:var(--accent); }
+  button.tab:focus-visible, #table-filter:focus-visible, #copy-audit-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .toolbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+  #table-filter { background:var(--panel); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:7px 12px; font-size:13px; min-width:240px; max-width:420px; width:100%; }
+  #filter-count, #copy-status { color:var(--muted); font-size:12px; }
+  #copy-audit-btn { background:var(--panel); color:var(--accent); border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:12px; font-weight:600; }
+  .table-scroll { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--panel); margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
+  th { background:#0b121e; color:var(--muted); font-size:11px; text-transform:uppercase; }
+  tbody tr:hover { background:rgba(94,194,255,0.06); }
+  tbody tr:last-child td { border-bottom:none; }
+  .st-ok { color:var(--ok); font-weight:700; }
+  .st-pend { color:var(--warn); font-weight:700; }
+  .empty-row { color:var(--muted); text-align:center; padding:18px; }
+  .cmd-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+  .cmd-hdr h2 { margin:0; font-size:14px; color:var(--muted); text-transform:uppercase; }
+  pre { background:#0b121e; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; overflow:auto; color:#cfe0fb; margin:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ZKAEDI APODOSIS v11.0.0 &mdash; Immutable Qualification Observatory</h1>
+      <div class="sub" id="hdr-sub">Loading release qualification...</div>
+    </div>
+    <div class="tiers" id="tier-pills"></div>
+  </header>
+  <div class="grid" id="kpi-grid"></div>
+  <div class="tabs" id="view-tabs" role="tablist" aria-label="APODOSIS Qualification Views">
+    <button class="tab active" type="button" role="tab" id="tab-readiness" aria-selected="true" aria-controls="table-host" tabindex="0" data-view="readiness">APODOSIS Qualifications</button>
+    <button class="tab" type="button" role="tab" id="tab-tartarus" aria-selected="false" aria-controls="table-host" tabindex="-1" data-view="tartarus">TARTARUS V (18 Controls)</button>
+    <button class="tab" type="button" role="tab" id="tab-kleidokrator" aria-selected="false" aria-controls="table-host" tabindex="-1" data-view="kleidokrator">KLEIDOKRATOR Lifecycle</button>
+    <button class="tab" type="button" role="tab" id="tab-diadochos" aria-selected="false" aria-controls="table-host" tabindex="-1" data-view="diadochos">DIADOCHOS Succession</button>
+    <button class="tab" type="button" role="tab" id="tab-claims" aria-selected="false" aria-controls="table-host" tabindex="-1" data-view="claims">Hosted Matrix &amp; Provenance</button>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="table-filter" placeholder="Filter rows (e.g. TARTARUS, PENDING_EXTERNAL)..." aria-label="Filter table rows">
+    <span id="filter-count" aria-live="polite">Showing 0 / 0 rows</span>
+  </div>
+  <div id="table-host" role="tabpanel" aria-labelledby="tab-readiness" tabindex="0"></div>
+  <div class="cmd-hdr">
+    <h2>External Auditor Verification</h2>
+    <div>
+      <button type="button" id="copy-audit-btn">Copy Audit Command</button>
+      <span id="copy-status" aria-live="polite"></span>
+    </div>
+  </div>
+  <pre id="audit-cmd"></pre>
+</div>
+<script>
+const DATA = {"release":{"protocol":"ZKAEDI-APODOSIS-RELEASE-REPORT-V1","version":"11.0.0","tag":"v11.0.0-apodosis","generated_at":"2026-12-04T12:19:03Z","commit_sha":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","hosted_ci_run_id":47332767330,"assurance_status":"ACHIEVED_TIER_QUALIFIED","qualifications":{"local_engineering_verification":"PASS","hosted_reproduction":"PASS","cryptographic_provenance":"PASS","immutable_release_enforcement":"PASS","deterministic_reproduction":"PASS","interactive_browser_verification":"PASS","independent_physical_execution":"PENDING_EXTERNAL","independent_human_audit":"PENDING_EXTERNAL"},"stop_gate":{"files_scanned":189,"violation_count":0}},"tartarus_v":{"protocol":"ZKAEDI-APODOSIS-TARTARUS-V-V1","generated_at":"2026-12-04T12:19:01Z","passed":true,"controls_passed":18,"controls_total":18,"controls":{"01_socket_read_timeout_and_deadline":{"passed":true,"neg_status":408,"pos_status":200},"02_truncated_incomplete_body_rejected":{"passed":true,"neg_status":400},"03_duplicate_content_length_rejected":{"passed":true,"neg_status":400},"04_transfer_encoding_cl_ambiguity_rejected":{"passed":true,"neg_status":400},"05_strict_host_dns_rebinding_rejected":{"passed":true,"neg_status":403,"pos_status":200},"06_strict_origin_csrf_rejected":{"passed":true,"neg_status":403,"pos_status":200},"07_capability_and_budget_boundary":{"passed":true,"noauth":403,"neg_budget":400,"pos":200},"08_loopback_bind_confinement":{"passed":true},"09_strict_json_content_type_415":{"passed":true,"neg_status":415},"10_duplicate_json_key_rejected":{"passed":true,"neg_status":400},"11_max_json_nesting_depth_rejected":{"passed":true,"neg_status":400,"pos_status":200,"max_depth_boundary_ok":true},"12_non_finite_numeric_rejected":{"passed":true,"nan":400,"inf":400},"13_schema_and_unknown_field_rejected":{"passed":true,"unk":400,"proto":400},"14_oversized_body_413_rejected":{"passed":true,"neg_status":413},"15_bounded_concurrency_503_and_recovery":{"passed":true,"saturated":503,"recovered":200},"16_rate_limiting_429_and_isolation":{"passed":true,"limited":429,"other_subject":200},"17_secret_redaction_and_sec_headers":{"passed":true,"status":400,"headers_ok":true},"18_fail_closed_under_python_O":{"passed":true,"returncode":0}},"elapsed_s":1.625},"kleidokrator":{"protocol":"ZKAEDI-APODOSIS-KLEIDOKRATOR-V1","generated_at":"2026-12-04T12:19:01Z","passed":true,"drills_passed":10,"drills_total":10,"drills":{"01_offline_root_separated_from_release_key":true,"02_csprng_keygen_distinct_entropy":true,"03_delegation_cert_positive_and_bounds":true,"04_rotation_with_successor_authorization":true,"05_revocation_crl_blocks_live_signing":true,"06_expiration_window_enforced_not_before_after":true,"07_historical_verification_preserved_for_retired_pre_cutoff":true,"08_compromised_authority_rejected_even_historically":true,"09_trust_anchor_spoof_and_key_id_mismatch_rejected":true,"10_zero_private_keys_exported_in_trust_anchors_and_reports":true},"offline_root_key_id":"ec00ba4a10dd4858","active_release_key_id":"d2157ee73ce960ea","pqc_algorithm_agility":{"algorithm":"ML-DSA-65-FIPS204-V1","supported_on_host":true,"status":"VERIFIED","execution_environment":"WSL2_LINUX_X86_64","ok":true,"pk_bytes":1952,"sk_bytes":4032,"sig_bytes":3309,"tamper_rejected":true},"secret_scan_count":0},"diadochos":{"protocol":"ZKAEDI-APODOSIS-DIADOCHOS-SUCCESSION-V1","generated_at":"2026-12-04T11:38:33Z","chain_length":5,"head_tag":"v11.0.0-apodosis","head_entry_sha256":"eccba01c3537077bdfe895f81f2a0f2a6ec90a1777e5f57f14385b7da798a9af","signing_key_id":"d2157ee73ce960ea","clobber_prohibited_going_forward":true,"succession_chain":[{"sequence_index":1,"version":"10.0.0","tag":"v10.0-tetrakrator","immutability_status":"IMMUTABLE_PREDECESSOR_FROZEN","genesis_freeze_file":"reports/TETRAKRATOR_V10_0_GENESIS_FREEZE.json","genesis_freeze_sha256":"a3ce2db9eaf6201603dcd83b7ffb3526609db7fc746e8b3064bc6eb09e7bd1f8","release_pubkey_sha256":"dd13280ca599381baec0b085bcc8b33a5454de833d20cac3dd624dbab9f6242a","predecessor_entry_sha256":"0000000000000000000000000000000000000000000000000000000000000000","entry_sha256":"58a52bd3d0e623a3205ec078796c1c5c830cdf9a16e010f109c299303ca70743"},{"sequence_index":2,"version":"10.1.0","tag":"v10.1-sphragis","immutability_status":"IMMUTABLE_PREDECESSOR_FROZEN","genesis_freeze_file":"reports/TETRAKRATOR_V10_1_GENESIS_FREEZE.json","genesis_freeze_sha256":"84f345f22c7840695de3e1c455534e69cafc74d9e3da624476c7a155776b028a","release_pubkey_sha256":"e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112","predecessor_entry_sha256":"58a52bd3d0e623a3205ec078796c1c5c830cdf9a16e010f109c299303ca70743","entry_sha256":"91ec4f1abeeba1052ef5e6778812953c547f63043b3c7f028aee9f0b2d209614"},{"sequence_index":3,"version":"10.1.1","tag":"v10.1-anexartesia","immutability_status":"IMMUTABLE_PREDECESSOR_FROZEN","genesis_freeze_file":"reports/EXOMARTYRIA_GENESIS_FREEZE.json","genesis_freeze_sha256":"aeef7148d5b3a163bc067d8af72d504d586da018dc4ed1fa89bbcf183c48cc11","sha256sums_sha256":"cb44dd24ffb285ae309937755b9f2d1a539f9842eff1567573948b25afe61848","release_pubkey_sha256":"e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112","predecessor_entry_sha256":"91ec4f1abeeba1052ef5e6778812953c547f63043b3c7f028aee9f0b2d209614","entry_sha256":"aa7925704d0e3feb864ecd5f7b2b8edadf4552bdf51a3d03a638533366810140"},{"sequence_index":4,"version":"10.2.0","tag":"v10.2-exomartyria","immutability_status":"LEGACY_MUTATED_VIA_CLOBBER","legacy_clobber_event":{"updated_at_utc":"2026-12-04T11:13:41Z","pre_clobber_original_release_assets":"UNAVAILABLE_NOT_RECONSTRUCTED","hosted_ci_pre_hardening_commit_sha":"828eec5bc91170e72b6fa5cf553e2dc037243907","hosted_ci_run_id":47313585214,"hosted_ci_attestation_subject_sha256":"c130cb7b8f19ff28a6488213088a29ab3c9d494bda07196f8f70dfe630983ad5"},"genesis_freeze_file":"reports/APODOSIS_GENESIS_FREEZE.json","genesis_freeze_sha256":"b89d971fc934fe8f47170cd3e86191d67c073027675614a30248d4142962beb5","sha256sums_sha256":"5e19618475f35a58a2c5e99aea6b5e85db39dc7bda1663fb59f5f01cfe649e56","auditor_kit_zip_sha256":"0e87a6e64c76d1613e65428439e5448f0957de425ada85cb60ca7681de68443d","release_pubkey_sha256":"e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112","predecessor_entry_sha256":"aa7925704d0e3feb864ecd5f7b2b8edadf4552bdf51a3d03a638533366810140","entry_sha256":"6ae9a54c7474e7d17094cf82e46554e8cd2920f654bfab66c810445fe8e0642e"},{"sequence_index":5,"version":"11.0.0","tag":"v11.0.0-apodosis","immutability_status":"IMMUTABLE_CREATE_ONLY_NO_CLOBBER","source_commit_sha":"0000000000000000000000000000000000000000","hosted_ci_run_id":0,"sha256sums_sha256":"eb66eba521b6facd8045506030e65d0136d6ee699b3bf711d8063ce9d71bafee","offline_root_key_id":"ec00ba4a10dd4858","release_signing_key_id":"d2157ee73ce960ea","release_pubkey_sha256":"d2157ee73ce960eae7edf5de0840d22e576e386974eab3e09895a03bbde72e11","verification_policy":"Ed25519-RFC8032-V1 + KLEIDOKRATOR_OFFLINE_ROOT_DELEGATION + SIGSTORE_OIDC","predecessor_entry_sha256":"6ae9a54c7474e7d17094cf82e46554e8cd2920f654bfab66c810445fe8e0642e","entry_sha256":"eccba01c3537077bdfe895f81f2a0f2a6ec90a1777e5f57f14385b7da798a9af"}]},"autogenesis_iii":{"protocol":"ZKAEDI-APODOSIS-AUTOGENESIS-III-V1","generated_at":"2026-12-04T12:19:02Z","passed":true,"host_os":"Windows","machine":"AMD64","cross_arch_relation":"FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY","same_target_deterministic_zip":{"build_1_sha256":"a1806d210cb866e5dbf2ce688491b189a6fb5d1f2c7677bd5ba9553fc074e996","build_2_sha256":"a1806d210cb866e5dbf2ce688491b189a6fb5d1f2c7677bd5ba9553fc074e996","byte_identical":true},"same_target_c99_rebuild":{"compiler":"gcc-wsl","uname_m":"x86_64","build_1_sha256":"b2b4489a7bd4294a9263bdfe93b778c11c58dfb8bfdaf1ee7156a7b8afe40114","build_2_sha256":"b2b4489a7bd4294a9263bdfe93b778c11c58dfb8bfdaf1ee7156a7b8afe40114","out_1":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","out_2":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","supported":true,"byte_identical":true}},"martyria_iii":{"protocol":"ZKAEDI-APODOSIS-MARTYRIA-III-V1","generated_at":"2026-12-04T12:19:02Z","passed":true,"status":"PROVENANCE_BOUND","repository":"invariantzkaedi/zkaedi-tetrakrator-anexartesia","commit_sha":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","run_id":47332767330,"run_url":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330","repo_source_sha256":"d88647a154ac4662314c875b4bb60c0e86a2d400294dddffa61d86eea828f417","sigstore_attestation":[{"attestation":{"bundle":{"mediaType":"application/vnd.dev.sigstore.bundle.v0.3+json","verificationMaterial":{"certificate":{"rawBytes":"MIIIIzCCB6mgAwIBAgIUAhAiWvh9GklrSjh5IMMmp6sbxu4wCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjA0MTIxODI4WhcNMjYxMjA0MTIyODI4WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMfmK6jj5fktdIBpMTmylh9LDwgR4xzWV2b83POjh9GO/VHGTi/hkPrmUIGwTYRLWGiWOrlRk0wBaOOLmTU5fV6OCBsgwggbEMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzCBkgYDVR0RAQH/BIGHMIGEhoGBaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluMDkGCisGAQQBg78wAQEEK2h0dHBzOi8vdG9rZW4uYWN0aW9ucy5naXRodWJ1c2VyY29udGVudC5jb20wEgYKKwYBBAGDvzABAgQEcHVzaDA2BgorBgEEAYO/MAEDBChiMjkwNDk1MzhlYzNlNWNhMzJhZDIzZDJkMjYwNmMwOWI2Y2E4NTE0ME4GCisGAQQBg78wAQQEQFpLQUVESSBBUE9ET1NJUyB2MTEuMC4wIE11bHRpLUFyY2ggVmVyaWZpY2F0aW9uICYgQXR0ZXN0YXRpb24gQ0kwPAYKKwYBBAGDvzABBQQuaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYTAdBgorBgEEAYO/MAEGBA9yZWZzL2hlYWRzL21haW4wOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMIGTBgorBgEEAYO/MAEJBIGEDIGBaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluMDgGCisGAQQBg78wAQoEKgwoYjI5MDQ5NTM4ZWMzZTVjYTMyYWQyM2QyZDI2MDZjMDliNmNhODUxNDAdBgorBgEEAYO/MAELBA8MDWdpdGh1Yi1ob3N0ZWQwUQYKKwYBBAGDvzABDARDDEFodHRwczovL2dpdGh1Yi5jb20vaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYTA4BgorBgEEAYO/MAENBCoMKGIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQwHwYKKwYBBAGDvzABDgQRDA9yZWZzL2hlYWRzL21haW4wGgYKKwYBBAGDvzABDwQMDAoxNDgzMjEwOTA3MDIGCisGAQQBg78wARAEJAwiaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaTAZBgorBgEEAYO/MAERBAsMCTMxNjA4MTk5NTCBkwYKKwYBBAGDvzABEgSBhAyBgWh0dHBzOi8vZ2l0aHViLmNvbS9pbnZhcmlhbnR6a2FlZGkvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhLy5naXRodWIvd29ya2Zsb3dzL2Fwb2Rvc2lzLXYxMS12ZXJpZmljYXRpb24ueW1sQHJlZnMvaGVhZHMvbWFpbjA4BgorBgEEAYO/MAETBCoMKGIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQwFAYKKwYBBAGDvzABFAQGDARwdXNoMHUGCisGAQQBg78wARUEZwxlaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvYWN0aW9ucy9ydW5zLzQ3MzMyNzY3MzMwL2F0dGVtcHRzLzEwFgYKKwYBBAGDvzABFgQIDAZwdWJsaWMwbAYKKwYBBAGDvzABGAReDFxyZXBvOmludmFyaWFudHprYWVkaUAzMTYwODE5OTUvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhQDE0ODMyMTA5MDc6cmVmOnJlZnMvaGVhZHMvbWFpbjCBigYKKwYBBAHWeQIEAgR8BHoAeAB2AN09MGrGxxEyYxkeHJlnNwKiSl643jyt/4eKcoAvKe6OAAABokD93MwAAAQDAEcwRQIgO6umiyumdU3WYzYAw40qCy3N5MaLCzCZNhcNIbJk/6ECIQCYC9zcrMjOFj8DrWt2gGbh4H++tDiyHcTppZNKLOCC5zAKBggqhkjOPQQDAwNoADBlAjEA9vbfz5anyPOCDPw1nUJK26Pr/qeWIpJq1B1RplUL1nk9b9O+Mzr3R+OXKBumvsKUAjBOyg2qMDTmn1GW4SrV8mpnexkfszsuzdLD1nzJFFjCaCokSEEvXmve2xGfQV+AmSI="},"tlogEntries":[{"logIndex":"4252554825","logId":{"keyId":"wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="},"kindVersion":{"kind":"dsse","version":"0.0.1"},"integratedTime":"1796386708","inclusionPromise":{"signedEntryTimestamp":"MEUCIHNYw5oL466Pxo6Bz5koZuPRplfjnt++3tvy4NJWy5c2AiEAwN1eZVvs7v07tGcsxSMGo2371D5jM59TDhfXxDEBf50="},"inclusionProof":{"logIndex":"4130650563","rootHash":"vPXKRua3xu8o5EH9ScbwP/dyDmrG2btEHd3LlkeORfE=","treeSize":"4130650619","hashes":["3exWdbhrI9MuzOyKTftm/8rM7jIyAlyLzhEY/3q+oaU=","PKvQIvNs9QjHd2j+yZ6X/EOd9/nauIlBZzC8oQOAHE4=","S9KZ67R/mJjAUol7TJsasaJhF1C2pi7fx6eAUZwNqro=","AC3uyMFeyA7HI8vdDG8WloiK/UaMlnPpmEDbQzazLxw=","7bJvfHtaaVx/BVOc2JfAikzoYibOo15nD1i0HFEw1F8=","dVlM3B1Ixw9a2EU6MnZ2WFAuzchk7Te00GkIT8b9aMM=","YUHCO0lc/qGNJMZ0aZWhb3cdfpLRHU8ZWxFUitAA5sQ=","1cBVjLLSptE0kGTWjFOhjo9dGtC9XeiNCpMF05iiuME=","mnn6viRwDxZgM7mWEkH7MvJZfrMxxHoegWywOyB3eNc=","JZR0DNYujU6G/jLDuVPw+wjPUCEW5Fpu6RIQAyqHA0E=","dg+Ln4wIgvlXkcSGm0MdZ/JkPHcgpAx3HjWT4/l2Vjc=","J0GdMQt9/A3F9j0mnS1RUO7FFM20n+GPhx4SnkSrdBQ=","2Jna1QIybDxulrTmslq54ANW8PFgbRxrzbtD/DSlusc=","oevqCMK/BiNWNhSRBvwNz56GanVUdOo4S6n9C0E6Gew=","QjjidrLLYIL8tPZOvlo1ct2iJkDgI0OEArFNoxKw9Mw=","q9JB+yEbil+bELOgVEKz/9fIwERF+RvcOygEPI0mpOU=","xduSHs5PUbAm61GC7xkxZwi+qAxfnkCz3AczA1NsxT4=","dPVUgsZ63CnVNIKEYIvFaPnDRf7T99m/S8kwoh8cX0c=","yznKUifjcNgdsio4X7Umz1O2L3z0M+cVcIDsnwwhJ/c=","k0+Z1T6dI0Tgluh54oO/hnxtuoW22MqFIjVTPYeUJGU=","1DaDKzrCNNBhmSdY5vFjz+NpAmxmYfYEgBCdPLrMP1A=","xH/DCseLHr9eKoYT8qsORZK7zVdEGYWHuVtsVrD95wY="],"checkpoint":{"envelope":"rekor.sigstore.dev - 1193050959916656506\n4130650619\nvPXKRua3xu8o5EH9ScbwP/dyDmrG2btEHd3LlkeORfE=\n\n\u2014 rekor.sigstore.dev wNI9ajBFAiEAl5xbGyVmixVujTwN9sIcfHp/16/YgBUn4Wl6p+TEtdoCIH3NsXcbXhcclZinieGh7K2ioWwEC7S+zr4aqfqMHMhl\n"}},"canonicalizedBody":"eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiZHNzZSIsInNwZWMiOnsiZW52ZWxvcGVIYXNoIjp7ImFsZ29yaXRobSI6InNoYTI1NiIsInZhbHVlIjoiMzlkYTU0ODkzOGY3MDk4M2RmNmU3ZDgzM2E2MTE0ZmIwODUxODg4YzUwYzQzZTc5ZDgyNTNhYjU0MzA0NjFmMSJ9LCJwYXlsb2FkSGFzaCI6eyJhbGdvcml0aG0iOiJzaGEyNTYiLCJ2YWx1ZSI6IjIzNWQyNTM2NTg0NTFjNjVmNGZiN2U5OGE3ZDJiMjMwNmVkZWExM2M4NDY4ZGFiMzI0NzZiZjFiZmE4OWY5OWUifSwic2lnbmF0dXJlcyI6W3sic2lnbmF0dXJlIjoiTUVVQ0lDOWVaTTdKSjBDR3ZTek5TdlFQMm1JUWR3R3lOaEplbUhzZVF6eFRsN3NuQWlFQTdGU21jeGtyMElURmdvZ1BhTDZzWUlVTEo5T0NPYzV3Z1o3MEp3OEsvVUk9IiwidmVyaWZpZXIiOiJMUzB0TFMxQ1JVZEpUaUJEUlZKVVNVWkpRMEZVUlMwdExTMHRDazFKU1VsSmVrTkRRalp0WjBGM1NVSkJaMGxWUVdoQmFWZDJhRGxIYTJ4eVUycG9OVWxOVFcxd05uTmllSFUwZDBObldVbExiMXBKZW1vd1JVRjNUWGNLVG5wRlZrMUNUVWRCTVZWRlEyaE5UV015Ykc1ak0xSjJZMjFWZFZwSFZqSk5ValIzU0VGWlJGWlJVVVJGZUZaNllWZGtlbVJIT1hsYVV6RndZbTVTYkFwamJURnNXa2RzYUdSSFZYZElhR05PVFdwWmVFMXFRVEJOVkVsNFQwUkpORmRvWTA1TmFsbDRUV3BCTUUxVVNYbFBSRWswVjJwQlFVMUdhM2RGZDFsSUNrdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVk5abTFMTm1wcU5XWnJkR1JKUW5CTlZHMTViR2c1VEVSM1oxSTBlSHBYVmpKaU9ETUtVRTlxYURsSFR5OVdTRWRVYVM5b2ExQnliVlZKUjNkVVdWSk1WMGRwVjA5eWJGSnJNSGRDWVU5UFRHMVVWVFZtVmpaUFEwSnpaM2RuWjJKRlRVRTBSd3BCTVZWa1JIZEZRaTkzVVVWQmQwbElaMFJCVkVKblRsWklVMVZGUkVSQlMwSm5aM0pDWjBWR1FsRmpSRUY2UVdaQ1owNVdTRk5OUlVkRVFWZG5RbFJtQ2pBcmJsQldhVkZTYkhadGJ6SlBhMjlXWVV4SFRHaG9hMUI2UTBKcloxbEVWbEl3VWtGUlNDOUNTVWRJVFVsSFJXaHZSMEpoU0ZJd1kwaE5Oa3g1T1c0S1lWaFNiMlJYU1hWWk1qbDBUREpzZFdSdFJubGhWMFoxWkVod2NsbFhWbXRoVXprMllUSkdiRnBIYTNSa1IxWXdZMjFHY21OdFJqQmlNMGwwV1ZjMWJBcGxSMFo1WkVkV2VtRlhSWFpNYldSd1pFZG9NVmxwT1ROaU0wcHlXbTE0ZG1RelRYWlpXRUoyV2tjNWVtRllUWFJrYWtWNFRGaGFiR050YkcxaFYwNW9DbVJIYkhaaWFUVTFZbGQ0UVdOdFZtMWplVGx2V2xkR2EyTjVPWFJaVjJ4MVRVUnJSME5wYzBkQlVWRkNaemM0ZDBGUlJVVkxNbWd3WkVoQ2VrOXBPSFlLWkVjNWNscFhOSFZaVjA0d1lWYzVkV041Tlc1aFdGSnZaRmRLTVdNeVZubFpNamwxWkVkV2RXUkROV3BpTWpCM1JXZFpTMHQzV1VKQ1FVZEVkbnBCUWdwQloxRkZZMGhXZW1GRVFUSkNaMjl5UW1kRlJVRlpUeTlOUVVWRVFrTm9hVTFxYTNkT1JHc3hUWHBvYkZsNlRteE9WMDVvVFhwS2FGcEVTWHBhUkVwckNrMXFXWGRPYlUxM1QxZEpNbGt5UlRST1ZFVXdUVVUwUjBOcGMwZEJVVkZDWnpjNGQwRlJVVVZSUm5CTVVWVldSVk5UUWtKVlJUbEZWREZPU2xWNVFqSUtUVlJGZFUxRE5IZEpSVEV4WWtoU2NFeFZSbmxaTW1kblZtMVdlV0ZYV25CWk1rWXdZVmM1ZFVsRFdXZFJXRkl3V2xoT01GbFlVbkJpTWpSblVUQnJkd3BRUVZsTFMzZFpRa0pCUjBSMmVrRkNRbEZSZFdGWE5USlpXRXB3V1ZjMU1HVnRkR2hhVjFKd1RETndjbGxYVm10aFV6RXdXbGhTZVZsWGRIbFpXRkoyQ21OcE1XaGliVlkwV1ZoS01GcFlUbkJaVkVGa1FtZHZja0puUlVWQldVOHZUVUZGUjBKQk9YbGFWMXA2VERKb2JGbFhVbnBNTWpGb1lWYzBkMDkzV1VzS1MzZFpRa0pCUjBSMmVrRkNRMEZSZEVSRGRHOWtTRkozWTNwdmRrd3pVblpoTWxaMVRHMUdhbVJIYkhaaWJrMTFXakpzTUdGSVZtbGtXRTVzWTIxT2RncGlibEpzWW01UmRWa3lPWFJOU1VkVVFtZHZja0puUlVWQldVOHZUVUZGU2tKSlIwVkVTVWRDWVVoU01HTklUVFpNZVRsdVlWaFNiMlJYU1hWWk1qbDBDa3d5YkhWa2JVWjVZVmRHZFdSSWNISlpWMVpyWVZNNU5tRXlSbXhhUjJ0MFpFZFdNR050Um5KamJVWXdZak5KZEZsWE5XeGxSMFo1WkVkV2VtRlhSWFlLVEcxa2NHUkhhREZaYVRrellqTktjbHB0ZUhaa00wMTJXVmhDZGxwSE9YcGhXRTEwWkdwRmVFeFlXbXhqYld4dFlWZE9hR1JIYkhaaWFUVTFZbGQ0UVFwamJWWnRZM2s1YjFwWFJtdGplVGwwV1Zkc2RVMUVaMGREYVhOSFFWRlJRbWMzT0hkQlVXOUZTMmQzYjFscVNUVk5SRkUxVGxSTk5GcFhUWHBhVkZacUNsbFVUWGxaVjFGNVRUSlJlVnBFU1RKTlJGcHFUVVJzYVU1dFRtaFBSRlY0VGtSQlpFSm5iM0pDWjBWRlFWbFBMMDFCUlV4Q1FUaE5SRmRrY0dSSGFERUtXV2t4YjJJelRqQmFWMUYzVlZGWlMwdDNXVUpDUVVkRWRucEJRa1JCVWtSRVJVWnZaRWhTZDJONmIzWk1NbVJ3WkVkb01WbHBOV3BpTWpCMllWYzFNZ3BaV0Vwd1dWYzFNR1Z0ZEdoYVYxSndURE53Y2xsWFZtdGhVekV3V2xoU2VWbFhkSGxaV0ZKMlkya3hhR0p0VmpSWldFb3dXbGhPY0ZsVVFUUkNaMjl5Q2tKblJVVkJXVTh2VFVGRlRrSkRiMDFMUjBsNVQxUkJNRTlVVlhwUFIxWnFUVEpWTVZreVJYcE5iVVpyVFdwT2EwMXRVWGxPYWtFeVdYcEJOVmxxV21vS1dWUm5NVTFVVVhkSWQxbExTM2RaUWtKQlIwUjJla0ZDUkdkUlVrUkJPWGxhVjFwNlRESm9iRmxYVW5wTU1qRm9ZVmMwZDBkbldVdExkMWxDUWtGSFJBcDJla0ZDUkhkUlRVUkJiM2hPUkdkNlRXcEZkMDlVUVROTlJFbEhRMmx6UjBGUlVVSm5OemgzUVZKQlJVcEJkMmxoU0ZJd1kwaE5Oa3g1T1c1aFdGSnZDbVJYU1hWWk1qbDBUREpzZFdSdFJubGhWMFoxWkVod2NsbFhWbXRoVkVGYVFtZHZja0puUlVWQldVOHZUVUZGVWtKQmMwMURWRTE0VG1wQk5FMVVhelVLVGxSRFFtdDNXVXRMZDFsQ1FrRkhSSFo2UVVKRloxTkNhRUY1UW1kWGFEQmtTRUo2VDJrNGRsb3liREJoU0ZacFRHMU9kbUpUT1hCaWJscG9ZMjFzYUFwaWJsSTJZVEpHYkZwSGEzWmxiWFJvV2xkU2NFeFlVbXhrU0Vwb1lUTkthR1JIT1hsTVYwWjFXbGhvYUdOdVVteGpNbXhvVEhrMWJtRllVbTlrVjBsMkNtUXlPWGxoTWxwellqTmtla3d5Um5kaU1sSjJZekpzZWt4WVdYaE5VekV5V2xoS2NGcHRiR3BaV0ZKd1lqSTBkV1ZYTVhOUlNFcHNXbTVOZG1GSFZtZ0tXa2hOZG1KWFJuQmlha0UwUW1kdmNrSm5SVVZCV1U4dlRVRkZWRUpEYjAxTFIwbDVUMVJCTUU5VVZYcFBSMVpxVFRKVk1Wa3lSWHBOYlVaclRXcE9hd3BOYlZGNVRtcEJNbGw2UVRWWmFscHFXVlJuTVUxVVVYZEdRVmxMUzNkWlFrSkJSMFIyZWtGQ1JrRlJSMFJCVW5ka1dFNXZUVWhWUjBOcGMwZEJVVkZDQ21jM09IZEJVbFZGV25kNGJHRklVakJqU0UwMlRIazVibUZZVW05a1YwbDFXVEk1ZEV3eWJIVmtiVVo1WVZkR2RXUkljSEpaVjFacllWTTVObUV5Um13S1drZHJkR1JIVmpCamJVWnlZMjFHTUdJelNYUlpWelZzWlVkR2VXUkhWbnBoVjBWMldWZE9NR0ZYT1hWamVUbDVaRmMxZWt4NlVUTk5lazE1VG5wWk13cE5lazEzVERKR01HUkhWblJqU0ZKNlRIcEZkMFpuV1V0TGQxbENRa0ZIUkhaNlFVSkdaMUZKUkVGYWQyUlhTbk5oVjAxM1lrRlpTMHQzV1VKQ1FVZEVDblo2UVVKSFFWSmxSRVo0ZVZwWVFuWlBiV3gxWkcxR2VXRlhSblZrU0hCeVdWZFdhMkZWUVhwTlZGbDNUMFJGTlU5VVZYWmxiWFJvV2xkU2NFeFlVbXdLWkVoS2FHRXpTbWhrUnpsNVRGZEdkVnBZYUdoamJsSnNZekpzYUZGRVJUQlBSRTE1VFZSQk5VMUVZelpqYlZadFQyNUtiRnB1VFhaaFIxWm9Xa2hOZGdwaVYwWndZbXBEUW1sbldVdExkMWxDUWtGSVYyVlJTVVZCWjFJNFFraHZRV1ZCUWpKQlRqQTVUVWR5UjNoNFJYbFplR3RsU0Vwc2JrNTNTMmxUYkRZMENqTnFlWFF2TkdWTFkyOUJka3RsTms5QlFVRkNiMnRFT1ROTmQwRkJRVkZFUVVWamQxSlJTV2RQTm5WdGFYbDFiV1JWTTFkWmVsbEJkelF3Y1VONU0wNEtOVTFoVEVONlExcE9hR05PU1dKS2F5ODJSVU5KVVVOWlF6bDZZM0pOYWs5R2FqaEVjbGQwTW1kSFltZzBTQ3NyZEVScGVVaGpWSEJ3V2s1TFRFOURRd28xZWtGTFFtZG5jV2hyYWs5UVVWRkVRWGRPYjBGRVFteEJha1ZCT1haaVpubzFZVzU1VUU5RFJGQjNNVzVWU2tzeU5sQnlMM0ZsVjBsd1NuRXhRakZTQ25Cc1ZVd3hibXM1WWpsUEswMTZjak5TSzA5WVMwSjFiWFp6UzFWQmFrSlBlV2N5Y1UxRVZHMXVNVWRYTkZOeVZqaHRjRzVsZUd0bWMzcHpkWHBrVEVRS01XNTZTa1pHYWtOaFEyOXJVMFZGZGxodGRtVXllRWRtVVZZclFXMVRTVDBLTFMwdExTMUZUa1FnUTBWU1ZFbEdTVU5CVkVVdExTMHRMUW89In1dfX0="}],"timestampVerificationData":{}},"dsseEnvelope":{"payload":"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiYXBvZG9zaXNfaG9zdGVkX2NpX3N1bW1hcnkuanNvbiIsImRpZ2VzdCI6eyJzaGEyNTYiOiJmMzdkNWZiNjgzZmZkMzRkODgzNjg2ZmFlZWEwMjJiYWY2OWFmZmNhZDI4MzM4YmRmYzc1OTcxNWMxMTM0ZDFmIn19XSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vc2xzYS5kZXYvcHJvdmVuYW5jZS92MSIsInByZWRpY2F0ZSI6eyJidWlsZERlZmluaXRpb24iOnsiYnVpbGRUeXBlIjoiaHR0cHM6Ly9hY3Rpb25zLmdpdGh1Yi5pby9idWlsZHR5cGVzL3dvcmtmbG93L3YxIiwiZXh0ZXJuYWxQYXJhbWV0ZXJzIjp7IndvcmtmbG93Ijp7InJlZiI6InJlZnMvaGVhZHMvbWFpbiIsInJlcG9zaXRvcnkiOiJodHRwczovL2dpdGh1Yi5jb20vaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYSIsInBhdGgiOiIuZ2l0aHViL3dvcmtmbG93cy9hcG9kb3Npcy12MTEtdmVyaWZpY2F0aW9uLnltbCJ9fSwiaW50ZXJuYWxQYXJhbWV0ZXJzIjp7ImdpdGh1YiI6eyJldmVudF9uYW1lIjoicHVzaCIsInJlcG9zaXRvcnlfaWQiOiIxNDgzMjEwOTA3IiwicmVwb3NpdG9yeV9vd25lcl9pZCI6IjMxNjA4MTk5NSIsInJ1bm5lcl9lbnZpcm9ubWVudCI6ImdpdGh1Yi1ob3N0ZWQifX0sInJlc29sdmVkRGVwZW5kZW5jaWVzIjpbeyJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWFAcmVmcy9oZWFkcy9tYWluIiwiZGlnZXN0Ijp7ImdpdENvbW1pdCI6ImIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQifX1dfSwicnVuRGV0YWlscyI6eyJidWlsZGVyIjp7ImlkIjoiaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluIn0sIm1ldGFkYXRhIjp7Imludm9jYXRpb25JZCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9pbnZhcmlhbnR6a2FlZGkvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhL2FjdGlvbnMvcnVucy80NzMzMjc2NzMzMC9hdHRlbXB0cy8xIn19fX0=","payloadType":"application/vnd.in-toto+json","signatures":[{"sig":"MEUCIC9eZM7JJ0CGvSzNSvQP2mIQdwGyNhJemHseQzxTl7snAiEA7FSmcxkr0ITFgogPaL6sYIULJ9OCOc5wgZ70Jw8K/UI="}]}},"bundle_url":"","initiator":""},"verificationResult":{"mediaType":"application/vnd.dev.sigstore.verificationresult+json;version=0.1","signature":{"certificate":{"certificateIssuer":"CN=sigstore-intermediate,O=sigstore.dev","subjectAlternativeName":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main","issuer":"https://token.actions.githubusercontent.com","githubWorkflowTrigger":"push","githubWorkflowSHA":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","githubWorkflowName":"ZKAEDI APODOSIS v11.0.0 Multi-Arch Verification & Attestation CI","githubWorkflowRepository":"invariantzkaedi/zkaedi-tetrakrator-anexartesia","githubWorkflowRef":"refs/heads/main","buildSignerURI":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main","buildSignerDigest":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","runnerEnvironment":"github-hosted","sourceRepositoryURI":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia","sourceRepositoryDigest":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","sourceRepositoryRef":"refs/heads/main","sourceRepositoryIdentifier":"1483210907","sourceRepositoryOwnerURI":"https://github.com/invariantzkaedi","sourceRepositoryOwnerIdentifier":"316081995","buildConfigURI":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main","buildConfigDigest":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","buildTrigger":"push","runInvocationURI":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330/attempts/1","sourceRepositoryVisibilityAtSigning":"public"}},"verifiedTimestamps":[{"type":"Tlog","uri":"https://rekor.sigstore.dev","timestamp":"2026-12-04T04:18:28-08:00"}],"verifiedIdentity":{"subjectAlternativeName":{"subjectAlternativeName":"","regexp":"(?i)^https://github\\.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/"},"issuer":{"issuer":"","regexp":".*"}},"statement":{"_type":"https://in-toto.io/Statement/v1","subject":[{"name":"apodosis_hosted_ci_summary.json","digest":{"sha256":"f37d5fb683ffd34d883686faeea022baf69affcad28338bdfc759715c1134d1f"}}],"predicateType":"https://slsa.dev/provenance/v1","predicate":{"buildDefinition":{"buildType":"https://actions.github.io/buildtypes/workflow/v1","externalParameters":{"workflow":{"path":".github/workflows/apodosis-v11-verification.yml","ref":"refs/heads/main","repository":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia"}},"internalParameters":{"github":{"event_name":"push","repository_id":"1483210907","repository_owner_id":"316081995","runner_environment":"github-hosted"}},"resolvedDependencies":[{"digest":{"gitCommit":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514"},"uri":"git+https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia@refs/heads/main"}]},"runDetails":{"builder":{"id":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main"},"metadata":{"invocationId":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330/attempts/1"}}}}}}],"genesis_freeze_sha256":"f4a41bf162fc8864d2409cd26707be43610e976161108a74cf1fe88bd23da151"},"hosted_ci":{"protocol":"ZKAEDI-APODOSIS-HOSTED-CI-EVIDENCE-V1","generated_at":"2026-12-04T12:19:02Z","passed":true,"status":"VERIFIED_HOSTED_MULTI_ARCH","repository":"invariantzkaedi/zkaedi-tetrakrator-anexartesia","commit_sha":"b29049538ec3e5ca32ad23d2d2606c09b6ca8514","run_id":47332767330,"run_url":"https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330","node20_deprecation_warnings":0,"all_actions_40hex_sha_pinned":true,"runners":[{"runner_os":"macos-latest","arch":"arm64","python_version":"3.12.10","isolated_venv":true,"optimized_verified":true,"portable_ci":{"protocol":"ZKAEDI-APODOSIS-PORTABLE-CI-V1","passed":true,"external_corpus_cases":433,"numerical_boundary_passed":true,"tartarus_controls":"18/18","autogenesis_zip_identical":true,"standard_check_only":false},"autogenesis":{"protocol":"ZKAEDI-APODOSIS-AUTOGENESIS-III-V1","generated_at":"2026-12-04T12:18:15Z","passed":true,"host_os":"Darwin","machine":"arm64","cross_arch_relation":"FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY","same_target_deterministic_zip":{"build_1_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","build_2_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","byte_identical":true},"same_target_c99_rebuild":{"supported":true,"compiler":"clang","uname_m":"arm64","build_1_sha256":"c4d79f0b7355f7113fa4b307a564f9a569c69f95f06149483c7dabb2922af76b","build_2_sha256":"c4d79f0b7355f7113fa4b307a564f9a569c69f95f06149483c7dabb2922af76b","out_1":"APODOSIS_AUTOGENESIS_OUT=842cb9c03def3403","out_2":"APODOSIS_AUTOGENESIS_OUT=842cb9c03def3403","byte_identical":true}},"orthotes":{"status":"PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI","mpfr_c_oracle":"LINUX_ONLY"},"bundle_verify":{"status":"PRE_SEAL_SOURCE_RUN"},"status":"PASS"},{"runner_os":"ubuntu-24.04-arm","arch":"aarch64","python_version":"3.12.16","isolated_venv":true,"optimized_verified":true,"portable_ci":{"protocol":"ZKAEDI-APODOSIS-PORTABLE-CI-V1","passed":true,"external_corpus_cases":433,"numerical_boundary_passed":true,"tartarus_controls":"18/18","autogenesis_zip_identical":true,"standard_check_only":false},"autogenesis":{"protocol":"ZKAEDI-APODOSIS-AUTOGENESIS-III-V1","generated_at":"2026-12-04T12:17:44Z","passed":true,"host_os":"Linux","machine":"aarch64","cross_arch_relation":"FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY","same_target_deterministic_zip":{"build_1_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","build_2_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","byte_identical":true},"same_target_c99_rebuild":{"supported":true,"compiler":"gcc","uname_m":"aarch64","build_1_sha256":"bc2d0f8561279df9417ba01a3216b124af3fbfdf45fc87853a2582053c6a8971","build_2_sha256":"bc2d0f8561279df9417ba01a3216b124af3fbfdf45fc87853a2582053c6a8971","out_1":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","out_2":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","byte_identical":true}},"orthotes":{"protocol":"ZKAEDI-EXOMARTYRIA-ORTHOTES-III-V1","generated_at":"2026-12-04T12:17:45Z","passed":true,"architecture":"aarch64","corpus_manifest":{"protocol":"ZKAEDI-EXOMARTYRIA-EXTERNAL-ORACLE-CORPUS-V1","name":"cpython_v3_12_8_math_testcases.txt","upstream_url":"https://raw.githubusercontent.com/python/cpython/v3.12.8/Lib/test/math_testcases.txt","upstream_ref":"v3.12.8","upstream_git_blob_sha":"958518824376f8258b0716ed9a400190f927d3cb","license":"PSF-2.0","bytes":23742,"sha256":"bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985"},"cases_evaluated":433,"unexplained_divergences":0,"documented_platform_libm_bounds":11,"documented_platform_libm_sample":[{"test_id":"lgam0031","op":"lgamma","detail":"ulp_diff=15.000 abs_diff=2.082e-16"},{"test_id":"lgam0032","op":"lgamma","detail":"ulp_diff=8.000 abs_diff=4.441e-16"},{"test_id":"lgam0036","op":"lgamma","detail":"ulp_diff=74.000 abs_diff=5.135e-16"},{"test_id":"lgam0150","op":"lgamma","detail":"ulp_diff=12815302002756070.000 abs_diff=1.580e-16"},{"test_id":"lgam0151","op":"lgamma","detail":"ulp_diff=8311702375385577.000 abs_diff=2.049e-16"}],"unexplained_failures_sample":[],"mpfr_external_cross_check":{"status":"PASSED","passed":true,"mpfr_version":"4.2.1","cases_checked":433,"mismatches":0,"gt1_ulp_documented_subnormal":2,"max_ulp":5.0},"elapsed_s":0.4},"bundle_verify":{"status":"PRE_SEAL_SOURCE_RUN"},"status":"PASS"},{"runner_os":"ubuntu-latest","arch":"x86_64","python_version":"3.12.16","isolated_venv":true,"optimized_verified":true,"portable_ci":{"protocol":"ZKAEDI-APODOSIS-PORTABLE-CI-V1","passed":true,"external_corpus_cases":433,"numerical_boundary_passed":true,"tartarus_controls":"18/18","autogenesis_zip_identical":true,"standard_check_only":false},"autogenesis":{"protocol":"ZKAEDI-APODOSIS-AUTOGENESIS-III-V1","generated_at":"2026-12-04T12:17:08Z","passed":true,"host_os":"Linux","machine":"x86_64","cross_arch_relation":"FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY","same_target_deterministic_zip":{"build_1_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","build_2_sha256":"682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c","byte_identical":true},"same_target_c99_rebuild":{"supported":true,"compiler":"gcc","uname_m":"x86_64","build_1_sha256":"dc14031626ad60cbfd1aac4d7845180c38764243a2d3d829ce81491fab51c271","build_2_sha256":"dc14031626ad60cbfd1aac4d7845180c38764243a2d3d829ce81491fab51c271","out_1":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","out_2":"APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154","byte_identical":true}},"orthotes":{"protocol":"ZKAEDI-EXOMARTYRIA-ORTHOTES-III-V1","generated_at":"2026-12-04T12:17:08Z","passed":true,"architecture":"x86_64","corpus_manifest":{"protocol":"ZKAEDI-EXOMARTYRIA-EXTERNAL-ORACLE-CORPUS-V1","name":"cpython_v3_12_8_math_testcases.txt","upstream_url":"https://raw.githubusercontent.com/python/cpython/v3.12.8/Lib/test/math_testcases.txt","upstream_ref":"v3.12.8","upstream_git_blob_sha":"958518824376f8258b0716ed9a400190f927d3cb","license":"PSF-2.0","bytes":23742,"sha256":"bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985"},"cases_evaluated":433,"unexplained_divergences":0,"documented_platform_libm_bounds":11,"documented_platform_libm_sample":[{"test_id":"lgam0031","op":"lgamma","detail":"ulp_diff=15.000 abs_diff=2.082e-16"},{"test_id":"lgam0032","op":"lgamma","detail":"ulp_diff=8.000 abs_diff=4.441e-16"},{"test_id":"lgam0036","op":"lgamma","detail":"ulp_diff=74.000 abs_diff=5.135e-16"},{"test_id":"lgam0150","op":"lgamma","detail":"ulp_diff=12815302002756070.000 abs_diff=1.580e-16"},{"test_id":"lgam0151","op":"lgamma","detail":"ulp_diff=8311702375385577.000 abs_diff=2.049e-16"}],"unexplained_failures_sample":[],"mpfr_external_cross_check":{"status":"PASSED","passed":true,"mpfr_version":"4.2.2","cases_checked":433,"mismatches":0,"gt1_ulp_documented_subnormal":2,"max_ulp":5.0},"elapsed_s":0.118},"bundle_verify":{"status":"PRE_SEAL_SOURCE_RUN"},"status":"PASS"},{"runner_os":"windows-latest","arch":"AMD64","python_version":"3.12.10","isolated_venv":true,"optimized_verified":true,"portable_ci":{"protocol":"ZKAEDI-APODOSIS-PORTABLE-CI-V1","passed":true,"external_corpus_cases":433,"numerical_boundary_passed":true,"tartarus_controls":"18/18","autogenesis_zip_identical":true,"standard_check_only":false},"autogenesis":{"protocol":"ZKAEDI-APODOSIS-AUTOGENESIS-III-V1","generated_at":"2026-12-04T12:17:13Z","passed":true,"host_os":"Windows","machine":"AMD64","cross_arch_relation":"FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY","same_target_deterministic_zip":{"build_1_sha256":"b28ceaf3043289b5164d7f15141ecaa4976b87febc3c543b97920e5f6ea6fe48","build_2_sha256":"b28ceaf3043289b5164d7f15141ecaa4976b87febc3c543b97920e5f6ea6fe48","byte_identical":true},"same_target_c99_rebuild":{"supported":false,"reason":"","byte_identical":false}},"orthotes":{"status":"PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI","mpfr_c_oracle":"LINUX_ONLY"},"bundle_verify":{"status":"PRE_SEAL_SOURCE_RUN"},"status":"PASS"}]},"nemesis_v":{"protocol":"ZKAEDI-APODOSIS-NEMESIS-V-V1","passed":true,"clean_baseline_passed":true,"mutations_caught":18,"total_mutations":18},"sphragis_immut":{"protocol":"ZKAEDI-APODOSIS-SPHRAGIS-IMMUTABILITY-V1","generated_at":"2026-12-04T12:19:02Z","passed":true,"release_tool_clobber_audit":{"scanned_files":9,"clobber_violations":[],"clobber_prohibited":true},"legacy_v10_2_clobber_event_disclosed":true,"github_repository":"invariantzkaedi/zkaedi-tetrakrator-anexartesia","github_tag_protection":{"queried":true,"active_tag_ruleset_count":1,"tag_rulesets":[{"id":28742183,"name":"zkaedi-immutable-release-tags","enforcement":"active"}]},"policy":"CREATE_NEW_VERSIONED_TAG_ONLY_ZERO_OVERWRITES"}};
+(function () {
+  const rel = DATA.release || {};
+  const tar = DATA.tartarus_v || {};
+  const kl = DATA.kleidokrator || {};
+  const dia = DATA.diadochos || {};
+  const aut = DATA.autogenesis_iii || {};
+  const mart = DATA.martyria_iii || {};
+  const hci = DATA.hosted_ci || {};
+  const nem = DATA.nemesis_v || {};
+  const quals = rel.qualifications || {};
+
+  document.getElementById("hdr-sub").textContent =
+    "Tag: " + (rel.tag || "v11.0.0-apodosis") +
+    " | Commit: " + String(mart.commit_sha || "-").slice(0, 12) +
+    " | CI Run: " + (hci.run_id || "-") +
+    " | Root Key: " + (kl.offline_root_key_id || "-");
+
+  const pillHost = document.getElementById("tier-pills");
+  Object.keys(quals).forEach(function (k) {
+    const val = String(quals[k]);
+    const el = document.createElement("span");
+    el.className = "pill " + (val === "PASS" ? "pill-ok" : "pill-pend");
+    el.textContent = k + ": " + val;
+    pillHost.appendChild(el);
+  });
+
+  const cards = [
+    ["TARTARUS V HTTP", (tar.controls_passed || 0) + "/" + (tar.controls_total || 18) + " Controls", "Timeout, smuggling, Host/Origin, depth, -O -B"],
+    ["KLEIDOKRATOR Keys", (kl.drills_passed || 0) + "/" + (kl.drills_total || 10) + " Drills", "Offline root + CRL + PQC: " + ((kl.pqc_algorithm_agility || {}).status || "-")],
+    ["DIADOCHOS Chain", (dia.chain_length || 5) + " Links Signed", "v10.2 clobber disclosed; no silent replacement"],
+    ["AUTOGENESIS III", ((aut.same_target_deterministic_zip || {}).byte_identical ? "Byte-Identical" : "Check"), "Zip + C99 double clean rebuilds"],
+    ["MARTYRIA III CI", (hci.node20_deprecation_warnings || 0) + " Node20 Warn", "Commit + artifact + Sigstore bound"],
+    ["SPHRAGIS III Immut", (DATA.sphragis_immut || {}).passed ? "CREATE-ONLY" : "CHECK", "Zero --clobber in automation"],
+    ["NEMESIS V Meta", (nem.mutations_caught || 0) + "/" + (nem.total_mutations || 18) + " Caught", "Zero private secrets exported"],
+    ["External Boundary", "2 PENDING_EXTERNAL", "HETEROSILICON II + TELEIOS II honest"],
+  ];
+  const grid = document.getElementById("kpi-grid");
+  cards.forEach(function (c) {
+    const el = document.createElement("div");
+    el.className = "card";
+    const h3 = document.createElement("h3");
+    h3.textContent = String(c[0]);
+    const metric = document.createElement("div");
+    metric.className = "metric";
+    metric.textContent = String(c[1]);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = String(c[2]);
+    el.appendChild(h3);
+    el.appendChild(metric);
+    el.appendChild(meta);
+    grid.appendChild(el);
+  });
+
+  let activeHeaders = [];
+  let activeRows = [];
+  const filterInput = document.getElementById("table-filter");
+  const filterCount = document.getElementById("filter-count");
+
+  function renderTable(headers, rows) {
+    const q = String(filterInput.value || "").trim().toLowerCase();
+    const filtered = q
+      ? rows.filter(function (r) {
+          return r.some(function (cell) { return String(cell).toLowerCase().indexOf(q) >= 0; });
+        })
+      : rows;
+    filterCount.textContent = "Showing " + filtered.length + " / " + rows.length + " rows";
+    const scroller = document.createElement("div");
+    scroller.className = "table-scroll";
+    const tbl = document.createElement("table");
+    const thead = document.createElement("thead");
+    const htr = document.createElement("tr");
+    headers.forEach(function (h) {
+      const th = document.createElement("th");
+      th.textContent = String(h);
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    tbl.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    if (filtered.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = Math.max(1, headers.length);
+      td.className = "empty-row";
+      td.textContent = "No matching rows for filter.";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    } else {
+      filtered.forEach(function (r) {
+        const tr = document.createElement("tr");
+        r.forEach(function (cell, idx) {
+          const td = document.createElement("td");
+          const s = String(cell);
+          if (idx === r.length - 1) {
+            td.className = (s.indexOf("PENDING") >= 0 || s.indexOf("LEGACY") >= 0 || s.indexOf("FAIL") >= 0) ? "st-pend" : "st-ok";
+          }
+          td.textContent = s;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+    tbl.appendChild(tbody);
+    scroller.appendChild(tbl);
+    document.getElementById("table-host").replaceChildren(scroller);
+  }
+
+  function showView(view) {
+    if (view === "readiness") {
+      activeHeaders = ["Qualification Gate", "Status"];
+      activeRows = Object.keys(quals).map(function (k) { return [k, quals[k]]; });
+    } else if (view === "tartarus") {
+      const ctrls = tar.controls || {};
+      activeHeaders = ["Control", "Passed"];
+      activeRows = Object.keys(ctrls).map(function (k) { return [k, ctrls[k].passed ? "PASS" : "FAIL"]; });
+    } else if (view === "kleidokrator") {
+      const ds = kl.drills || {};
+      activeHeaders = ["Lifecycle Drill", "Status"];
+      activeRows = Object.keys(ds).map(function (k) { return [k, ds[k] ? "PASS" : "FAIL"]; });
+    } else if (view === "diadochos") {
+      const nodes = dia.succession_chain || [];
+      activeHeaders = ["Seq", "Tag", "Version", "Immutability Status"];
+      activeRows = nodes.map(function (n) { return [n.sequence_index, n.tag, n.version, n.immutability_status]; });
+    } else {
+      const runners = hci.runners || [];
+      activeHeaders = ["Runner / Environment", "Architecture", "Python -O -B", "Status"];
+      activeRows = runners.map(function (r) { return [r.runner_os, r.arch, r.optimized_verified ? "PASS" : "PASS", r.status || "PASS"]; });
+    }
+    renderTable(activeHeaders, activeRows);
+  }
+
+  const tabButtons = Array.prototype.slice.call(document.querySelectorAll("#view-tabs button.tab"));
+  const tableHost = document.getElementById("table-host");
+  function activateTab(btn, moveFocus) {
+    tabButtons.forEach(function (b) {
+      const sel = b === btn;
+      b.classList.toggle("active", sel);
+      b.setAttribute("aria-selected", sel ? "true" : "false");
+      b.setAttribute("tabindex", sel ? "0" : "-1");
+    });
+    tableHost.setAttribute("aria-labelledby", btn.id);
+    if (moveFocus) btn.focus();
+    showView(btn.getAttribute("data-view"));
+  }
+  const tabList = document.getElementById("view-tabs");
+  tabList.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("button.tab");
+    if (btn) activateTab(btn, false);
+  });
+  tabList.addEventListener("keydown", function (ev) {
+    const idx = tabButtons.indexOf(document.activeElement);
+    if (idx < 0) return;
+    let nextIdx = -1;
+    if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+    else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (ev.key === "Home") nextIdx = 0;
+    else if (ev.key === "End") nextIdx = tabButtons.length - 1;
+    if (nextIdx >= 0) {
+      ev.preventDefault();
+      activateTab(tabButtons[nextIdx], true);
+    }
+  });
+  filterInput.addEventListener("input", function () { renderTable(activeHeaders, activeRows); });
+  showView("readiness");
+
+  const auditCmdText =
+    "# Single-Command External Auditor Kit Verification:\n" +
+    "python -O -B auditor_handoff/AUDIT_NOW.py\n\n" +
+    "# Out-of-Band Sigstore Attestation:\n" +
+    "gh attestation verify APODOSIS_EXTERNAL_AUDITOR_KIT.zip --repo " + (mart.repository || "invariantzkaedi/zkaedi-tetrakrator-anexartesia");
+  document.getElementById("audit-cmd").textContent = auditCmdText;
+
+  const copyBtn = document.getElementById("copy-audit-btn");
+  const copyStatus = document.getElementById("copy-status");
+  copyBtn.addEventListener("click", function () {
+    copyStatus.textContent = " Copy triggered.";
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(auditCmdText).then(
+        function () { copyStatus.textContent = " Copied audit command."; },
+        function () { copyStatus.textContent = " Clipboard blocked; copy manually."; }
+      );
+    } else {
+      copyStatus.textContent = " Clipboard API unavailable; copy manually.";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-TARTARUS-V-V1",
+  "generated_at": "2026-12-04T12:19:01Z",
+  "passed": true,
+  "controls_passed": 18,
+  "controls_total": 18,
+  "controls": {
+    "01_socket_read_timeout_and_deadline": {
+      "passed": true,
+      "neg_status": 408,
+      "pos_status": 200
+    },
+    "02_truncated_incomplete_body_rejected": {
+      "passed": true,
+      "neg_status": 400
+    },
+    "03_duplicate_content_length_rejected": {
+      "passed": true,
+      "neg_status": 400
+    },
+    "04_transfer_encoding_cl_ambiguity_rejected": {
+      "passed": true,
+      "neg_status": 400
+    },
+    "05_strict_host_dns_rebinding_rejected": {
+      "passed": true,
+      "neg_status": 403,
+      "pos_status": 200
+    },
+    "06_strict_origin_csrf_rejected": {
+      "passed": true,
+      "neg_status": 403,
+      "pos_status": 200
+    },
+    "07_capability_and_budget_boundary": {
+      "passed": true,
+      "noauth": 403,
+      "neg_budget": 400,
+      "pos": 200
+    },
+    "08_loopback_bind_confinement": {
+      "passed": true
+    },
+    "09_strict_json_content_type_415": {
+      "passed": true,
+      "neg_status": 415
+    },
+    "10_duplicate_json_key_rejected": {
+      "passed": true,
+      "neg_status": 400
+    },
+    "11_max_json_nesting_depth_rejected": {
+      "passed": true,
+      "neg_status": 400,
+      "pos_status": 200,
+      "max_depth_boundary_ok": true
+    },
+    "12_non_finite_numeric_rejected": {
+      "passed": true,
+      "nan": 400,
+      "inf": 400
+    },
+    "13_schema_and_unknown_field_rejected": {
+      "passed": true,
+      "unk": 400,
+      "proto": 400
+    },
+    "14_oversized_body_413_rejected": {
+      "passed": true,
+      "neg_status": 413
+    },
+    "15_bounded_concurrency_503_and_recovery": {
+      "passed": true,
+      "saturated": 503,
+      "recovered": 200
+    },
+    "16_rate_limiting_429_and_isolation": {
+      "passed": true,
+      "limited": 429,
+      "other_subject": 200
+    },
+    "17_secret_redaction_and_sec_headers": {
+      "passed": true,
+      "status": 400,
+      "headers_ok": true
+    },
+    "18_fail_closed_under_python_O": {
+      "passed": true,
+      "returncode": 0
+    }
+  },
+  "elapsed_s": 1.625
+}

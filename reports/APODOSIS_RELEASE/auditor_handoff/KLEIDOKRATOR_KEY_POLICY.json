@@ -1,0 +1,17 @@
+{
+  "protocol": "ZKAEDI-KLEIDOKRATOR-POLICY-V1",
+  "generated_at": "2026-12-04T12:19:01Z",
+  "supported_algorithms": [
+    "Ed25519-RFC8032-V1",
+    "ML-DSA-65-FIPS204-V1"
+  ],
+  "release_signing_algorithm": "Ed25519-RFC8032-V1",
+  "offline_root_key_id": "ec00ba4a10dd4858",
+  "offline_root_pubkey_path": "docs/security/KLEIDOKRATOR_OFFLINE_ROOT_PUBLIC_KEY.pem",
+  "active_release_key_id": "d2157ee73ce960ea",
+  "historical_verification_policy": {
+    "retired_superseded_rotation": "VERIFY_PRE_ROTATION_TIMESTAMPS_ONLY",
+    "compromised_authority": "REJECT_ALL_SIGNATURES_UNLESS_INDEPENDENTLY_REATTESTED"
+  },
+  "private_key_custody": "LOCAL_IGNORED_0600_ZEROIZED_NEVER_EXPORTED"
+}

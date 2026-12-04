@@ -1,0 +1,24 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-SPHRAGIS-IMMUTABILITY-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "passed": true,
+  "release_tool_clobber_audit": {
+    "scanned_files": 9,
+    "clobber_violations": [],
+    "clobber_prohibited": true
+  },
+  "legacy_v10_2_clobber_event_disclosed": true,
+  "github_repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "github_tag_protection": {
+    "queried": true,
+    "active_tag_ruleset_count": 1,
+    "tag_rulesets": [
+      {
+        "id": 28742183,
+        "name": "zkaedi-immutable-release-tags",
+        "enforcement": "active"
+      }
+    ]
+  },
+  "policy": "CREATE_NEW_VERSIONED_TAG_ONLY_ZERO_OVERWRITES"
+}

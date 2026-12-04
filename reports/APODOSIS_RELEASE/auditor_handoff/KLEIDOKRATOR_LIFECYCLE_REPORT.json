@@ -1,0 +1,33 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-KLEIDOKRATOR-V1",
+  "generated_at": "2026-12-04T12:19:01Z",
+  "passed": true,
+  "drills_passed": 10,
+  "drills_total": 10,
+  "drills": {
+    "01_offline_root_separated_from_release_key": true,
+    "02_csprng_keygen_distinct_entropy": true,
+    "03_delegation_cert_positive_and_bounds": true,
+    "04_rotation_with_successor_authorization": true,
+    "05_revocation_crl_blocks_live_signing": true,
+    "06_expiration_window_enforced_not_before_after": true,
+    "07_historical_verification_preserved_for_retired_pre_cutoff": true,
+    "08_compromised_authority_rejected_even_historically": true,
+    "09_trust_anchor_spoof_and_key_id_mismatch_rejected": true,
+    "10_zero_private_keys_exported_in_trust_anchors_and_reports": true
+  },
+  "offline_root_key_id": "ec00ba4a10dd4858",
+  "active_release_key_id": "d2157ee73ce960ea",
+  "pqc_algorithm_agility": {
+    "algorithm": "ML-DSA-65-FIPS204-V1",
+    "supported_on_host": true,
+    "status": "VERIFIED",
+    "execution_environment": "WSL2_LINUX_X86_64",
+    "ok": true,
+    "pk_bytes": 1952,
+    "sk_bytes": 4032,
+    "sig_bytes": 3309,
+    "tamper_rejected": true
+  },
+  "secret_scan_count": 0
+}

@@ -1,0 +1,303 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-HOSTED-CI-EVIDENCE-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "passed": true,
+  "status": "VERIFIED_HOSTED_MULTI_ARCH",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "commit_sha": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+  "run_id": 47332767330,
+  "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330",
+  "node20_deprecation_warnings": 0,
+  "all_actions_40hex_sha_pinned": true,
+  "runners": [
+    {
+      "runner_os": "macos-latest",
+      "arch": "arm64",
+      "python_version": "3.12.10",
+      "isolated_venv": true,
+      "optimized_verified": true,
+      "portable_ci": {
+        "protocol": "ZKAEDI-APODOSIS-PORTABLE-CI-V1",
+        "passed": true,
+        "external_corpus_cases": 433,
+        "numerical_boundary_passed": true,
+        "tartarus_controls": "18/18",
+        "autogenesis_zip_identical": true,
+        "standard_check_only": false
+      },
+      "autogenesis": {
+        "protocol": "ZKAEDI-APODOSIS-AUTOGENESIS-III-V1",
+        "generated_at": "2026-12-04T12:18:15Z",
+        "passed": true,
+        "host_os": "Darwin",
+        "machine": "arm64",
+        "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+        "same_target_deterministic_zip": {
+          "build_1_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "build_2_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "byte_identical": true
+        },
+        "same_target_c99_rebuild": {
+          "supported": true,
+          "compiler": "clang",
+          "uname_m": "arm64",
+          "build_1_sha256": "c4d79f0b7355f7113fa4b307a564f9a569c69f95f06149483c7dabb2922af76b",
+          "build_2_sha256": "c4d79f0b7355f7113fa4b307a564f9a569c69f95f06149483c7dabb2922af76b",
+          "out_1": "APODOSIS_AUTOGENESIS_OUT=842cb9c03def3403",
+          "out_2": "APODOSIS_AUTOGENESIS_OUT=842cb9c03def3403",
+          "byte_identical": true
+        }
+      },
+      "orthotes": {
+        "status": "PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI",
+        "mpfr_c_oracle": "LINUX_ONLY"
+      },
+      "bundle_verify": {
+        "status": "PRE_SEAL_SOURCE_RUN"
+      },
+      "status": "PASS"
+    },
+    {
+      "runner_os": "ubuntu-24.04-arm",
+      "arch": "aarch64",
+      "python_version": "3.12.16",
+      "isolated_venv": true,
+      "optimized_verified": true,
+      "portable_ci": {
+        "protocol": "ZKAEDI-APODOSIS-PORTABLE-CI-V1",
+        "passed": true,
+        "external_corpus_cases": 433,
+        "numerical_boundary_passed": true,
+        "tartarus_controls": "18/18",
+        "autogenesis_zip_identical": true,
+        "standard_check_only": false
+      },
+      "autogenesis": {
+        "protocol": "ZKAEDI-APODOSIS-AUTOGENESIS-III-V1",
+        "generated_at": "2026-12-04T12:17:44Z",
+        "passed": true,
+        "host_os": "Linux",
+        "machine": "aarch64",
+        "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+        "same_target_deterministic_zip": {
+          "build_1_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "build_2_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "byte_identical": true
+        },
+        "same_target_c99_rebuild": {
+          "supported": true,
+          "compiler": "gcc",
+          "uname_m": "aarch64",
+          "build_1_sha256": "bc2d0f8561279df9417ba01a3216b124af3fbfdf45fc87853a2582053c6a8971",
+          "build_2_sha256": "bc2d0f8561279df9417ba01a3216b124af3fbfdf45fc87853a2582053c6a8971",
+          "out_1": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+          "out_2": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+          "byte_identical": true
+        }
+      },
+      "orthotes": {
+        "protocol": "ZKAEDI-EXOMARTYRIA-ORTHOTES-III-V1",
+        "generated_at": "2026-12-04T12:17:45Z",
+        "passed": true,
+        "architecture": "aarch64",
+        "corpus_manifest": {
+          "protocol": "ZKAEDI-EXOMARTYRIA-EXTERNAL-ORACLE-CORPUS-V1",
+          "name": "cpython_v3_12_8_math_testcases.txt",
+          "upstream_url": "https://raw.githubusercontent.com/python/cpython/v3.12.8/Lib/test/math_testcases.txt",
+          "upstream_ref": "v3.12.8",
+          "upstream_git_blob_sha": "958518824376f8258b0716ed9a400190f927d3cb",
+          "license": "PSF-2.0",
+          "bytes": 23742,
+          "sha256": "bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985"
+        },
+        "cases_evaluated": 433,
+        "unexplained_divergences": 0,
+        "documented_platform_libm_bounds": 11,
+        "documented_platform_libm_sample": [
+          {
+            "test_id": "lgam0031",
+            "op": "lgamma",
+            "detail": "ulp_diff=15.000 abs_diff=2.082e-16"
+          },
+          {
+            "test_id": "lgam0032",
+            "op": "lgamma",
+            "detail": "ulp_diff=8.000 abs_diff=4.441e-16"
+          },
+          {
+            "test_id": "lgam0036",
+            "op": "lgamma",
+            "detail": "ulp_diff=74.000 abs_diff=5.135e-16"
+          },
+          {
+            "test_id": "lgam0150",
+            "op": "lgamma",
+            "detail": "ulp_diff=12815302002756070.000 abs_diff=1.580e-16"
+          },
+          {
+            "test_id": "lgam0151",
+            "op": "lgamma",
+            "detail": "ulp_diff=8311702375385577.000 abs_diff=2.049e-16"
+          }
+        ],
+        "unexplained_failures_sample": [],
+        "mpfr_external_cross_check": {
+          "status": "PASSED",
+          "passed": true,
+          "mpfr_version": "4.2.1",
+          "cases_checked": 433,
+          "mismatches": 0,
+          "gt1_ulp_documented_subnormal": 2,
+          "max_ulp": 5.0
+        },
+        "elapsed_s": 0.4
+      },
+      "bundle_verify": {
+        "status": "PRE_SEAL_SOURCE_RUN"
+      },
+      "status": "PASS"
+    },
+    {
+      "runner_os": "ubuntu-latest",
+      "arch": "x86_64",
+      "python_version": "3.12.16",
+      "isolated_venv": true,
+      "optimized_verified": true,
+      "portable_ci": {
+        "protocol": "ZKAEDI-APODOSIS-PORTABLE-CI-V1",
+        "passed": true,
+        "external_corpus_cases": 433,
+        "numerical_boundary_passed": true,
+        "tartarus_controls": "18/18",
+        "autogenesis_zip_identical": true,
+        "standard_check_only": false
+      },
+      "autogenesis": {
+        "protocol": "ZKAEDI-APODOSIS-AUTOGENESIS-III-V1",
+        "generated_at": "2026-12-04T12:17:08Z",
+        "passed": true,
+        "host_os": "Linux",
+        "machine": "x86_64",
+        "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+        "same_target_deterministic_zip": {
+          "build_1_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "build_2_sha256": "682b6157fb51143be1edddc0deb1093ab08fa711b54b77bc672f44a524f0c07c",
+          "byte_identical": true
+        },
+        "same_target_c99_rebuild": {
+          "supported": true,
+          "compiler": "gcc",
+          "uname_m": "x86_64",
+          "build_1_sha256": "dc14031626ad60cbfd1aac4d7845180c38764243a2d3d829ce81491fab51c271",
+          "build_2_sha256": "dc14031626ad60cbfd1aac4d7845180c38764243a2d3d829ce81491fab51c271",
+          "out_1": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+          "out_2": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+          "byte_identical": true
+        }
+      },
+      "orthotes": {
+        "protocol": "ZKAEDI-EXOMARTYRIA-ORTHOTES-III-V1",
+        "generated_at": "2026-12-04T12:17:08Z",
+        "passed": true,
+        "architecture": "x86_64",
+        "corpus_manifest": {
+          "protocol": "ZKAEDI-EXOMARTYRIA-EXTERNAL-ORACLE-CORPUS-V1",
+          "name": "cpython_v3_12_8_math_testcases.txt",
+          "upstream_url": "https://raw.githubusercontent.com/python/cpython/v3.12.8/Lib/test/math_testcases.txt",
+          "upstream_ref": "v3.12.8",
+          "upstream_git_blob_sha": "958518824376f8258b0716ed9a400190f927d3cb",
+          "license": "PSF-2.0",
+          "bytes": 23742,
+          "sha256": "bb3a7ccb8adc60317861bf79402f9a5ee0f1e35f81010f694effb86d78e5d985"
+        },
+        "cases_evaluated": 433,
+        "unexplained_divergences": 0,
+        "documented_platform_libm_bounds": 11,
+        "documented_platform_libm_sample": [
+          {
+            "test_id": "lgam0031",
+            "op": "lgamma",
+            "detail": "ulp_diff=15.000 abs_diff=2.082e-16"
+          },
+          {
+            "test_id": "lgam0032",
+            "op": "lgamma",
+            "detail": "ulp_diff=8.000 abs_diff=4.441e-16"
+          },
+          {
+            "test_id": "lgam0036",
+            "op": "lgamma",
+            "detail": "ulp_diff=74.000 abs_diff=5.135e-16"
+          },
+          {
+            "test_id": "lgam0150",
+            "op": "lgamma",
+            "detail": "ulp_diff=12815302002756070.000 abs_diff=1.580e-16"
+          },
+          {
+            "test_id": "lgam0151",
+            "op": "lgamma",
+            "detail": "ulp_diff=8311702375385577.000 abs_diff=2.049e-16"
+          }
+        ],
+        "unexplained_failures_sample": [],
+        "mpfr_external_cross_check": {
+          "status": "PASSED",
+          "passed": true,
+          "mpfr_version": "4.2.2",
+          "cases_checked": 433,
+          "mismatches": 0,
+          "gt1_ulp_documented_subnormal": 2,
+          "max_ulp": 5.0
+        },
+        "elapsed_s": 0.118
+      },
+      "bundle_verify": {
+        "status": "PRE_SEAL_SOURCE_RUN"
+      },
+      "status": "PASS"
+    },
+    {
+      "runner_os": "windows-latest",
+      "arch": "AMD64",
+      "python_version": "3.12.10",
+      "isolated_venv": true,
+      "optimized_verified": true,
+      "portable_ci": {
+        "protocol": "ZKAEDI-APODOSIS-PORTABLE-CI-V1",
+        "passed": true,
+        "external_corpus_cases": 433,
+        "numerical_boundary_passed": true,
+        "tartarus_controls": "18/18",
+        "autogenesis_zip_identical": true,
+        "standard_check_only": false
+      },
+      "autogenesis": {
+        "protocol": "ZKAEDI-APODOSIS-AUTOGENESIS-III-V1",
+        "generated_at": "2026-12-04T12:17:13Z",
+        "passed": true,
+        "host_os": "Windows",
+        "machine": "AMD64",
+        "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+        "same_target_deterministic_zip": {
+          "build_1_sha256": "b28ceaf3043289b5164d7f15141ecaa4976b87febc3c543b97920e5f6ea6fe48",
+          "build_2_sha256": "b28ceaf3043289b5164d7f15141ecaa4976b87febc3c543b97920e5f6ea6fe48",
+          "byte_identical": true
+        },
+        "same_target_c99_rebuild": {
+          "supported": false,
+          "reason": "",
+          "byte_identical": false
+        }
+      },
+      "orthotes": {
+        "status": "PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI",
+        "mpfr_c_oracle": "LINUX_ONLY"
+      },
+      "bundle_verify": {
+        "status": "PRE_SEAL_SOURCE_RUN"
+      },
+      "status": "PASS"
+    }
+  ]
+}

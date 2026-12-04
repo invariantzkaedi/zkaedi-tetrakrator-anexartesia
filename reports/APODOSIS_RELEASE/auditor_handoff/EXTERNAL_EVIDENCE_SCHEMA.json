@@ -1,0 +1,17 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-EXTERNAL-SUBMISSION-SCHEMA-V1",
+  "allowed_qualification_kinds": [
+    "HETEROSILICON_II",
+    "TELEIOS_II"
+  ],
+  "required_fields": [
+    "qualification_kind",
+    "auditor_organization",
+    "evaluated_commit_sha",
+    "evaluated_sha256sums_sha256",
+    "verdict",
+    "evaluated_at_utc",
+    "auditor_public_key_pem",
+    "auditor_signature_hex"
+  ]
+}

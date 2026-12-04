@@ -1,0 +1,31 @@
+{
+  "protocol": "ZKAEDI-KLEIDOKRATOR-TRUST-ANCHORS-V1",
+  "generated_at": "2026-12-04T12:19:01Z",
+  "offline_root": {
+    "key_id": "ec00ba4a10dd4858",
+    "algorithm": "Ed25519-RFC8032-V1",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzZLjiMvsn9NerUlsZaHHXlVMqnToElWilsmaS28Ri1c=\n-----END PUBLIC KEY-----\n",
+    "public_key_pem_sha256": "ec00ba4a10dd48586a6eb0915d8400f69b813f063033721b8f8dcccf851dbbe0"
+  },
+  "active_release_authority": {
+    "key_id": "d2157ee73ce960ea",
+    "algorithm": "Ed25519-RFC8032-V1",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAdkMOsqMkI3MW4oFpVrNUauXSm3SZMfiJmBktGyICgPQ=\n-----END PUBLIC KEY-----\n",
+    "public_key_pem_sha256": "d2157ee73ce960eae7edf5de0840d22e576e386974eab3e09895a03bbde72e11"
+  },
+  "release_delegation_certificate": {
+    "protocol": "ZKAEDI-KLEIDOKRATOR-DELEGATION-V1",
+    "algorithm": "Ed25519-RFC8032-V1",
+    "epoch": 1,
+    "role": "release_signing_authority",
+    "root_key_id": "ec00ba4a10dd4858",
+    "delegated_key_id": "d2157ee73ce960ea",
+    "delegated_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAdkMOsqMkI3MW4oFpVrNUauXSm3SZMfiJmBktGyICgPQ=\n-----END PUBLIC KEY-----\n",
+    "predecessor_key_id": "",
+    "not_before_epoch_s": 1796386441.325139,
+    "not_after_epoch_s": 1827922741.325139,
+    "issued_at_utc": "2026-12-04T12:19:01Z",
+    "signature_hex": "d3ce976eda7029e36f37130a56cacdd37e7a9a68159cb9fd5f1b32059472f14f4de4185233d16fc4f52726eb2813a964e6ab9276b9ccefe3641cc85c3bf5ba0a"
+  },
+  "crl_sha256": "d25fe9469ce7c37f48ec32d1ac05c9ec73feb9ef18ad18e57169139be6a7980e"
+}

@@ -1,0 +1,181 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-MARTYRIA-III-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "passed": true,
+  "status": "PROVENANCE_BOUND",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "commit_sha": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+  "run_id": 47332767330,
+  "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330",
+  "repo_source_sha256": "d88647a154ac4662314c875b4bb60c0e86a2d400294dddffa61d86eea828f417",
+  "sigstore_attestation": [
+    {
+      "attestation": {
+        "bundle": {
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "verificationMaterial": {
+            "certificate": {
+              "rawBytes": "MIIIIzCCB6mgAwIBAgIUAhAiWvh9GklrSjh5IMMmp6sbxu4wCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjA0MTIxODI4WhcNMjYxMjA0MTIyODI4WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMfmK6jj5fktdIBpMTmylh9LDwgR4xzWV2b83POjh9GO/VHGTi/hkPrmUIGwTYRLWGiWOrlRk0wBaOOLmTU5fV6OCBsgwggbEMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzCBkgYDVR0RAQH/BIGHMIGEhoGBaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluMDkGCisGAQQBg78wAQEEK2h0dHBzOi8vdG9rZW4uYWN0aW9ucy5naXRodWJ1c2VyY29udGVudC5jb20wEgYKKwYBBAGDvzABAgQEcHVzaDA2BgorBgEEAYO/MAEDBChiMjkwNDk1MzhlYzNlNWNhMzJhZDIzZDJkMjYwNmMwOWI2Y2E4NTE0ME4GCisGAQQBg78wAQQEQFpLQUVESSBBUE9ET1NJUyB2MTEuMC4wIE11bHRpLUFyY2ggVmVyaWZpY2F0aW9uICYgQXR0ZXN0YXRpb24gQ0kwPAYKKwYBBAGDvzABBQQuaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYTAdBgorBgEEAYO/MAEGBA9yZWZzL2hlYWRzL21haW4wOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMIGTBgorBgEEAYO/MAEJBIGEDIGBaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluMDgGCisGAQQBg78wAQoEKgwoYjI5MDQ5NTM4ZWMzZTVjYTMyYWQyM2QyZDI2MDZjMDliNmNhODUxNDAdBgorBgEEAYO/MAELBA8MDWdpdGh1Yi1ob3N0ZWQwUQYKKwYBBAGDvzABDARDDEFodHRwczovL2dpdGh1Yi5jb20vaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYTA4BgorBgEEAYO/MAENBCoMKGIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQwHwYKKwYBBAGDvzABDgQRDA9yZWZzL2hlYWRzL21haW4wGgYKKwYBBAGDvzABDwQMDAoxNDgzMjEwOTA3MDIGCisGAQQBg78wARAEJAwiaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaTAZBgorBgEEAYO/MAERBAsMCTMxNjA4MTk5NTCBkwYKKwYBBAGDvzABEgSBhAyBgWh0dHBzOi8vZ2l0aHViLmNvbS9pbnZhcmlhbnR6a2FlZGkvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhLy5naXRodWIvd29ya2Zsb3dzL2Fwb2Rvc2lzLXYxMS12ZXJpZmljYXRpb24ueW1sQHJlZnMvaGVhZHMvbWFpbjA4BgorBgEEAYO/MAETBCoMKGIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQwFAYKKwYBBAGDvzABFAQGDARwdXNoMHUGCisGAQQBg78wARUEZwxlaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvYWN0aW9ucy9ydW5zLzQ3MzMyNzY3MzMwL2F0dGVtcHRzLzEwFgYKKwYBBAGDvzABFgQIDAZwdWJsaWMwbAYKKwYBBAGDvzABGAReDFxyZXBvOmludmFyaWFudHprYWVkaUAzMTYwODE5OTUvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhQDE0ODMyMTA5MDc6cmVmOnJlZnMvaGVhZHMvbWFpbjCBigYKKwYBBAHWeQIEAgR8BHoAeAB2AN09MGrGxxEyYxkeHJlnNwKiSl643jyt/4eKcoAvKe6OAAABokD93MwAAAQDAEcwRQIgO6umiyumdU3WYzYAw40qCy3N5MaLCzCZNhcNIbJk/6ECIQCYC9zcrMjOFj8DrWt2gGbh4H++tDiyHcTppZNKLOCC5zAKBggqhkjOPQQDAwNoADBlAjEA9vbfz5anyPOCDPw1nUJK26Pr/qeWIpJq1B1RplUL1nk9b9O+Mzr3R+OXKBumvsKUAjBOyg2qMDTmn1GW4SrV8mpnexkfszsuzdLD1nzJFFjCaCokSEEvXmve2xGfQV+AmSI="
+            },
+            "tlogEntries": [
+              {
+                "logIndex": "4252554825",
+                "logId": {
+                  "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+                },
+                "kindVersion": {
+                  "kind": "dsse",
+                  "version": "0.0.1"
+                },
+                "integratedTime": "1796386708",
+                "inclusionPromise": {
+                  "signedEntryTimestamp": "MEUCIHNYw5oL466Pxo6Bz5koZuPRplfjnt++3tvy4NJWy5c2AiEAwN1eZVvs7v07tGcsxSMGo2371D5jM59TDhfXxDEBf50="
+                },
+                "inclusionProof": {
+                  "logIndex": "4130650563",
+                  "rootHash": "vPXKRua3xu8o5EH9ScbwP/dyDmrG2btEHd3LlkeORfE=",
+                  "treeSize": "4130650619",
+                  "hashes": [
+                    "3exWdbhrI9MuzOyKTftm/8rM7jIyAlyLzhEY/3q+oaU=",
+                    "PKvQIvNs9QjHd2j+yZ6X/EOd9/nauIlBZzC8oQOAHE4=",
+                    "S9KZ67R/mJjAUol7TJsasaJhF1C2pi7fx6eAUZwNqro=",
+                    "AC3uyMFeyA7HI8vdDG8WloiK/UaMlnPpmEDbQzazLxw=",
+                    "7bJvfHtaaVx/BVOc2JfAikzoYibOo15nD1i0HFEw1F8=",
+                    "dVlM3B1Ixw9a2EU6MnZ2WFAuzchk7Te00GkIT8b9aMM=",
+                    "YUHCO0lc/qGNJMZ0aZWhb3cdfpLRHU8ZWxFUitAA5sQ=",
+                    "1cBVjLLSptE0kGTWjFOhjo9dGtC9XeiNCpMF05iiuME=",
+                    "mnn6viRwDxZgM7mWEkH7MvJZfrMxxHoegWywOyB3eNc=",
+                    "JZR0DNYujU6G/jLDuVPw+wjPUCEW5Fpu6RIQAyqHA0E=",
+                    "dg+Ln4wIgvlXkcSGm0MdZ/JkPHcgpAx3HjWT4/l2Vjc=",
+                    "J0GdMQt9/A3F9j0mnS1RUO7FFM20n+GPhx4SnkSrdBQ=",
+                    "2Jna1QIybDxulrTmslq54ANW8PFgbRxrzbtD/DSlusc=",
+                    "oevqCMK/BiNWNhSRBvwNz56GanVUdOo4S6n9C0E6Gew=",
+                    "QjjidrLLYIL8tPZOvlo1ct2iJkDgI0OEArFNoxKw9Mw=",
+                    "q9JB+yEbil+bELOgVEKz/9fIwERF+RvcOygEPI0mpOU=",
+                    "xduSHs5PUbAm61GC7xkxZwi+qAxfnkCz3AczA1NsxT4=",
+                    "dPVUgsZ63CnVNIKEYIvFaPnDRf7T99m/S8kwoh8cX0c=",
+                    "yznKUifjcNgdsio4X7Umz1O2L3z0M+cVcIDsnwwhJ/c=",
+                    "k0+Z1T6dI0Tgluh54oO/hnxtuoW22MqFIjVTPYeUJGU=",
+                    "1DaDKzrCNNBhmSdY5vFjz+NpAmxmYfYEgBCdPLrMP1A=",
+                    "xH/DCseLHr9eKoYT8qsORZK7zVdEGYWHuVtsVrD95wY="
+                  ],
+                  "checkpoint": {
+                    "envelope": "rekor.sigstore.dev - 1193050959916656506\n4130650619\nvPXKRua3xu8o5EH9ScbwP/dyDmrG2btEHd3LlkeORfE=\n\n\u2014 rekor.sigstore.dev wNI9ajBFAiEAl5xbGyVmixVujTwN9sIcfHp/16/YgBUn4Wl6p+TEtdoCIH3NsXcbXhcclZinieGh7K2ioWwEC7S+zr4aqfqMHMhl\n"
+                  }
+                },
+                "canonicalizedBody": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiZHNzZSIsInNwZWMiOnsiZW52ZWxvcGVIYXNoIjp7ImFsZ29yaXRobSI6InNoYTI1NiIsInZhbHVlIjoiMzlkYTU0ODkzOGY3MDk4M2RmNmU3ZDgzM2E2MTE0ZmIwODUxODg4YzUwYzQzZTc5ZDgyNTNhYjU0MzA0NjFmMSJ9LCJwYXlsb2FkSGFzaCI6eyJhbGdvcml0aG0iOiJzaGEyNTYiLCJ2YWx1ZSI6IjIzNWQyNTM2NTg0NTFjNjVmNGZiN2U5OGE3ZDJiMjMwNmVkZWExM2M4NDY4ZGFiMzI0NzZiZjFiZmE4OWY5OWUifSwic2lnbmF0dXJlcyI6W3sic2lnbmF0dXJlIjoiTUVVQ0lDOWVaTTdKSjBDR3ZTek5TdlFQMm1JUWR3R3lOaEplbUhzZVF6eFRsN3NuQWlFQTdGU21jeGtyMElURmdvZ1BhTDZzWUlVTEo5T0NPYzV3Z1o3MEp3OEsvVUk9IiwidmVyaWZpZXIiOiJMUzB0TFMxQ1JVZEpUaUJEUlZKVVNVWkpRMEZVUlMwdExTMHRDazFKU1VsSmVrTkRRalp0WjBGM1NVSkJaMGxWUVdoQmFWZDJhRGxIYTJ4eVUycG9OVWxOVFcxd05uTmllSFUwZDBObldVbExiMXBKZW1vd1JVRjNUWGNLVG5wRlZrMUNUVWRCTVZWRlEyaE5UV015Ykc1ak0xSjJZMjFWZFZwSFZqSk5ValIzU0VGWlJGWlJVVVJGZUZaNllWZGtlbVJIT1hsYVV6RndZbTVTYkFwamJURnNXa2RzYUdSSFZYZElhR05PVFdwWmVFMXFRVEJOVkVsNFQwUkpORmRvWTA1TmFsbDRUV3BCTUUxVVNYbFBSRWswVjJwQlFVMUdhM2RGZDFsSUNrdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVk5abTFMTm1wcU5XWnJkR1JKUW5CTlZHMTViR2c1VEVSM1oxSTBlSHBYVmpKaU9ETUtVRTlxYURsSFR5OVdTRWRVYVM5b2ExQnliVlZKUjNkVVdWSk1WMGRwVjA5eWJGSnJNSGRDWVU5UFRHMVVWVFZtVmpaUFEwSnpaM2RuWjJKRlRVRTBSd3BCTVZWa1JIZEZRaTkzVVVWQmQwbElaMFJCVkVKblRsWklVMVZGUkVSQlMwSm5aM0pDWjBWR1FsRmpSRUY2UVdaQ1owNVdTRk5OUlVkRVFWZG5RbFJtQ2pBcmJsQldhVkZTYkhadGJ6SlBhMjlXWVV4SFRHaG9hMUI2UTBKcloxbEVWbEl3VWtGUlNDOUNTVWRJVFVsSFJXaHZSMEpoU0ZJd1kwaE5Oa3g1T1c0S1lWaFNiMlJYU1hWWk1qbDBUREpzZFdSdFJubGhWMFoxWkVod2NsbFhWbXRoVXprMllUSkdiRnBIYTNSa1IxWXdZMjFHY21OdFJqQmlNMGwwV1ZjMWJBcGxSMFo1WkVkV2VtRlhSWFpNYldSd1pFZG9NVmxwT1ROaU0wcHlXbTE0ZG1RelRYWlpXRUoyV2tjNWVtRllUWFJrYWtWNFRGaGFiR050YkcxaFYwNW9DbVJIYkhaaWFUVTFZbGQ0UVdOdFZtMWplVGx2V2xkR2EyTjVPWFJaVjJ4MVRVUnJSME5wYzBkQlVWRkNaemM0ZDBGUlJVVkxNbWd3WkVoQ2VrOXBPSFlLWkVjNWNscFhOSFZaVjA0d1lWYzVkV041Tlc1aFdGSnZaRmRLTVdNeVZubFpNamwxWkVkV2RXUkROV3BpTWpCM1JXZFpTMHQzV1VKQ1FVZEVkbnBCUWdwQloxRkZZMGhXZW1GRVFUSkNaMjl5UW1kRlJVRlpUeTlOUVVWRVFrTm9hVTFxYTNkT1JHc3hUWHBvYkZsNlRteE9WMDVvVFhwS2FGcEVTWHBhUkVwckNrMXFXWGRPYlUxM1QxZEpNbGt5UlRST1ZFVXdUVVUwUjBOcGMwZEJVVkZDWnpjNGQwRlJVVVZSUm5CTVVWVldSVk5UUWtKVlJUbEZWREZPU2xWNVFqSUtUVlJGZFUxRE5IZEpSVEV4WWtoU2NFeFZSbmxaTW1kblZtMVdlV0ZYV25CWk1rWXdZVmM1ZFVsRFdXZFJXRkl3V2xoT01GbFlVbkJpTWpSblVUQnJkd3BRUVZsTFMzZFpRa0pCUjBSMmVrRkNRbEZSZFdGWE5USlpXRXB3V1ZjMU1HVnRkR2hhVjFKd1RETndjbGxYVm10aFV6RXdXbGhTZVZsWGRIbFpXRkoyQ21OcE1XaGliVlkwV1ZoS01GcFlUbkJaVkVGa1FtZHZja0puUlVWQldVOHZUVUZGUjBKQk9YbGFWMXA2VERKb2JGbFhVbnBNTWpGb1lWYzBkMDkzV1VzS1MzZFpRa0pCUjBSMmVrRkNRMEZSZEVSRGRHOWtTRkozWTNwdmRrd3pVblpoTWxaMVRHMUdhbVJIYkhaaWJrMTFXakpzTUdGSVZtbGtXRTVzWTIxT2RncGlibEpzWW01UmRWa3lPWFJOU1VkVVFtZHZja0puUlVWQldVOHZUVUZGU2tKSlIwVkVTVWRDWVVoU01HTklUVFpNZVRsdVlWaFNiMlJYU1hWWk1qbDBDa3d5YkhWa2JVWjVZVmRHZFdSSWNISlpWMVpyWVZNNU5tRXlSbXhhUjJ0MFpFZFdNR050Um5KamJVWXdZak5KZEZsWE5XeGxSMFo1WkVkV2VtRlhSWFlLVEcxa2NHUkhhREZaYVRrellqTktjbHB0ZUhaa00wMTJXVmhDZGxwSE9YcGhXRTEwWkdwRmVFeFlXbXhqYld4dFlWZE9hR1JIYkhaaWFUVTFZbGQ0UVFwamJWWnRZM2s1YjFwWFJtdGplVGwwV1Zkc2RVMUVaMGREYVhOSFFWRlJRbWMzT0hkQlVXOUZTMmQzYjFscVNUVk5SRkUxVGxSTk5GcFhUWHBhVkZacUNsbFVUWGxaVjFGNVRUSlJlVnBFU1RKTlJGcHFUVVJzYVU1dFRtaFBSRlY0VGtSQlpFSm5iM0pDWjBWRlFWbFBMMDFCUlV4Q1FUaE5SRmRrY0dSSGFERUtXV2t4YjJJelRqQmFWMUYzVlZGWlMwdDNXVUpDUVVkRWRucEJRa1JCVWtSRVJVWnZaRWhTZDJONmIzWk1NbVJ3WkVkb01WbHBOV3BpTWpCMllWYzFNZ3BaV0Vwd1dWYzFNR1Z0ZEdoYVYxSndURE53Y2xsWFZtdGhVekV3V2xoU2VWbFhkSGxaV0ZKMlkya3hhR0p0VmpSWldFb3dXbGhPY0ZsVVFUUkNaMjl5Q2tKblJVVkJXVTh2VFVGRlRrSkRiMDFMUjBsNVQxUkJNRTlVVlhwUFIxWnFUVEpWTVZreVJYcE5iVVpyVFdwT2EwMXRVWGxPYWtFeVdYcEJOVmxxV21vS1dWUm5NVTFVVVhkSWQxbExTM2RaUWtKQlIwUjJla0ZDUkdkUlVrUkJPWGxhVjFwNlRESm9iRmxYVW5wTU1qRm9ZVmMwZDBkbldVdExkMWxDUWtGSFJBcDJla0ZDUkhkUlRVUkJiM2hPUkdkNlRXcEZkMDlVUVROTlJFbEhRMmx6UjBGUlVVSm5OemgzUVZKQlJVcEJkMmxoU0ZJd1kwaE5Oa3g1T1c1aFdGSnZDbVJYU1hWWk1qbDBUREpzZFdSdFJubGhWMFoxWkVod2NsbFhWbXRoVkVGYVFtZHZja0puUlVWQldVOHZUVUZGVWtKQmMwMURWRTE0VG1wQk5FMVVhelVLVGxSRFFtdDNXVXRMZDFsQ1FrRkhSSFo2UVVKRloxTkNhRUY1UW1kWGFEQmtTRUo2VDJrNGRsb3liREJoU0ZacFRHMU9kbUpUT1hCaWJscG9ZMjFzYUFwaWJsSTJZVEpHYkZwSGEzWmxiWFJvV2xkU2NFeFlVbXhrU0Vwb1lUTkthR1JIT1hsTVYwWjFXbGhvYUdOdVVteGpNbXhvVEhrMWJtRllVbTlrVjBsMkNtUXlPWGxoTWxwellqTmtla3d5Um5kaU1sSjJZekpzZWt4WVdYaE5VekV5V2xoS2NGcHRiR3BaV0ZKd1lqSTBkV1ZYTVhOUlNFcHNXbTVOZG1GSFZtZ0tXa2hOZG1KWFJuQmlha0UwUW1kdmNrSm5SVVZCV1U4dlRVRkZWRUpEYjAxTFIwbDVUMVJCTUU5VVZYcFBSMVpxVFRKVk1Wa3lSWHBOYlVaclRXcE9hd3BOYlZGNVRtcEJNbGw2UVRWWmFscHFXVlJuTVUxVVVYZEdRVmxMUzNkWlFrSkJSMFIyZWtGQ1JrRlJSMFJCVW5ka1dFNXZUVWhWUjBOcGMwZEJVVkZDQ21jM09IZEJVbFZGV25kNGJHRklVakJqU0UwMlRIazVibUZZVW05a1YwbDFXVEk1ZEV3eWJIVmtiVVo1WVZkR2RXUkljSEpaVjFacllWTTVObUV5Um13S1drZHJkR1JIVmpCamJVWnlZMjFHTUdJelNYUlpWelZzWlVkR2VXUkhWbnBoVjBWMldWZE9NR0ZYT1hWamVUbDVaRmMxZWt4NlVUTk5lazE1VG5wWk13cE5lazEzVERKR01HUkhWblJqU0ZKNlRIcEZkMFpuV1V0TGQxbENRa0ZIUkhaNlFVSkdaMUZKUkVGYWQyUlhTbk5oVjAxM1lrRlpTMHQzV1VKQ1FVZEVDblo2UVVKSFFWSmxSRVo0ZVZwWVFuWlBiV3gxWkcxR2VXRlhSblZrU0hCeVdWZFdhMkZWUVhwTlZGbDNUMFJGTlU5VVZYWmxiWFJvV2xkU2NFeFlVbXdLWkVoS2FHRXpTbWhrUnpsNVRGZEdkVnBZYUdoamJsSnNZekpzYUZGRVJUQlBSRTE1VFZSQk5VMUVZelpqYlZadFQyNUtiRnB1VFhaaFIxWm9Xa2hOZGdwaVYwWndZbXBEUW1sbldVdExkMWxDUWtGSVYyVlJTVVZCWjFJNFFraHZRV1ZCUWpKQlRqQTVUVWR5UjNoNFJYbFplR3RsU0Vwc2JrNTNTMmxUYkRZMENqTnFlWFF2TkdWTFkyOUJka3RsTms5QlFVRkNiMnRFT1ROTmQwRkJRVkZFUVVWamQxSlJTV2RQTm5WdGFYbDFiV1JWTTFkWmVsbEJkelF3Y1VONU0wNEtOVTFoVEVONlExcE9hR05PU1dKS2F5ODJSVU5KVVVOWlF6bDZZM0pOYWs5R2FqaEVjbGQwTW1kSFltZzBTQ3NyZEVScGVVaGpWSEJ3V2s1TFRFOURRd28xZWtGTFFtZG5jV2hyYWs5UVVWRkVRWGRPYjBGRVFteEJha1ZCT1haaVpubzFZVzU1VUU5RFJGQjNNVzVWU2tzeU5sQnlMM0ZsVjBsd1NuRXhRakZTQ25Cc1ZVd3hibXM1WWpsUEswMTZjak5TSzA5WVMwSjFiWFp6UzFWQmFrSlBlV2N5Y1UxRVZHMXVNVWRYTkZOeVZqaHRjRzVsZUd0bWMzcHpkWHBrVEVRS01XNTZTa1pHYWtOaFEyOXJVMFZGZGxodGRtVXllRWRtVVZZclFXMVRTVDBLTFMwdExTMUZUa1FnUTBWU1ZFbEdTVU5CVkVVdExTMHRMUW89In1dfX0="
+              }
+            ],
+            "timestampVerificationData": {}
+          },
+          "dsseEnvelope": {
+            "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiYXBvZG9zaXNfaG9zdGVkX2NpX3N1bW1hcnkuanNvbiIsImRpZ2VzdCI6eyJzaGEyNTYiOiJmMzdkNWZiNjgzZmZkMzRkODgzNjg2ZmFlZWEwMjJiYWY2OWFmZmNhZDI4MzM4YmRmYzc1OTcxNWMxMTM0ZDFmIn19XSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vc2xzYS5kZXYvcHJvdmVuYW5jZS92MSIsInByZWRpY2F0ZSI6eyJidWlsZERlZmluaXRpb24iOnsiYnVpbGRUeXBlIjoiaHR0cHM6Ly9hY3Rpb25zLmdpdGh1Yi5pby9idWlsZHR5cGVzL3dvcmtmbG93L3YxIiwiZXh0ZXJuYWxQYXJhbWV0ZXJzIjp7IndvcmtmbG93Ijp7InJlZiI6InJlZnMvaGVhZHMvbWFpbiIsInJlcG9zaXRvcnkiOiJodHRwczovL2dpdGh1Yi5jb20vaW52YXJpYW50emthZWRpL3prYWVkaS10ZXRyYWtyYXRvci1hbmV4YXJ0ZXNpYSIsInBhdGgiOiIuZ2l0aHViL3dvcmtmbG93cy9hcG9kb3Npcy12MTEtdmVyaWZpY2F0aW9uLnltbCJ9fSwiaW50ZXJuYWxQYXJhbWV0ZXJzIjp7ImdpdGh1YiI6eyJldmVudF9uYW1lIjoicHVzaCIsInJlcG9zaXRvcnlfaWQiOiIxNDgzMjEwOTA3IiwicmVwb3NpdG9yeV9vd25lcl9pZCI6IjMxNjA4MTk5NSIsInJ1bm5lcl9lbnZpcm9ubWVudCI6ImdpdGh1Yi1ob3N0ZWQifX0sInJlc29sdmVkRGVwZW5kZW5jaWVzIjpbeyJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWFAcmVmcy9oZWFkcy9tYWluIiwiZGlnZXN0Ijp7ImdpdENvbW1pdCI6ImIyOTA0OTUzOGVjM2U1Y2EzMmFkMjNkMmQyNjA2YzA5YjZjYTg1MTQifX1dfSwicnVuRGV0YWlscyI6eyJidWlsZGVyIjp7ImlkIjoiaHR0cHM6Ly9naXRodWIuY29tL2ludmFyaWFudHprYWVkaS96a2FlZGktdGV0cmFrcmF0b3ItYW5leGFydGVzaWEvLmdpdGh1Yi93b3JrZmxvd3MvYXBvZG9zaXMtdjExLXZlcmlmaWNhdGlvbi55bWxAcmVmcy9oZWFkcy9tYWluIn0sIm1ldGFkYXRhIjp7Imludm9jYXRpb25JZCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9pbnZhcmlhbnR6a2FlZGkvemthZWRpLXRldHJha3JhdG9yLWFuZXhhcnRlc2lhL2FjdGlvbnMvcnVucy80NzMzMjc2NzMzMC9hdHRlbXB0cy8xIn19fX0=",
+            "payloadType": "application/vnd.in-toto+json",
+            "signatures": [
+              {
+                "sig": "MEUCIC9eZM7JJ0CGvSzNSvQP2mIQdwGyNhJemHseQzxTl7snAiEA7FSmcxkr0ITFgogPaL6sYIULJ9OCOc5wgZ70Jw8K/UI="
+              }
+            ]
+          }
+        },
+        "bundle_url": "",
+        "initiator": ""
+      },
+      "verificationResult": {
+        "mediaType": "application/vnd.dev.sigstore.verificationresult+json;version=0.1",
+        "signature": {
+          "certificate": {
+            "certificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
+            "subjectAlternativeName": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main",
+            "issuer": "https://token.actions.githubusercontent.com",
+            "githubWorkflowTrigger": "push",
+            "githubWorkflowSHA": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+            "githubWorkflowName": "ZKAEDI APODOSIS v11.0.0 Multi-Arch Verification & Attestation CI",
+            "githubWorkflowRepository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+            "githubWorkflowRef": "refs/heads/main",
+            "buildSignerURI": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main",
+            "buildSignerDigest": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+            "runnerEnvironment": "github-hosted",
+            "sourceRepositoryURI": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+            "sourceRepositoryDigest": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+            "sourceRepositoryRef": "refs/heads/main",
+            "sourceRepositoryIdentifier": "1483210907",
+            "sourceRepositoryOwnerURI": "https://github.com/invariantzkaedi",
+            "sourceRepositoryOwnerIdentifier": "316081995",
+            "buildConfigURI": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main",
+            "buildConfigDigest": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+            "buildTrigger": "push",
+            "runInvocationURI": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330/attempts/1",
+            "sourceRepositoryVisibilityAtSigning": "public"
+          }
+        },
+        "verifiedTimestamps": [
+          {
+            "type": "Tlog",
+            "uri": "https://rekor.sigstore.dev",
+            "timestamp": "2026-12-04T04:18:28-08:00"
+          }
+        ],
+        "verifiedIdentity": {
+          "subjectAlternativeName": {
+            "subjectAlternativeName": "",
+            "regexp": "(?i)^https://github\\.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/"
+          },
+          "issuer": {
+            "issuer": "",
+            "regexp": ".*"
+          }
+        },
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "apodosis_hosted_ci_summary.json",
+              "digest": {
+                "sha256": "f37d5fb683ffd34d883686faeea022baf69affcad28338bdfc759715c1134d1f"
+              }
+            }
+          ],
+          "predicateType": "https://slsa.dev/provenance/v1",
+          "predicate": {
+            "buildDefinition": {
+              "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+              "externalParameters": {
+                "workflow": {
+                  "path": ".github/workflows/apodosis-v11-verification.yml",
+                  "ref": "refs/heads/main",
+                  "repository": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia"
+                }
+              },
+              "internalParameters": {
+                "github": {
+                  "event_name": "push",
+                  "repository_id": "1483210907",
+                  "repository_owner_id": "316081995",
+                  "runner_environment": "github-hosted"
+                }
+              },
+              "resolvedDependencies": [
+                {
+                  "digest": {
+                    "gitCommit": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514"
+                  },
+                  "uri": "git+https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia@refs/heads/main"
+                }
+              ]
+            },
+            "runDetails": {
+              "builder": {
+                "id": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/.github/workflows/apodosis-v11-verification.yml@refs/heads/main"
+              },
+              "metadata": {
+                "invocationId": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47332767330/attempts/1"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genesis_freeze_sha256": "f4a41bf162fc8864d2409cd26707be43610e976161108a74cf1fe88bd23da151"
+}

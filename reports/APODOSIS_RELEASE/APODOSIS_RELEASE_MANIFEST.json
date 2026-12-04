@@ -1,0 +1,11 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-RELEASE-MANIFEST-V1",
+  "version": "11.0.0",
+  "tag": "v11.0.0-apodosis",
+  "generated_at": "2026-12-04T12:19:03Z",
+  "source_commit_sha": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+  "repo_source_sha256": "d88647a154ac4662314c875b4bb60c0e86a2d400294dddffa61d86eea828f417",
+  "offline_root_key_id": "ec00ba4a10dd4858",
+  "release_signing_key_id": "d2157ee73ce960ea",
+  "immutability_policy": "CREATE_NEW_VERSIONED_TAG_ONLY_ZERO_OVERWRITES"
+}

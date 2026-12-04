@@ -1,0 +1,7 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-HETEROSILICON-II-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "status": "PENDING_EXTERNAL",
+  "reason": "Independent separately controlled physical machine execution has not yet been performed.",
+  "submission_schema": "auditor_handoff/EXTERNAL_EVIDENCE_SCHEMA.json"
+}

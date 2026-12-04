@@ -1,0 +1,7 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-TELEIOS-II-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "status": "PENDING_EXTERNAL",
+  "reason": "Independent third-party human organization audit has not yet been completed.",
+  "submission_schema": "auditor_handoff/EXTERNAL_EVIDENCE_SCHEMA.json"
+}

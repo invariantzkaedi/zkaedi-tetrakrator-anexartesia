@@ -1,0 +1,20 @@
+{
+  "protocol": "ZKAEDI-HENOSIS-COMPATIBILITY-MATRIX-V4",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "machine": "AMD64",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "vram_total_mib": 8151.0,
+  "validated_contexts": [
+    "512",
+    "1024",
+    "2048"
+  ],
+  "kv_modes": [
+    "f16",
+    "f32"
+  ],
+  "wsl2_verified": true,
+  "apodosis_version": "11.0.0"
+}

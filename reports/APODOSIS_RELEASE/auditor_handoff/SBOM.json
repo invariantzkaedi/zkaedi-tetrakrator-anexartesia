@@ -1,0 +1,24 @@
+{
+  "protocol": "ZKAEDI-HENOSIS-SBOM-V4",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "python": "3.15.2",
+  "packages": [
+    {
+      "package": "torch",
+      "version": "not-installed"
+    },
+    {
+      "package": "numpy",
+      "version": "not-installed"
+    },
+    {
+      "package": "scipy",
+      "version": "not-installed"
+    },
+    {
+      "package": "cryptography",
+      "version": "not-installed"
+    }
+  ],
+  "local_model_basename": "zkaedi-prime-dpo-q4_k_m.gguf"
+}

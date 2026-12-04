@@ -1,0 +1,56 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-PREREGISTRATION-V1",
+  "version": "11.0.0",
+  "tag": "v11.0.0-apodosis",
+  "generated_at": "2026-12-04T12:18:59Z",
+  "campaigns": {
+    "DIADOCHOS": {
+      "signed_succession_chain_required": true,
+      "min_chain_depth": 5,
+      "legacy_v10_2_clobber_disclosed": true
+    },
+    "SPHRAGIS_III": {
+      "clobber_prohibited_in_release_automation": true,
+      "tag_immutability_enforced": true
+    },
+    "TARTARUS_V": {
+      "mandatory_controls_min": 18,
+      "positive_negative_boundary_required": true,
+      "fail_closed_under_python_O": true
+    },
+    "KLEIDOKRATOR": {
+      "offline_root_separated": true,
+      "min_lifecycle_drills_passed": 10,
+      "exported_private_keys_max": 0,
+      "algorithm_agility": [
+        "Ed25519-RFC8032-V1",
+        "ML-DSA-65-FIPS204-V1"
+      ]
+    },
+    "AUTOGENESIS_III": {
+      "same_target_clean_rebuilds_min": 2,
+      "same_target_byte_identical_required": true,
+      "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY"
+    },
+    "MARTYRIA_III": {
+      "exact_commit_ci_artifact_binding_required": true,
+      "sigstore_oidc_attestation_required": true,
+      "node20_deprecation_warnings_max": 0
+    },
+    "PANOPTES_III": {
+      "real_interactive_cdp_required": true,
+      "console_errors_max": 0,
+      "page_errors_max": 0,
+      "innerhtml_occurrences_max": 0
+    },
+    "NEMESIS_V": {
+      "adversarial_mutations_caught_min": 18
+    },
+    "HETEROSILICON_II": {
+      "required_status_unless_external_hardware_verified": "PENDING_EXTERNAL"
+    },
+    "TELEIOS_II": {
+      "required_status_unless_signed_external_audit": "PENDING_EXTERNAL"
+    }
+  }
+}

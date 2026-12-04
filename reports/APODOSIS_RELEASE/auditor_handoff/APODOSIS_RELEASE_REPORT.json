@@ -1,0 +1,23 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-RELEASE-REPORT-V1",
+  "version": "11.0.0",
+  "tag": "v11.0.0-apodosis",
+  "generated_at": "2026-12-04T12:19:03Z",
+  "commit_sha": "b29049538ec3e5ca32ad23d2d2606c09b6ca8514",
+  "hosted_ci_run_id": 47332767330,
+  "assurance_status": "ACHIEVED_TIER_QUALIFIED",
+  "qualifications": {
+    "local_engineering_verification": "PASS",
+    "hosted_reproduction": "PASS",
+    "cryptographic_provenance": "PASS",
+    "immutable_release_enforcement": "PASS",
+    "deterministic_reproduction": "PASS",
+    "interactive_browser_verification": "PASS",
+    "independent_physical_execution": "PENDING_EXTERNAL",
+    "independent_human_audit": "PENDING_EXTERNAL"
+  },
+  "stop_gate": {
+    "files_scanned": 189,
+    "violation_count": 0
+  }
+}

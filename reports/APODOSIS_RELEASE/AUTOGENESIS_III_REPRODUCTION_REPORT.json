@@ -1,0 +1,23 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-AUTOGENESIS-III-V1",
+  "generated_at": "2026-12-04T12:19:02Z",
+  "passed": true,
+  "host_os": "Windows",
+  "machine": "AMD64",
+  "cross_arch_relation": "FUNCTIONAL_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+  "same_target_deterministic_zip": {
+    "build_1_sha256": "a1806d210cb866e5dbf2ce688491b189a6fb5d1f2c7677bd5ba9553fc074e996",
+    "build_2_sha256": "a1806d210cb866e5dbf2ce688491b189a6fb5d1f2c7677bd5ba9553fc074e996",
+    "byte_identical": true
+  },
+  "same_target_c99_rebuild": {
+    "compiler": "gcc-wsl",
+    "uname_m": "x86_64",
+    "build_1_sha256": "b2b4489a7bd4294a9263bdfe93b778c11c58dfb8bfdaf1ee7156a7b8afe40114",
+    "build_2_sha256": "b2b4489a7bd4294a9263bdfe93b778c11c58dfb8bfdaf1ee7156a7b8afe40114",
+    "out_1": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+    "out_2": "APODOSIS_AUTOGENESIS_OUT=f3ab9bbe37388154",
+    "supported": true,
+    "byte_identical": true
+  }
+}

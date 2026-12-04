@@ -1,0 +1,65 @@
+{
+  "protocol": "ZKAEDI-APODOSIS-PANOPTES-III-V1",
+  "generated_at": "2026-12-04T12:19:04Z",
+  "passed": true,
+  "browser_executable": "msedge.exe",
+  "initial_dom": {
+    "ready": "complete",
+    "hdr": "Tag: v11.0.0-apodosis | Commit: b29049538ec3 | CI Run: 47332767330 | Root Key: ec00ba4a10dd4858",
+    "pills": 8,
+    "cards": 8,
+    "tabs": 5,
+    "rows": 8,
+    "filterCount": "Showing 8 / 8 rows",
+    "auditCmd": "# Single-Command External Auditor Kit Verification:\npython -O -B auditor_handoff/AUDIT_NOW.py\n\n# Out-of-Band Sigstore Attestation:\ngh attestation verify APODOSIS_EXTERNAL_AUDITOR_KIT.zip --repo invariantzkaedi/zkaedi-tetrakrator-anexartesia"
+  },
+  "tabs_clicked": {
+    "tab-readiness": {
+      "selected": "true",
+      "rows": 8,
+      "filterCount": "Showing 8 / 8 rows"
+    },
+    "tab-tartarus": {
+      "selected": "true",
+      "rows": 18,
+      "filterCount": "Showing 18 / 18 rows"
+    },
+    "tab-kleidokrator": {
+      "selected": "true",
+      "rows": 10,
+      "filterCount": "Showing 10 / 10 rows"
+    },
+    "tab-diadochos": {
+      "selected": "true",
+      "rows": 5,
+      "filterCount": "Showing 5 / 5 rows"
+    },
+    "tab-claims": {
+      "selected": "true",
+      "rows": 4,
+      "filterCount": "Showing 4 / 4 rows"
+    }
+  },
+  "keyboard_navigation": {
+    "after_arrow_right": "tab-tartarus",
+    "after_home": "tab-readiness",
+    "passed": true
+  },
+  "filter_interaction": {
+    "match": {
+      "fc": "Showing 2 / 8 rows",
+      "rows": 2,
+      "firstText": "local_engineering_verificationPASS"
+    },
+    "empty": {
+      "fc": "Showing 0 / 8 rows",
+      "text": "No matching rows for filter."
+    },
+    "passed": true
+  },
+  "copy_button_status": " Copied audit command.",
+  "console_errors_count": 0,
+  "page_exceptions_count": 0,
+  "console_errors": [],
+  "page_exceptions": []
+}
