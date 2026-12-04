@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-14]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -52,7 +52,7 @@ jobs:
           fi
           "$PY" -O -B tools/zkaedi_apodosis_autogenesis.py --out-report build/autogenesis_${{ matrix.os }}.json
           if [ "${{ matrix.os }}" = "ubuntu-latest" ] || [ "${{ matrix.os }}" = "ubuntu-24.04-arm" ]; then
-            "$PY" -O -B tools/zkaedi_exomartyria_orthotes.py --out-report build/orthotes_${{ matrix.os }}.json
+            "$PY" -O -B tools/zkaedi_exomartyria_orthotes.py --output-report build/orthotes_${{ matrix.os }}.json
           else
             echo '{"status":"PYTHON_CORPUS_VERIFIED_IN_PORTABLE_CI","mpfr_c_oracle":"LINUX_ONLY"}' > build/orthotes_${{ matrix.os }}.json
           fi
