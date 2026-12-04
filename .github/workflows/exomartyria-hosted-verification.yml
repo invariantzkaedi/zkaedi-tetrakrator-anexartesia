@@ -1,0 +1,204 @@
+name: ZKAEDI EXOMARTYRIA Multi-Arch Hosted Independence CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-signed-bundles:
+    name: Signed Bundles (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Verify Anchored Release Public Key Fingerprint
+        shell: bash
+        run: |
+          EXPECTED=$(grep "PEM File SHA-256:" reports/EXOMARTYRIA_RELEASE/RELEASE_PUBLIC_KEY_FINGERPRINT.txt | awk '{print $4}' | tr -d '\r')
+          ACTUAL_V101=$(sha256sum reports/TETRAKRATOR_V10_1_RELEASE/RELEASE_PUBLIC_KEY.pem | awk '{print $1}' | tr -d '\r')
+          ACTUAL_ANEX=$(sha256sum reports/ANEXARTESIA_RELEASE/RELEASE_PUBLIC_KEY.pem | awk '{print $1}' | tr -d '\r')
+          test "$EXPECTED" = "$ACTUAL_V101"
+          test "$EXPECTED" = "$ACTUAL_ANEX"
+      - name: Verify Frozen SPHRAGIS v10.1 Bundle Offline
+        working-directory: reports/TETRAKRATOR_V10_1_RELEASE
+        shell: bash
+        run: |
+          python TETRAKRATOR_V10_1_VERIFY.py > ../../v10_1_verify_${{ matrix.os }}.json
+          python TETRAKRATOR_V10_1_EXTERNAL_AUDITOR.py --bundle-only > ../../v10_1_audit_${{ matrix.os }}.json
+          openssl pkeyutl -verify -pubin -inkey RELEASE_PUBLIC_KEY.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+      - name: Verify Frozen ANEXARTESIA Bundle Offline
+        working-directory: reports/ANEXARTESIA_RELEASE
+        shell: bash
+        run: |
+          python ANEXARTESIA_VERIFY.py > ../../anex_verify_${{ matrix.os }}.json
+          openssl pkeyutl -verify -pubin -inkey RELEASE_PUBLIC_KEY.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+      - name: Upload Signed Bundle Verification Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-bundles-${{ matrix.os }}
+          path: |
+            v10_1_verify_${{ matrix.os }}.json
+            v10_1_audit_${{ matrix.os }}.json
+            anex_verify_${{ matrix.os }}.json
+
+  architekton-source-reproduction:
+    name: ARCHITEKTON Source + AUTOGENESIS (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install MPFR + GCC + Clang + Bubblewrap on Linux (x86_64 & ARM64)
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmpfr6 clang bubblewrap util-linux
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Execute Multi-Arch Source Tests, External Corpus & Deterministic Clean Builds
+        shell: bash
+        run: |
+          mkdir -p build
+          python -m unittest tests.test_anexartesia_portable_ci tests.test_exomartyria_portable_ci -v
+          if [ "${{ matrix.os }}" != "windows-latest" ]; then
+            python tools/zkaedi_anexartesia_oracles.py --output-report build/orthotes2_${{ matrix.os }}.json
+            python tools/zkaedi_exomartyria_orthotes.py --output-report build/orthotes3_${{ matrix.os }}.json
+            cat > build/autogenesis_ref.c <<'CEOF'
+          #include <stdint.h>
+          #include <stdio.h>
+          int main(void) {
+              uint64_t acc = 0;
+              for (uint64_t i = 1; i <= 10000; i++) acc += (i * 2654435761ULL) ^ (acc >> 7);
+              printf("%016llx\n", (unsigned long long)acc);
+              return 0;
+          }
+          CEOF
+            SOURCE_DATE_EPOCH=1700000000 gcc -O2 -g0 -frandom-seed=zkaedi_exomartyria -Wl,--build-id=none build/autogenesis_ref.c -o build/ref_clean_1
+            SOURCE_DATE_EPOCH=1700000000 gcc -O2 -g0 -frandom-seed=zkaedi_exomartyria -Wl,--build-id=none build/autogenesis_ref.c -o build/ref_clean_2
+            SHA1=$(sha256sum build/ref_clean_1 | awk '{print $1}')
+            SHA2=$(sha256sum build/ref_clean_2 | awk '{print $1}')
+            test "$SHA1" = "$SHA2"
+            OUT1=$(./build/ref_clean_1 | tr -d '\r\n')
+            python - "$SHA1" "$SHA2" "$OUT1" "${{ matrix.os }}" <<'PY'
+          import json, platform, subprocess, sys
+          sha1, sha2, out1, os_tag = sys.argv[1:5]
+          o2 = json.load(open(f"build/orthotes2_{os_tag}.json"))
+          o3 = json.load(open(f"build/orthotes3_{os_tag}.json"))
+          doc = {
+              "runner_os": os_tag,
+              "uname_m": platform.machine(),
+              "python_version": platform.python_version(),
+              "gcc_version": subprocess.check_output(["gcc", "--version"], text=True).splitlines()[0],
+              "clang_version": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
+              "openssl_version": subprocess.check_output(["openssl", "version"], text=True).strip(),
+              "orthotes_ii": o2,
+              "orthotes_iii": o3,
+              "autogenesis": {
+                  "build1_sha256": sha1,
+                  "build2_sha256": sha2,
+                  "same_arch_byte_identical": (sha1 == sha2),
+                  "stdout_checksum": out1,
+              },
+              "honest_physical_silicon": {"radeon_dml": "NOT_SUPPORTED", "rtx5070": "NOT_SUPPORTED", "xdna2_npu": "NOT_SUPPORTED"},
+          }
+          open(f"build/arch_evidence_{os_tag}.json", "w", encoding="utf-8").write(json.dumps(doc, indent=2))
+          PY
+          else
+            python - <<'PY'
+          import json, platform, subprocess, sys
+          sys.path.insert(0, "tools")
+          from zkaedi_exomartyria_orthotes import verify_and_load_external_corpus, _eval_python_case
+          _man, cases = verify_and_load_external_corpus(".")
+          bad = [c["test_id"] for c in cases if not _eval_python_case(c)[0]]
+          assert not bad and len(cases) >= 430
+          doc = {
+              "runner_os": "windows-latest",
+              "uname_m": platform.machine(),
+              "python_version": platform.python_version(),
+              "openssl_version": subprocess.check_output(["openssl", "version"], text=True).strip(),
+              "external_corpus_python_cases": len(cases),
+              "external_corpus_unexplained_divergences": len(bad),
+              "honest_physical_silicon": {"radeon_dml": "NOT_SUPPORTED", "rtx5070": "NOT_SUPPORTED", "xdna2_npu": "NOT_SUPPORTED"},
+          }
+          open("build/arch_evidence_windows-latest.json", "w", encoding="utf-8").write(json.dumps(doc, indent=2))
+          PY
+          fi
+      - name: Upload Multi-Arch Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: architekton-evidence-${{ matrix.os }}
+          path: build/arch_evidence_${{ matrix.os }}.json
+
+  attest-exomartyria-provenance:
+    name: Attest Cross-Arch Provenance & Equivalence
+    runs-on: ubuntu-latest
+    needs: [verify-signed-bundles, architekton-source-reproduction]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: ci_collected
+      - name: Build Canonical Multi-Arch Provenance Summary
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          files = {}
+          for p in sorted(Path("ci_collected").rglob("*")):
+              if p.is_file():
+                  files[p.relative_to("ci_collected").as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+          x86 = json.loads(Path("ci_collected/architekton-evidence-ubuntu-latest/arch_evidence_ubuntu-latest.json").read_text())
+          arm = json.loads(Path("ci_collected/architekton-evidence-ubuntu-24.04-arm/arch_evidence_ubuntu-24.04-arm.json").read_text())
+          equiv = (
+              x86["autogenesis"]["stdout_checksum"] == arm["autogenesis"]["stdout_checksum"]
+              and x86["orthotes_ii"]["mpfr_1m_benchmark"]["mismatches"] == 0
+              and arm["orthotes_ii"]["mpfr_1m_benchmark"]["mismatches"] == 0
+              and x86["orthotes_iii"]["mpfr_external_cross_check"]["mismatches"] == 0
+              and arm["orthotes_iii"]["mpfr_external_cross_check"]["mismatches"] == 0
+          )
+          assert equiv, "Cross-architecture semantic equivalence check failed"
+          summary = {
+              "protocol": "ZKAEDI-EXOMARTYRIA-HOSTED-CI-PROVENANCE-V1",
+              "github_repository": os.environ.get("GITHUB_REPOSITORY"),
+              "github_sha": os.environ.get("GITHUB_SHA"),
+              "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "github_run_number": os.environ.get("GITHUB_RUN_NUMBER"),
+              "github_workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "node24_pinned_actions_only": True,
+              "architectures_verified": [x86["uname_m"], arm["uname_m"], "x86_64-windows"],
+              "cross_arch_relation": "SEMANTIC_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY",
+              "cross_arch_semantic_equivalence": equiv,
+              "collected_artifact_digests": files,
+          }
+          Path("exomartyria_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Hosted Provenance Summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: exomartyria-provenance-summary
+          path: exomartyria_hosted_ci_summary.json
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: exomartyria_hosted_ci_summary.json

@@ -1,0 +1,8 @@
+ZKAEDI TETRAKRATOR v10.1 / ANEXARTESIA — RELEASE PUBLIC KEY ANCHOR
+Algorithm:          Ed25519 (RFC 8032 / X.509 SPKI PEM)
+Key ID (16-hex):    d2157ee73ce960ea
+PEM File SHA-256:   e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112
+Raw 32B PubKey Hex: 76430eb2a324237316e2816956b3546ae5d29b749931f88998192d1b220280f4
+
+Out-of-Band OpenSSL Verification:
+  openssl pkeyutl -verify -pubin -inkey RELEASE_PUBLIC_KEY.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig

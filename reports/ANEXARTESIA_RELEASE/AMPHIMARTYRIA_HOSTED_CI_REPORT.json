@@ -1,0 +1,116 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-AMPHIMARTYRIA-V1",
+  "generated_at": "2026-12-04T08:12:56Z",
+  "passed": true,
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "repository_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "visibility": "PUBLIC",
+  "commit_sha": "1f882ca41b2431f85c1ee08aebb99333add2e775",
+  "run_id": "47295386435",
+  "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435",
+  "workflow_name": "ZKAEDI ANEXARTESIA Hosted Independence CI",
+  "conclusion": "success",
+  "jobs_summary": [
+    {
+      "name": "Signed SPHRAGIS v10.1 Bundle (ubuntu-latest)",
+      "databaseId": 144913549911,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435/job/144913549911"
+    },
+    {
+      "name": "Signed SPHRAGIS v10.1 Bundle (windows-latest)",
+      "databaseId": 144913550350,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435/job/144913550350"
+    },
+    {
+      "name": "Source-Based Portable Reproduction (windows-latest)",
+      "databaseId": 144913550485,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435/job/144913550485"
+    },
+    {
+      "name": "Source-Based Portable Reproduction (ubuntu-latest)",
+      "databaseId": 144913550501,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435/job/144913550501"
+    },
+    {
+      "name": "Generate Signed CI Provenance & Attestation",
+      "databaseId": 144913755175,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435/job/144913755175"
+    }
+  ],
+  "ubuntu_orthotes_summary": {
+    "protocol": "ZKAEDI-ANEXARTESIA-ORTHOTES-II-V1",
+    "generated_at": "2026-12-04T08:11:55Z",
+    "passed": true,
+    "mpfr_1m_benchmark": {
+      "mpfr_version": "4.2.2",
+      "total_cases": 1000000,
+      "b64": 250000,
+      "b32": 250000,
+      "b16": 250000,
+      "edge": 125000,
+      "int64": 125000,
+      "mismatches": 0,
+      "passed": true
+    },
+    "compiler_kernels": {
+      "gcc": {
+        "status": "PASSED",
+        "ok": true,
+        "fma_neg": true,
+        "int64_diff": 1
+      },
+      "clang": {
+        "status": "PASSED",
+        "ok": true,
+        "fma_neg": true,
+        "int64_diff": 1
+      },
+      "zcc_wasm32": {
+        "status": "NOT_SUPPORTED",
+        "reason": "ZCC_BIN not present in environment"
+      }
+    },
+    "python_oracle_cross_checks": {
+      "int64_above_2p53_trap_caught": true,
+      "int64_above_2p53_exact_ok": true,
+      "signed_zero_tolerance_ok": true
+    },
+    "elapsed_s": 0.331
+  },
+  "windows_orthotes_summary": {
+    "status": "WINDOWS_PYTHON_PORTABLE_ORACLE_PASSED",
+    "xdna2_npu": "NOT_SUPPORTED",
+    "radeon_dml": "NOT_SUPPORTED",
+    "rtx5070": "NOT_SUPPORTED"
+  },
+  "signed_bundle_ubuntu_verified": true,
+  "signed_bundle_windows_verified": true,
+  "artifact_sha256_map": {
+    "signed-bundle-evidence-ubuntu-latest/bundle_audit_ubuntu-latest.json": "8807f149988e29e0f901799929ee8d1ce004cc48c7d41a282f3321dbb77c906d",
+    "signed-bundle-evidence-ubuntu-latest/bundle_verify_ubuntu-latest.json": "ff3cbda0ac39a4f288fceb75cb907eeb9c67a1ace61611bb9e0bed25b4b181a0",
+    "signed-bundle-evidence-windows-latest/bundle_audit_windows-latest.json": "1222f3adaec91bb1492c1ab07e0f1f7ee14bb74c3d623368206918b6bc8658a8",
+    "signed-bundle-evidence-windows-latest/bundle_verify_windows-latest.json": "302e011fc8766e355385d877b9f8fb08f81733de9181ec06be492cd7d984029c",
+    "source-repro-evidence-ubuntu-latest/hosted_orthotes_ubuntu-latest.json": "32c0d61d8608001d29d7172af3a6bedc46eb5afb9687902df3dcd08e2321ede2",
+    "source-repro-evidence-windows-latest/hosted_orthotes_windows-latest.json": "8ce6eb3ab5387cfd295a4800ddfbe8747882b44269e218bb6293d627154ba1e3"
+  },
+  "provenance_summary_sha256": "05c747298c5aacecf5f070832faeb054abe47797c266408f261d6abd90c436b7",
+  "artifact_digest_mismatches": [],
+  "github_attestation_verified": true,
+  "honest_runner_boundaries": {
+    "hosted_runners_physical_silicon": "GENERIC_GITHUB_HOSTED_VM_CPU_ONLY",
+    "radeon_dml": "NOT_SUPPORTED",
+    "rtx5070": "NOT_SUPPORTED",
+    "xdna2_npu": "NOT_SUPPORTED"
+  },
+  "honest_scope_classification": "HOSTED_GITHUB_ACTIONS_CPU_REPRODUCTION_AND_SIGNED_BUNDLE_VERIFICATION"
+}

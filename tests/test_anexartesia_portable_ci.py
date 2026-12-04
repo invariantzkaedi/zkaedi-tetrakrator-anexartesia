@@ -165,7 +165,11 @@ class TestAnexartesiaPortableCI(unittest.TestCase):
         else:
             # On Linux CI, test GNU MPFR 4.2.2 1M oracle + GCC/Clang + bwrap/prlimit containment when available!
             out_m = REPO_ROOT / "build" / "ci_mpfr_report.json"
-            if Path("/usr/lib/x86_64-linux-gnu/libmpfr.so.6").exists() or Path("/lib/x86_64-linux-gnu/libmpfr.so.6").exists():
+            if (
+                Path("/usr/lib/x86_64-linux-gnu/libmpfr.so.6").exists()
+                or Path("/lib/x86_64-linux-gnu/libmpfr.so.6").exists()
+                or Path("/usr/lib/aarch64-linux-gnu/libmpfr.so.6").exists()
+            ):
                 rep = run_orthotes_ii_mpfr_campaign(out_m)
                 self.assertTrue(rep["passed"], f"Linux MPFR 1M oracle failed: {rep}")
             if shutil.which("bwrap"):

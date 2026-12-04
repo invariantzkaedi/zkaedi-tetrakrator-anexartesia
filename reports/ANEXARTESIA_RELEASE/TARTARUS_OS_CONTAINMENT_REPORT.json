@@ -1,0 +1,31 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-TARTARUS-V1",
+  "generated_at": "2026-12-04T07:58:35Z",
+  "passed": true,
+  "windows_containment": {
+    "status": "PASSED",
+    "passed": true,
+    "mechanism": "Win32 JobObject (ProcessMemoryLimit + ActiveProcessLimit + KillOnClose)",
+    "positive_bundle_verify": {
+      "returncode": 0,
+      "elapsed_ms": 526.18,
+      "stdout_tail": "ll_ok\": false\n      },\n      \"12_dialektos_missing_schema\": {\n        \"caught_by_intended_predicate\": true,\n        \"expected_predicate\": \"13_dialektos_mcp_protocol\",\n        \"predicate_value\": false,\n        \"hash_and_sig_passed\": true,\n        \"overall_ok\": false\n      }\n    }\n  },\n  \"ok\": true\n}\n",
+      "stderr_tail": ""
+    },
+    "nc_memory_cap_rejected": true,
+    "nc_child_spawn_blocked": true,
+    "nc_readonly_write_blocked": true,
+    "elapsed_ms": 783.771
+  },
+  "linux_containment": {
+    "status": "PASSED",
+    "passed": true,
+    "mechanism": "Linux bwrap (--ro-bind --unshare-net --die-with-parent) + prlimit (--as --cpu)",
+    "positive_verify_rc": 0,
+    "nc_ro_bind_write_blocked": true,
+    "nc_network_unshare_blocked": true,
+    "nc_prlimit_memory_blocked": true,
+    "elapsed_ms": 1855.12
+  },
+  "elapsed_s": 2.639
+}

@@ -1,0 +1,41 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-SBOM-V1",
+  "generated_at": "2026-12-04T08:23:28Z",
+  "public_export_allowlist_count": 37,
+  "core_components": [
+    {
+      "name": "zkaedi_tetrakrator_receipts.py",
+      "role": "CHRONOS 5-state trust epochs, Merkle batches, MNEMOSYNE II WAL journal"
+    },
+    {
+      "name": "zkaedi_anexartesia_oracles.py",
+      "role": "GNU MPFR 4.2.2 1M C99 oracle + GCC/Clang/ZCC kernel cross-checks"
+    },
+    {
+      "name": "zkaedi_anexartesia_containment.py",
+      "role": "Win32 JobObject & Linux bwrap/prlimit OS containment harnesses"
+    },
+    {
+      "name": "zkaedi_anexartesia_campaigns.py",
+      "role": "12-championship ANEXARTESIA verification campaign harness"
+    },
+    {
+      "name": "zkaedi_anexartesia_export.py",
+      "role": "Secret-free allowlist exporter + SHA-pinned GitHub Actions workflow"
+    },
+    {
+      "name": "ANEXARTESIA_VERIFY.py",
+      "role": "Standalone public-key-only verifier + ANTIMARTYRIA meta-verifier"
+    }
+  ],
+  "external_toolchain_tested": {
+    "gnu_mpfr": "4.2.2 (libmpfr.so.6)",
+    "compilers": [
+      "gcc",
+      "clang (hosted ubuntu-latest)",
+      "zcc wasm32 (local)"
+    ],
+    "github_actions_sha_pinned": true,
+    "sigstore_attestation": "actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be"
+  }
+}

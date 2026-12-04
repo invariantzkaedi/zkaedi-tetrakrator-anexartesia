@@ -1,0 +1,101 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-METRON-III-V1",
+  "generated_at": "2026-12-04T08:02:31Z",
+  "passed": true,
+  "methodology": "Randomized interleaved A/B across 300 timed samples/arm after 50-sample isolated warmup.",
+  "prior_claim_withdrawn": "Withdrew prior erroneous 45.1% v10.1 speedup figure (was sign-only vs v10.0 sign+verify under asymmetric load).",
+  "environment_conditions": {
+    "os": "nt",
+    "cpu_count": 16,
+    "rtx5070_telemetry": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "temp_c": 61.0,
+      "power_w": 19.77,
+      "vram_used_mib": 2459.0,
+      "vram_total_mib": 8151.0,
+      "gpu_util_pct": 14.0,
+      "d3cold_or_partial_telemetry": false,
+      "na_fields": [],
+      "safe_for_gpu_work": true,
+      "block_reasons": []
+    }
+  },
+  "arms": {
+    "v10_0_pure_python_sign_plus_verify": {
+      "n": 300,
+      "mean_ms": 4.81,
+      "stdev_ms": 1.6833,
+      "ci95_halfwidth_ms": 0.1905,
+      "p50_ms": 4.5475,
+      "p95_ms": 6.072,
+      "p99_ms": 7.8424,
+      "throughput_ops_s": 207.9
+    },
+    "v10_1_pure_python_sign_plus_verify": {
+      "n": 300,
+      "mean_ms": 4.7698,
+      "stdev_ms": 0.8893,
+      "ci95_halfwidth_ms": 0.1006,
+      "p50_ms": 4.5395,
+      "p95_ms": 6.2753,
+      "p99_ms": 9.2178,
+      "throughput_ops_s": 209.65
+    },
+    "v10_1_pure_python_sign_only": {
+      "n": 300,
+      "mean_ms": 2.3183,
+      "stdev_ms": 0.4626,
+      "ci95_halfwidth_ms": 0.0523,
+      "p50_ms": 2.1958,
+      "p95_ms": 3.2157,
+      "p99_ms": 4.4874,
+      "throughput_ops_s": 431.35
+    },
+    "v10_1_pure_python_verify_only": {
+      "n": 300,
+      "mean_ms": 2.4408,
+      "stdev_ms": 0.3617,
+      "ci95_halfwidth_ms": 0.0409,
+      "p50_ms": 2.3462,
+      "p95_ms": 3.1624,
+      "p99_ms": 3.8907,
+      "throughput_ops_s": 409.7
+    },
+    "merkle_batch_64_amortized_per_receipt": {
+      "n": 40,
+      "mean_ms": 0.0796,
+      "stdev_ms": 0.0095,
+      "ci95_halfwidth_ms": 0.003,
+      "p50_ms": 0.0751,
+      "p95_ms": 0.101,
+      "p99_ms": 0.1016,
+      "throughput_ops_s": 12567.0
+    },
+    "sqlite_wal_transactional_consume_commit": {
+      "n": 100,
+      "mean_ms": 9.922,
+      "stdev_ms": 0.8144,
+      "ci95_halfwidth_ms": 0.1596,
+      "p50_ms": 9.7367,
+      "p95_ms": 11.4761,
+      "p99_ms": 12.0779,
+      "throughput_ops_s": 100.79
+    },
+    "native_openssl_cryptography_sign_plus_verify": {
+      "available": true,
+      "mean_ms": 0.0878,
+      "p50_ms": 0.0811,
+      "p95_ms": 0.1208
+    }
+  },
+  "controlled_ab_comparison": {
+    "v10_1_minus_v10_0_ms": -0.0402,
+    "v10_1_minus_v10_0_pct": -0.84
+  },
+  "os_containment_overhead_ms": {
+    "windows_job_object_ms": 526.18,
+    "linux_bwrap_prlimit_ms": 1855.12
+  },
+  "elapsed_s": 7.619
+}

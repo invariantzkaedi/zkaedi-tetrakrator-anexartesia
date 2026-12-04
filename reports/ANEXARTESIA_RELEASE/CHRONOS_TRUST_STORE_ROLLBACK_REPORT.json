@@ -1,0 +1,15 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-CHRONOS-V1",
+  "generated_at": "2026-12-04T07:56:08Z",
+  "passed": true,
+  "epochs_committed": 3,
+  "rollback_and_downgrade_attacks_tested": 10000,
+  "rollback_and_downgrade_attacks_rejected": 10000,
+  "five_state_policy_checks": {
+    "retired_historical_allowed": true,
+    "retired_new_authorization_denied": true,
+    "compromised_unanchored_denied": true,
+    "compromised_with_precompromise_anchor_allowed": true
+  },
+  "elapsed_s": 62.932
+}

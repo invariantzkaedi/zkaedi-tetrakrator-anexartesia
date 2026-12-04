@@ -1,0 +1,38 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-ORTHOTES-II-V1",
+  "generated_at": "2026-12-04T07:58:33Z",
+  "passed": true,
+  "mpfr_1m_benchmark": {
+    "mpfr_version": "4.2.2",
+    "total_cases": 1000000,
+    "b64": 250000,
+    "b32": 250000,
+    "b16": 250000,
+    "edge": 125000,
+    "int64": 125000,
+    "mismatches": 0,
+    "passed": true
+  },
+  "compiler_kernels": {
+    "gcc": {
+      "status": "PASSED",
+      "ok": true,
+      "fma_neg": true,
+      "int64_diff": 1
+    },
+    "clang": {
+      "status": "NOT_SUPPORTED",
+      "reason": "clang_not_installed"
+    },
+    "zcc_wasm32": {
+      "status": "PASSED",
+      "wasm_bytes": 231
+    }
+  },
+  "python_oracle_cross_checks": {
+    "int64_above_2p53_trap_caught": true,
+    "int64_above_2p53_exact_ok": true,
+    "signed_zero_tolerance_ok": true
+  },
+  "elapsed_s": 0.793
+}

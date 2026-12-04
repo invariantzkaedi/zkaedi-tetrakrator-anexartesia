@@ -1,0 +1,66 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-ANTIMARTYRIA-V1",
+  "generated_at": "2026-12-04T08:23:29Z",
+  "passed": true,
+  "clean_baseline_passed": true,
+  "mutations_caught": 8,
+  "total_mutations": 8,
+  "mutations": {
+    "01_ed25519_sig_tamper": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "3_ed25519_and_openssl",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "02_manifest_exclusion_signed": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "2_sha256sums_zero_exclusions",
+      "predicate_value": false,
+      "hash_and_sig_passed": false,
+      "overall_ok": false
+    },
+    "03_falsified_offhost_hardware_tier": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "12_assurance_tiers_honesty",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "04_tampered_amphimartyria_attestation": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "11_amphimartyria_hosted_ci",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "05_tampered_orthotes_mpfr_mismatch": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "10_orthotes_tartarus_metron_polyglotta",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "06_tampered_synchronia_torn_count": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "8_synchronia_iii_125k",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "07_tampered_chronos_rejects": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "7_chronos_10k_rollback",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    },
+    "08_injected_private_key_marker": {
+      "caught_by_intended_predicate": true,
+      "expected_predicate": "5_zero_private_keys_exported",
+      "predicate_value": false,
+      "hash_and_sig_passed": true,
+      "overall_ok": false
+    }
+  }
+}

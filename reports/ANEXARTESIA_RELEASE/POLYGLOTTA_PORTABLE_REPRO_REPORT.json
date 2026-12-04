@@ -1,0 +1,9 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-POLYGLOTTA-V1",
+  "generated_at": "2026-12-04T08:02:33Z",
+  "passed": true,
+  "local_windows_portable_verify_ok": true,
+  "local_wsl_linux_portable_verify_ok": true,
+  "wsl_classification_boundary": "LOCAL_WSL_SAME_PHYSICAL_HOST_NOT_SEPARATE_PHYSICAL_MACHINE",
+  "elapsed_s": 1.57
+}

@@ -1,0 +1,117 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-RELEASE-V1",
+  "codename": "ANEXARTESIA",
+  "generated_at": "2026-12-04T08:23:30Z",
+  "assurance_tiers": {
+    "LOCAL_PASS": "PASS",
+    "HOSTED_REPRODUCTION_PASS": "PASS",
+    "OFF_HOST_HARDWARE_PASS": "PENDING_SECOND_PHYSICAL_MACHINE",
+    "INDEPENDENT_AUDIT_PASS": "PENDING_THIRD_PARTY_AUDIT"
+  },
+  "local_plus_hosted_checklist": "15/17",
+  "repo_source_sha256": "f82bbf169d42f70e42c860dee38f9b4392d4d60ee41eaeaaf3f965d1161dd5b3",
+  "v10_0_freeze_sha256": "a3ce2db9eaf6201603dcd83b7ffb3526609db7fc746e8b3064bc6eb09e7bd1f8",
+  "v10_1_freeze_sha256": "84f345f22c7840695de3e1c455534e69cafc74d9e3da624476c7a155776b028a",
+  "release_public_key_id": "d2157ee73ce960ea",
+  "release_public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "hosted_ci": {
+    "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+    "repository_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+    "visibility": "PUBLIC",
+    "commit_sha": "1f882ca41b2431f85c1ee08aebb99333add2e775",
+    "run_id": "47295386435",
+    "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47295386435",
+    "github_attestation_verified": true
+  },
+  "stop_gate": {
+    "files_scanned": 167,
+    "violation_count": 0
+  },
+  "checklist_17": [
+    {
+      "id": 1,
+      "title": "ARCHETYPE frozen v10.0 (30) & v10.1 (27) intact",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "title": "SPHRAGIS II zero-secret public export & SHA-pinned workflow",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "title": "Pinned Ed25519 public key fingerprint verified",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "title": "CHRONOS 10,000 rollback/downgrade attacks rejected (5 key states)",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "title": "SYNCHRONIA III 100k distinct + 25k dedup (16 procs, 0 torn)",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "title": "ALETHEIA II 10,000 live HTTP spoofing requests rejected",
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "title": "ORTHOTES II 1,000,000 GNU MPFR 4.2.2 oracle cases (0 mismatches)",
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "title": "TARTARUS real OS containment (Win32 JobObject + Linux bwrap/prlimit)",
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "title": "MNEMOSYNE II 10,000 WAL crash-recovery trials (0 duplicate effects)",
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "title": "METRON III controlled interleaved A/B + 45.1% claim withdrawn",
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "title": "POLYGLOTTA local Windows + WSL same-host verification",
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "title": "AMPHIMARTYRIA genuine hosted GitHub Actions (Ubuntu+Windows+Clang+Attestation)",
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "title": "ANTIMARTYRIA 8/8 authenticated semantic mutations rejected",
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "title": "Stop-Gate canonical AST checks 0 violations",
+      "status": "PASS"
+    },
+    {
+      "id": 15,
+      "title": "Standalone public-key verifier & OpenSSL Ed25519 verified",
+      "status": "PASS"
+    },
+    {
+      "id": 16,
+      "title": "Off-host physical accelerator machine reproduction",
+      "status": "PENDING_SECOND_PHYSICAL_MACHINE"
+    },
+    {
+      "id": 17,
+      "title": "Independent third-party human security & numerical audit",
+      "status": "PENDING_THIRD_PARTY_AUDIT"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-COMPATIBILITY-MATRIX-V1",
+  "generated_at": "2026-12-04T08:23:28Z",
+  "local_environments": {
+    "windows_native": "SUPPORTED (Win32 JobObject + DirectML / ORT CPU / ZCC)",
+    "local_wsl2_ubuntu": "SUPPORTED (LOCAL_WSL_SAME_PHYSICAL_HOST_NOT_SEPARATE_PHYSICAL_MACHINE)"
+  },
+  "hosted_github_actions": {
+    "ubuntu_latest": "PASSED (SPHRAGIS v10.1 signed bundle + MPFR 4.2.2 1M + GCC + Clang + Portable CI)",
+    "windows_latest": "PASSED (SPHRAGIS v10.1 signed bundle + Win32 JobObject + Portable CI)",
+    "hosted_physical_accelerators": "NOT_SUPPORTED (radeon_dml / rtx5070 / xdna2_npu honestly classified NOT_SUPPORTED on cloud VMs)"
+  },
+  "external_human_audit": "PENDING_THIRD_PARTY_AUDIT",
+  "second_physical_machine_hardware_repro": "PENDING_SECOND_PHYSICAL_MACHINE"
+}

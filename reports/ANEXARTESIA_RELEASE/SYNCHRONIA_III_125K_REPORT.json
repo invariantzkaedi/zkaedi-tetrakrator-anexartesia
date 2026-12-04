@@ -1,0 +1,16 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-SYNCHRONIA-III-V1",
+  "generated_at": "2026-12-04T07:58:27Z",
+  "passed": true,
+  "processes": 16,
+  "distinct_writes_attempted": 100000,
+  "distinct_writes_verified": 100000,
+  "dedup_trials_attempted": 25000,
+  "dedup_trials_verified": 25000,
+  "total_publications": 125000,
+  "torn_or_corrupted_artifacts": 0,
+  "deadlocks": 0,
+  "elapsed_s": 138.75,
+  "ops_per_sec": 900.9,
+  "issues": []
+}

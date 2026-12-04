@@ -1,0 +1,69 @@
+{
+  "protocol": "ZKAEDI-EXOMARTYRIA-PREREGISTERED-THRESHOLDS-V1",
+  "generated_at": "2026-12-04T09:58:53Z",
+  "AMPHIMARTYRIA_II": {
+    "node20_deprecation_warnings_max": 0,
+    "all_actions_40hex_sha_pinned": true,
+    "clean_checkout_repro": true
+  },
+  "ARCHITEKTON": {
+    "architectures": [
+      "x86_64-linux",
+      "aarch64-linux",
+      "x86_64-windows"
+    ],
+    "compilers": [
+      "gcc",
+      "clang"
+    ],
+    "mpfr_cases_min_per_linux_arch": 1000000,
+    "mismatches_max": 0
+  },
+  "AUTOGENESIS": {
+    "clean_builds_per_target": 2,
+    "same_arch_byte_identical_required": true,
+    "cross_arch_relation": "SEMANTIC_EQUIVALENCE_NOT_CROSS_ARCH_BYTE_IDENTITY"
+  },
+  "METRON_IV": {
+    "min_speedup_vs_batch1": 5.0,
+    "synchronous_pragma_required": "FULL",
+    "batch_sizes": [
+      1,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "ack_only_after_commit": true
+  },
+  "MNEMOSYNE_III": {
+    "abrupt_kill_trials_min": 10000,
+    "ack_loss_max": 0,
+    "duplicate_effects_max": 0,
+    "sqlite_integrity_check_required": "ok",
+    "physical_power_loss_status": "NOT_RUN_SEPARATE_FAILURE_MODEL"
+  },
+  "ORTHOTES_III": {
+    "external_corpus": "cpython_v3_12_8_math_testcases.txt",
+    "unexplained_divergences_max": 0
+  },
+  "CHRONOS_II_SPHRAGIS_III": {
+    "delegation_expiry_rotation_compromise_backup_restore_required": true,
+    "attestation_verified_required": true,
+    "exported_private_keys_max": 0
+  },
+  "EPISTEMARCHIA": {
+    "declared_claim_coverage_pct": 100.0
+  },
+  "NEMESIS_EXOMARTYRIA": {
+    "adversarial_mutations_caught_min": 12
+  },
+  "HETEROSILICON": {
+    "status": "PENDING_SECOND_PHYSICAL_MACHINE"
+  },
+  "TELEIOS_II": {
+    "status": "PENDING_THIRD_PARTY_HUMAN_AUDIT"
+  }
+}

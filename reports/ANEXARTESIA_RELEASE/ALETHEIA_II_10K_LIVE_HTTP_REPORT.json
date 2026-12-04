@@ -1,0 +1,12 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-ALETHEIA-II-V1",
+  "generated_at": "2026-12-04T07:58:32Z",
+  "passed": true,
+  "live_http_requests_sent": 10000,
+  "http_400_unsupported_backend_rejected": 10000,
+  "false_execution_attributions": 0,
+  "post_attack_radeon_dml1_200_ok": true,
+  "post_attack_zen5_cpu_ort_200_ok": true,
+  "elapsed_s": 5.277,
+  "requests_per_sec": 1895.02
+}

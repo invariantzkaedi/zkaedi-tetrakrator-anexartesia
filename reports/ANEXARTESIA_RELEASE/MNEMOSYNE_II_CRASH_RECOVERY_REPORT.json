@@ -1,0 +1,16 @@
+{
+  "protocol": "ZKAEDI-ANEXARTESIA-MNEMOSYNE-II-V1",
+  "generated_at": "2026-12-04T08:02:24Z",
+  "passed": true,
+  "trials": 10000,
+  "crash_recovered_prepared_effects": 5000,
+  "post_restart_replays_rejected": 10000,
+  "duplicate_newly_applied": 0,
+  "journal_summary": {
+    "consumed_receipts": 10000,
+    "committed_effects": 10000,
+    "pending_prepared": 0,
+    "duplicate_commits": 0
+  },
+  "elapsed_s": 228.246
+}
