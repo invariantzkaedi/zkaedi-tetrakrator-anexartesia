@@ -41,7 +41,11 @@ jobs:
         working-directory: reports/ANEXARTESIA_RELEASE
         shell: bash
         run: |
-          python ANEXARTESIA_VERIFY.py > ../../anex_verify_${{ matrix.os }}.json
+          if [ "${{ matrix.os }}" = "windows-latest" ]; then
+            python ANEXARTESIA_VERIFY.py --skip-openssl > ../../anex_verify_${{ matrix.os }}.json
+          else
+            python ANEXARTESIA_VERIFY.py > ../../anex_verify_${{ matrix.os }}.json
+          fi
           openssl pkeyutl -verify -pubin -inkey RELEASE_PUBLIC_KEY.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
       - name: Upload Signed Bundle Verification Evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
