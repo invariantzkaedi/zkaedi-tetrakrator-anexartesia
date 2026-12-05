@@ -146,12 +146,13 @@ def extract_primary_claim_from_reply(
     # 1. JSON structured value extraction (`{"value": ...}`)
     m_json = _JSON_OBJ_RE.search(txt)
     if m_json:
+        obj: Any = None
         try:
             obj = json.loads(m_json.group(0))
-            if isinstance(obj, dict) and "value" in obj and obj["value"] is not None:
-                return str(obj["value"]).strip(), True
-        except Exception:
-            pass
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict) and "value" in obj and obj["value"] is not None:
+            return str(obj["value"]).strip(), True
 
     # If the reply contains an explicit hedge ("12 or 14", "True, not False"), keep raw text so checker rejects it!
     if _EXPLICIT_HEDGE_RE.search(txt):
