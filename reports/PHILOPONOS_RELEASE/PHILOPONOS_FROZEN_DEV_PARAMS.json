@@ -1,0 +1,98 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-FROZEN-DEV-PARAMS",
+  "frozen_before_anagnorisis_at": "2026-12-05T05:29:18Z",
+  "anagnorisis_precommitted_sha256": "61319089ac12998191127695ba466824e92f11b752cf5e0c4d404b4ececb0e8a",
+  "engine_source_sha256": "a71742102fd12900da59faea5ba3fb586eb44b289628831fecb7c6bea670b817",
+  "runner_source_sha256": "1cbf46d5394bacb6a4834d48b3ab8df189ab1b84910b4cc3b10bc266c989b596",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "dev_fit": {
+    "fitted_on": "TELEIOS_DEV_80Q",
+    "dev_samples": 80,
+    "dev_base_rate": 0.725,
+    "z_mean": 1.96,
+    "z_lcb": 1.28155,
+    "epsilon": 0.15,
+    "stratum_counts": {
+      "evasive": {
+        "k": 0,
+        "n": 0
+      },
+      "mismatch": {
+        "k": 0,
+        "n": 21
+      },
+      "unparsed": {
+        "k": 0,
+        "n": 0
+      },
+      "match": {
+        "k": 58,
+        "n": 59
+      }
+    },
+    "state_probs": {
+      "evasive": 0.08,
+      "mismatch": 0.08,
+      "unparsed": 0.5,
+      "match": 0.9535
+    },
+    "state_lcb": {
+      "evasive": 0.0,
+      "mismatch": 0.0,
+      "unparsed": 0.0,
+      "match": 0.945
+    },
+    "dev_ece": 0.0428,
+    "dev_brier": 0.0146,
+    "dev_nll": 0.0948,
+    "dev_auroc": 0.9773,
+    "dev_auprc": 0.9867
+  },
+  "calibrator_v7": {
+    "fitted_on": "TELEIOS_DEV_80Q",
+    "dev_samples": 80,
+    "base_rate": 0.725,
+    "z_mean": 1.96,
+    "z_lcb": 1.28155,
+    "epsilon": 0.15,
+    "stratum_counts": {
+      "evasive": [
+        0,
+        0
+      ],
+      "mismatch": [
+        0,
+        21
+      ],
+      "unparsed": [
+        0,
+        0
+      ],
+      "match": [
+        58,
+        59
+      ]
+    },
+    "state_probs": {
+      "evasive": 0.08,
+      "mismatch": 0.08,
+      "unparsed": 0.5,
+      "match": 0.953521
+    },
+    "state_lcb": {
+      "evasive": 0.0,
+      "mismatch": 0.0,
+      "unparsed": 0.0,
+      "match": 0.94502
+    }
+  },
+  "phronesis_weights": {
+    "lambda_E": 1.0,
+    "lambda_T": 0.5,
+    "lambda_M": 0.1,
+    "lambda_R": 400.0,
+    "epsilon": 0.15,
+    "required_p_lcb": 0.85
+  }
+}

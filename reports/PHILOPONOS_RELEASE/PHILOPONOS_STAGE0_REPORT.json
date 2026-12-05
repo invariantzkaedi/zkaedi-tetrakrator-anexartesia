@@ -1,0 +1,36 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-STAGE0-SUMMARY",
+  "generated_at": "2026-12-05T03:47:45Z",
+  "stage0_freeze_sha256": "438cff9d8210abb7a362d9e7cf326d58c937d0261929d32502ef0943e6418c3d",
+  "t02_vi1_oracle_invariance_passed": true,
+  "t02_checked": 220,
+  "t02_diffs": 0,
+  "anagnorisis_count": 200,
+  "anagnorisis_family_counts": {
+    "anag_base_class": 15,
+    "anag_default_arg": 47,
+    "anag_param1": 30,
+    "anag_param2": 25,
+    "anag_raise_exc": 61,
+    "anag_return_lit": 22
+  },
+  "anagnorisis_disjointness": {
+    "id_overlap_vs_all_prior": 0,
+    "question_overlap_vs_all_prior": 0,
+    "file_symbol_overlap_vs_dev_hold_fresh_120": 0
+  },
+  "anagnorisis_sha256": "61319089ac12998191127695ba466824e92f11b752cf5e0c4d404b4ececb0e8a",
+  "preregistration_sha256": "71c0c7084d510748cfd02b479cf87f841df6aed88c3620be1a108c70bfe11a3d",
+  "vi1_stats_highlights": {
+    "hold120_mcnemar_p": 0.0,
+    "hold80_hybrid_vs_7b_marginal_p_range": [
+      0.015625,
+      0.06543
+    ],
+    "fresh60_hybrid_vs_7b_marginal_p_range": [
+      0.5,
+      0.753906
+    ]
+  },
+  "preregistered_gates_count": 14
+}

@@ -1,0 +1,52 @@
+{
+  "protocol": "ZKAEDI-PYKNOSIS-VI-RETENTION-V1",
+  "generated_at": "2026-12-05T02:21:20Z",
+  "partitions": {
+    "dev_80": {
+      "total": 80,
+      "pyknosis_v5_retained": 71,
+      "pyknosis_v5_rate": 0.8875,
+      "pyknosis_vi_retained": 79,
+      "pyknosis_vi_rate": 0.9875,
+      "gain_pp": 10.0,
+      "mean_chars_v6": 497.2
+    },
+    "hold_80": {
+      "total": 80,
+      "pyknosis_v5_retained": 70,
+      "pyknosis_v5_rate": 0.875,
+      "pyknosis_vi_retained": 78,
+      "pyknosis_vi_rate": 0.975,
+      "gain_pp": 10.0,
+      "mean_chars_v6": 498.8
+    },
+    "fresh_60": {
+      "total": 60,
+      "pyknosis_v5_retained": 49,
+      "pyknosis_v5_rate": 0.8167,
+      "pyknosis_vi_retained": 59,
+      "pyknosis_vi_rate": 0.9833,
+      "gain_pp": 16.67,
+      "mean_chars_v6": 492.3
+    },
+    "hold_120": {
+      "total": 120,
+      "pyknosis_v5_retained": 76,
+      "pyknosis_v5_rate": 0.6333,
+      "pyknosis_vi_retained": 117,
+      "pyknosis_vi_rate": 0.975,
+      "gain_pp": 34.17,
+      "mean_chars_v6": 500.1
+    },
+    "agon_1000q": {
+      "total": 1000,
+      "pyknosis_v5_retained": 930,
+      "pyknosis_v5_rate": 0.93,
+      "pyknosis_vi_retained": 961,
+      "pyknosis_vi_rate": 0.961,
+      "gain_pp": 3.1,
+      "mean_chars_v6": 487.6
+    }
+  },
+  "all_improved_or_equal": true
+}

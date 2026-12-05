@@ -1,0 +1,22 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-PREDECESSOR-CHAIN",
+  "generated_at": "2026-12-05T05:36:18Z",
+  "predecessor_apodosis_v11": {
+    "release_tag": "v11.0.0-apodosis",
+    "release_report_sha256": "",
+    "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452",
+    "sha256sums_sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60"
+  },
+  "predecessor_vi1_stage0_freeze": {
+    "stage0_freeze_sha256": "438cff9d8210abb7a362d9e7cf326d58c937d0261929d32502ef0943e6418c3d",
+    "immutable_vi1_files_verified": true,
+    "immutable_files": [
+      "tools/zkaedi_aporia6_engine.py",
+      "tools/zkaedi_aporia6_gpu_runner.py",
+      "reports/APORIA6_KAIROS5_REPORT.json",
+      "reports/APORIA6_ACTIVE_PARAMS.json",
+      "reports/PYKNOSIS_VI_RETENTION_REPORT.json"
+    ]
+  },
+  "chain_digest_sha256": "22a9b523b729df020402cf35e83cc7703165df6b7f1cb027e7504af77bb39a91"
+}

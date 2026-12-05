@@ -1,0 +1,2821 @@
+{
+  "protocol": "ZKAEDI-ANAGNORISIS-200Q-SEALED-V1",
+  "generated_at": "2026-12-05T03:47:45Z",
+  "seeded_from_stage0_freeze_sha256": "438cff9d8210abb7a362d9e7cf326d58c937d0261929d32502ef0943e6418c3d",
+  "count": 200,
+  "family_counts": {
+    "anag_base_class": 15,
+    "anag_default_arg": 47,
+    "anag_param1": 30,
+    "anag_param2": 25,
+    "anag_raise_exc": 61,
+    "anag_return_lit": 22
+  },
+  "disjointness_audit": {
+    "id_overlap_vs_all_prior": 0,
+    "question_overlap_vs_all_prior": 0,
+    "file_symbol_overlap_vs_dev_hold_fresh_120": 0
+  },
+  "items_200": [
+    {
+      "id": "anag_v7_001",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_core_agent.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_core_agent.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_002",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter max_entries in HenosisVerifiedCache (tools/zkaedi_henosis_router.py)?",
+      "expected_keywords": [
+        "256"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_router.py"
+      ],
+      "expected_symbols": [
+        "HenosisVerifiedCache"
+      ]
+    },
+    {
+      "id": "anag_v7_003",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of DurableGroupCommitJournal.__init__ inside tools/zkaedi_exomartyria_persistence.py?",
+      "expected_keywords": [
+        "db_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_persistence.py"
+      ],
+      "expected_symbols": [
+        "DurableGroupCommitJournal.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_004",
+      "family": "anag_raise_exc",
+      "question": "What error class does _encode_matrix_f32 in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_encode_matrix_f32"
+      ]
+    },
+    {
+      "id": "anag_v7_005",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter interval_s in TrapezoidalGpuPowerMeter.__init__ (tools/zkaedi_phronesis.py)?",
+      "expected_keywords": [
+        "0.25"
+      ],
+      "expected_files": [
+        "tools/zkaedi_phronesis.py"
+      ],
+      "expected_symbols": [
+        "TrapezoidalGpuPowerMeter.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_006",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of diakrisis_assess_difficulty inside tools/zkaedi_phronesis.py?",
+      "expected_keywords": [
+        "query"
+      ],
+      "expected_files": [
+        "tools/zkaedi_phronesis.py"
+      ],
+      "expected_symbols": [
+        "diakrisis_assess_difficulty"
+      ]
+    },
+    {
+      "id": "anag_v7_007",
+      "family": "anag_raise_exc",
+      "question": "What error class does _checked_f32 in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_checked_f32"
+      ]
+    },
+    {
+      "id": "anag_v7_008",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _resign_sandbox_v10 inside tools/TETRAKRATOR_VERIFY.py?",
+      "expected_keywords": [
+        "eph_seed"
+      ],
+      "expected_files": [
+        "tools/TETRAKRATOR_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_resign_sandbox_v10"
+      ]
+    },
+    {
+      "id": "anag_v7_009",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_nous_gpu_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_gpu_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_010",
+      "family": "anag_raise_exc",
+      "question": "What error class does _copy_frozen_tree in tools/zkaedi_tetrakrator_snapshot.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_snapshot.py"
+      ],
+      "expected_symbols": [
+        "_copy_frozen_tree"
+      ]
+    },
+    {
+      "id": "anag_v7_011",
+      "family": "anag_base_class",
+      "question": "What base class does TetrakratorRequestHandler inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "BaseHTTPRequestHandler"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "TetrakratorRequestHandler"
+      ]
+    },
+    {
+      "id": "anag_v7_012",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _sign_bundle inside tools/zkaedi_apodosis_seal.py?",
+      "expected_keywords": [
+        "seed32"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_seal.py"
+      ],
+      "expected_symbols": [
+        "_sign_bundle"
+      ]
+    },
+    {
+      "id": "anag_v7_013",
+      "family": "anag_raise_exc",
+      "question": "What error class does _CDPClient._recv_exact in tools/zkaedi_apodosis_panoptes.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_panoptes.py"
+      ],
+      "expected_symbols": [
+        "_CDPClient._recv_exact"
+      ]
+    },
+    {
+      "id": "anag_v7_014",
+      "family": "anag_raise_exc",
+      "question": "What error class does _sign_bundle in tools/zkaedi_exomartyria_seal.py raise?",
+      "expected_keywords": [
+        "FileNotFoundError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_seal.py"
+      ],
+      "expected_symbols": [
+        "_sign_bundle"
+      ]
+    },
+    {
+      "id": "anag_v7_015",
+      "family": "anag_raise_exc",
+      "question": "What error class does _reject_non_finite_json in tools/zkaedi_tetrakrator_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "_reject_non_finite_json"
+      ]
+    },
+    {
+      "id": "anag_v7_016",
+      "family": "anag_raise_exc",
+      "question": "What error class does _decode_matrix_f32 in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_decode_matrix_f32"
+      ]
+    },
+    {
+      "id": "anag_v7_017",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter case_id in _sample_clean_case (tests/test_recursive_async_fuzzer.py)?",
+      "expected_keywords": [
+        "rec-clean"
+      ],
+      "expected_files": [
+        "tests/test_recursive_async_fuzzer.py"
+      ],
+      "expected_symbols": [
+        "_sample_clean_case"
+      ]
+    },
+    {
+      "id": "anag_v7_018",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _extract_host_hostname inside tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "raw_host"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "_extract_host_hostname"
+      ]
+    },
+    {
+      "id": "anag_v7_019",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of public_key_from_seed inside tools/zkaedi_logos_ed25519.py?",
+      "expected_keywords": [
+        "seed32"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_ed25519.py"
+      ],
+      "expected_symbols": [
+        "public_key_from_seed"
+      ]
+    },
+    {
+      "id": "anag_v7_020",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _pt_dec inside tools/ANEXARTESIA_VERIFY.py?",
+      "expected_keywords": [
+        "data"
+      ],
+      "expected_files": [
+        "tools/ANEXARTESIA_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_pt_dec"
+      ]
+    },
+    {
+      "id": "anag_v7_021",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter n_boot in _clustered_bootstrap_5seed (tools/zkaedi_henosis_grand.py)?",
+      "expected_keywords": [
+        "2000"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_grand.py"
+      ],
+      "expected_symbols": [
+        "_clustered_bootstrap_5seed"
+      ]
+    },
+    {
+      "id": "anag_v7_022",
+      "family": "anag_raise_exc",
+      "question": "What error class does build_public_export_tree in tools/zkaedi_anexartesia_export.py raise?",
+      "expected_keywords": [
+        "FileNotFoundError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_anexartesia_export.py"
+      ],
+      "expected_symbols": [
+        "build_public_export_tree"
+      ]
+    },
+    {
+      "id": "anag_v7_023",
+      "family": "anag_raise_exc",
+      "question": "What error class does TetrakratorComputeServer.resolve_worker in tools/zkaedi_tetrakrator_api.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "TetrakratorComputeServer.resolve_worker"
+      ]
+    },
+    {
+      "id": "anag_v7_024",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_logos_freeze.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_freeze.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_025",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of run_orthotes_iii_external_campaign inside tools/zkaedi_exomartyria_orthotes.py?",
+      "expected_keywords": [
+        "output_report"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_orthotes.py"
+      ],
+      "expected_symbols": [
+        "run_orthotes_iii_external_campaign"
+      ]
+    },
+    {
+      "id": "anag_v7_026",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_aporia6_gpu_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_aporia6_gpu_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_027",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of verify_wots_python_interop inside tests/verify_pqc_openssl_interop.py?",
+      "expected_keywords": [
+        "wots_so"
+      ],
+      "expected_files": [
+        "tests/verify_pqc_openssl_interop.py"
+      ],
+      "expected_symbols": [
+        "verify_wots_python_interop"
+      ]
+    },
+    {
+      "id": "anag_v7_028",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter seed in nemesis_mutate_challenge (tools/zkaedi_episteme.py)?",
+      "expected_keywords": [
+        "42"
+      ],
+      "expected_files": [
+        "tools/zkaedi_episteme.py"
+      ],
+      "expected_symbols": [
+        "nemesis_mutate_challenge"
+      ]
+    },
+    {
+      "id": "anag_v7_029",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_sophia_track_c.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia_track_c.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_030",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of cmd_nous_seal inside tools/zkaedi_cli.py?",
+      "expected_keywords": [
+        "ns"
+      ],
+      "expected_files": [
+        "tools/zkaedi_cli.py"
+      ],
+      "expected_symbols": [
+        "cmd_nous_seal"
+      ]
+    },
+    {
+      "id": "anag_v7_031",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter n_bins in _adaptive_ece (tools/zkaedi_teleios_engine.py)?",
+      "expected_keywords": [
+        "8"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_engine.py"
+      ],
+      "expected_symbols": [
+        "_adaptive_ece"
+      ]
+    },
+    {
+      "id": "anag_v7_032",
+      "family": "anag_base_class",
+      "question": "What base class does ActionType inherit from in tools/zkaedi_themis_auth.py?",
+      "expected_keywords": [
+        "str"
+      ],
+      "expected_files": [
+        "tools/zkaedi_themis_auth.py"
+      ],
+      "expected_symbols": [
+        "ActionType"
+      ]
+    },
+    {
+      "id": "anag_v7_033",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _safe_is_t0 inside courtroom/release_energy.py?",
+      "expected_keywords": [
+        "tier"
+      ],
+      "expected_files": [
+        "courtroom/release_energy.py"
+      ],
+      "expected_symbols": [
+        "_safe_is_t0"
+      ]
+    },
+    {
+      "id": "anag_v7_034",
+      "family": "anag_raise_exc",
+      "question": "What error class does validate_requested_backend in tools/zkaedi_tetrakrator_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "validate_requested_backend"
+      ]
+    },
+    {
+      "id": "anag_v7_035",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter decimals in _extract_z_slice (tools/build_catalyst_explorer_html.py)?",
+      "expected_keywords": [
+        "3"
+      ],
+      "expected_files": [
+        "tools/build_catalyst_explorer_html.py"
+      ],
+      "expected_symbols": [
+        "_extract_z_slice"
+      ]
+    },
+    {
+      "id": "anag_v7_036",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of RuntimeKeyringManager._create_new_active_key_unlocked inside tools/zkaedi_tetrakrator_receipts.py?",
+      "expected_keywords": [
+        "reason"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "RuntimeKeyringManager._create_new_active_key_unlocked"
+      ]
+    },
+    {
+      "id": "anag_v7_037",
+      "family": "anag_raise_exc",
+      "question": "What error class does unitary_process_fidelity in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "unitary_process_fidelity"
+      ]
+    },
+    {
+      "id": "anag_v7_038",
+      "family": "anag_raise_exc",
+      "question": "What error class does seal_cartridge_manifest in tools/zkaedi_agent_trainer.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_trainer.py"
+      ],
+      "expected_symbols": [
+        "seal_cartridge_manifest"
+      ]
+    },
+    {
+      "id": "anag_v7_039",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter repeats in _bench_best (tools/zkaedi_2d_grover_walk_triton.py)?",
+      "expected_keywords": [
+        "5"
+      ],
+      "expected_files": [
+        "tools/zkaedi_2d_grover_walk_triton.py"
+      ],
+      "expected_symbols": [
+        "_bench_best"
+      ]
+    },
+    {
+      "id": "anag_v7_040",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of pyknosis_v2_pack_context inside tools/zkaedi_sophia.py?",
+      "expected_keywords": [
+        "db_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "pyknosis_v2_pack_context"
+      ]
+    },
+    {
+      "id": "anag_v7_041",
+      "family": "anag_raise_exc",
+      "question": "What error class does _OpenSSL3Ed25519._load_libcrypto in tools/zkaedi_exomartyria_persistence.py raise?",
+      "expected_keywords": [
+        "OSError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_persistence.py"
+      ],
+      "expected_symbols": [
+        "_OpenSSL3Ed25519._load_libcrypto"
+      ]
+    },
+    {
+      "id": "anag_v7_042",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter timeout_s in GroupCommitService.submit_and_wait (tools/zkaedi_exomartyria_persistence.py)?",
+      "expected_keywords": [
+        "30.0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_persistence.py"
+      ],
+      "expected_symbols": [
+        "GroupCommitService.submit_and_wait"
+      ]
+    },
+    {
+      "id": "anag_v7_043",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of QuadDmlWorkerSession.score_aporia_batch inside tools/zkaedi_quad_silicon_engine.py?",
+      "expected_keywords": [
+        "signals"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "QuadDmlWorkerSession.score_aporia_batch"
+      ]
+    },
+    {
+      "id": "anag_v7_044",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter vendor_hex in _resolve_dxgi_device_id (tools/zkaedi_quad_silicon_engine.py)?",
+      "expected_keywords": [
+        "0x1002"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_resolve_dxgi_device_id"
+      ]
+    },
+    {
+      "id": "anag_v7_045",
+      "family": "anag_raise_exc",
+      "question": "What error class does ref_add_rows in tools/zkaedi_tetrakrator_numerical.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_numerical.py"
+      ],
+      "expected_symbols": [
+        "ref_add_rows"
+      ]
+    },
+    {
+      "id": "anag_v7_046",
+      "family": "anag_raise_exc",
+      "question": "What error class does _secret_expand in tools/zkaedi_logos_ed25519.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_ed25519.py"
+      ],
+      "expected_symbols": [
+        "_secret_expand"
+      ]
+    },
+    {
+      "id": "anag_v7_047",
+      "family": "anag_raise_exc",
+      "question": "What error class does RuntimeKeyringManager.verify_role_separation in tools/zkaedi_tetrakrator_receipts.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "RuntimeKeyringManager.verify_role_separation"
+      ]
+    },
+    {
+      "id": "anag_v7_048",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter eta in eval_potential_and_force_fp64 (tools/zkaedi_yoshida_md_triton.py)?",
+      "expected_keywords": [
+        "0.24"
+      ],
+      "expected_files": [
+        "tools/zkaedi_yoshida_md_triton.py"
+      ],
+      "expected_symbols": [
+        "eval_potential_and_force_fp64"
+      ]
+    },
+    {
+      "id": "anag_v7_049",
+      "family": "anag_raise_exc",
+      "question": "What error class does _checked_nonneg_float in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_checked_nonneg_float"
+      ]
+    },
+    {
+      "id": "anag_v7_050",
+      "family": "anag_raise_exc",
+      "question": "What error class does QuadDmlWorkerSession.score_cosine_batch in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "QuadDmlWorkerSession.score_cosine_batch"
+      ]
+    },
+    {
+      "id": "anag_v7_051",
+      "family": "anag_base_class",
+      "question": "What base class does ForbiddenHeaderError inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "ForbiddenHeaderError"
+      ]
+    },
+    {
+      "id": "anag_v7_052",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter margin_thresh in SophiaThresholdPolicy.__init__ (tools/zkaedi_sophia.py)?",
+      "expected_keywords": [
+        "0.015"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "SophiaThresholdPolicy.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_053",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _bench_stats inside tools/zkaedi_anexartesia_campaigns.py?",
+      "expected_keywords": [
+        "samples_ms"
+      ],
+      "expected_files": [
+        "tools/zkaedi_anexartesia_campaigns.py"
+      ],
+      "expected_symbols": [
+        "_bench_stats"
+      ]
+    },
+    {
+      "id": "anag_v7_054",
+      "family": "anag_raise_exc",
+      "question": "What error class does TeleiosWasmRuntime.evaluate_route in tools/zkaedi_teleios_wasm_runtime.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_wasm_runtime.py"
+      ],
+      "expected_symbols": [
+        "TeleiosWasmRuntime.evaluate_route"
+      ]
+    },
+    {
+      "id": "anag_v7_055",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter max_drift in yoshida4_evolve (tools/zkaedi_hamiltonian_ref.py)?",
+      "expected_keywords": [
+        "2.8776e-12"
+      ],
+      "expected_files": [
+        "tools/zkaedi_hamiltonian_ref.py"
+      ],
+      "expected_symbols": [
+        "yoshida4_evolve"
+      ]
+    },
+    {
+      "id": "anag_v7_056",
+      "family": "anag_base_class",
+      "question": "What base class does FloatingPointErrorTrap inherit from in tools/zkaedi_temporal_drift_unified.py?",
+      "expected_keywords": [
+        "Exception"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "FloatingPointErrorTrap"
+      ]
+    },
+    {
+      "id": "anag_v7_057",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter dt in _eval_yoshida_md_gpu (tools/zkaedi_catalyst_evolution_triton.py)?",
+      "expected_keywords": [
+        "0.002"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_evolution_triton.py"
+      ],
+      "expected_symbols": [
+        "_eval_yoshida_md_gpu"
+      ]
+    },
+    {
+      "id": "anag_v7_058",
+      "family": "anag_raise_exc",
+      "question": "What error class does _check_json_depth in tools/zkaedi_tetrakrator_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "_check_json_depth"
+      ]
+    },
+    {
+      "id": "anag_v7_059",
+      "family": "anag_raise_exc",
+      "question": "What error class does _CDPClient._recv_frame in tools/zkaedi_apodosis_panoptes.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_panoptes.py"
+      ],
+      "expected_symbols": [
+        "_CDPClient._recv_frame"
+      ]
+    },
+    {
+      "id": "anag_v7_060",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _NoRedirectHandler inside tools/zkaedi_agent_trainer.py?",
+      "expected_keywords": [
+        "fp"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_trainer.py"
+      ],
+      "expected_symbols": [
+        "_NoRedirectHandler"
+      ]
+    },
+    {
+      "id": "anag_v7_061",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_nous_observatory.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_nous_observatory.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_062",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter x0 in _build_initial_wavepacket (tools/zkaedi_schrodinger_tunneling_triton.py)?",
+      "expected_keywords": [
+        "1.8"
+      ],
+      "expected_files": [
+        "tools/zkaedi_schrodinger_tunneling_triton.py"
+      ],
+      "expected_symbols": [
+        "_build_initial_wavepacket"
+      ]
+    },
+    {
+      "id": "anag_v7_063",
+      "family": "anag_raise_exc",
+      "question": "What error class does build_sft_corpus in tools/zkaedi_agent_corpus.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_corpus.py"
+      ],
+      "expected_symbols": [
+        "build_sft_corpus"
+      ]
+    },
+    {
+      "id": "anag_v7_064",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of query_github_tag_ruleset_status inside tools/zkaedi_apodosis_diadochos.py?",
+      "expected_keywords": [
+        "repo_slug"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_diadochos.py"
+      ],
+      "expected_symbols": [
+        "query_github_tag_ruleset_status"
+      ]
+    },
+    {
+      "id": "anag_v7_065",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of catalyst_potential_fused_kernel inside tools/zkaedi_catalyst_triton_worker.py?",
+      "expected_keywords": [
+        "ax_ptr"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_triton_worker.py"
+      ],
+      "expected_symbols": [
+        "catalyst_potential_fused_kernel"
+      ]
+    },
+    {
+      "id": "anag_v7_066",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _py_platt inside tools/zkaedi_hephaestus_zcc.py?",
+      "expected_keywords": [
+        "raw"
+      ],
+      "expected_files": [
+        "tools/zkaedi_hephaestus_zcc.py"
+      ],
+      "expected_symbols": [
+        "_py_platt"
+      ]
+    },
+    {
+      "id": "anag_v7_067",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter port in create_server (tools/serve_showcase.py)?",
+      "expected_keywords": [
+        "8787"
+      ],
+      "expected_files": [
+        "tools/serve_showcase.py"
+      ],
+      "expected_symbols": [
+        "create_server"
+      ]
+    },
+    {
+      "id": "anag_v7_068",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _StopGateVisitor.__init__ inside courtroom/stop_gate.py?",
+      "expected_keywords": [
+        "file_path"
+      ],
+      "expected_files": [
+        "courtroom/stop_gate.py"
+      ],
+      "expected_symbols": [
+        "_StopGateVisitor.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_069",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of backup_sqlite_with_manifest inside tools/zkaedi_exomartyria_trust.py?",
+      "expected_keywords": [
+        "backup_db"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_trust.py"
+      ],
+      "expected_symbols": [
+        "backup_sqlite_with_manifest"
+      ]
+    },
+    {
+      "id": "anag_v7_070",
+      "family": "anag_raise_exc",
+      "question": "What error class does TeleiosWasmRuntime.__init__ in tools/zkaedi_teleios_wasm_runtime.py raise?",
+      "expected_keywords": [
+        "FileNotFoundError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_wasm_runtime.py"
+      ],
+      "expected_symbols": [
+        "TeleiosWasmRuntime.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_071",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter timeout in _run_xrt_json (tools/zkaedi_xdna2_npu_probe.py)?",
+      "expected_keywords": [
+        "60"
+      ],
+      "expected_files": [
+        "tools/zkaedi_xdna2_npu_probe.py"
+      ],
+      "expected_symbols": [
+        "_run_xrt_json"
+      ]
+    },
+    {
+      "id": "anag_v7_072",
+      "family": "anag_raise_exc",
+      "question": "What error class does ReceiptReplayGuard in tools/zkaedi_tetrakrator_receipts.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "ReceiptReplayGuard"
+      ]
+    },
+    {
+      "id": "anag_v7_073",
+      "family": "anag_raise_exc",
+      "question": "What error class does stabilize_density_matrix in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "stabilize_density_matrix"
+      ]
+    },
+    {
+      "id": "anag_v7_074",
+      "family": "anag_raise_exc",
+      "question": "What error class does _spawn_server in tools/zkaedi_logos_exousia2.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_exousia2.py"
+      ],
+      "expected_symbols": [
+        "_spawn_server"
+      ]
+    },
+    {
+      "id": "anag_v7_075",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of ScopedFaultContext.__exit__ inside tools/zkaedi_temporal_drift_unified.py?",
+      "expected_keywords": [
+        "exc_val"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "ScopedFaultContext.__exit__"
+      ]
+    },
+    {
+      "id": "anag_v7_076",
+      "family": "anag_base_class",
+      "question": "What base class does PayloadTooLargeError inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "PayloadTooLargeError"
+      ]
+    },
+    {
+      "id": "anag_v7_077",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter fallback_w in HenosisAdaptiveRouter._measure_power (tools/zkaedi_henosis_router.py)?",
+      "expected_keywords": [
+        "38.0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_router.py"
+      ],
+      "expected_symbols": [
+        "HenosisAdaptiveRouter._measure_power"
+      ]
+    },
+    {
+      "id": "anag_v7_078",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _ref_cosine_scores inside tools/zkaedi_quad_silicon_engine.py?",
+      "expected_keywords": [
+        "corpus"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_ref_cosine_scores"
+      ]
+    },
+    {
+      "id": "anag_v7_079",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_teleios_gpu_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_gpu_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_080",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_nous_freeze.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_freeze.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_081",
+      "family": "anag_base_class",
+      "question": "What base class does EntryKind inherit from in courtroom/courtroom.py?",
+      "expected_keywords": [
+        "str"
+      ],
+      "expected_files": [
+        "courtroom/courtroom.py"
+      ],
+      "expected_symbols": [
+        "EntryKind"
+      ]
+    },
+    {
+      "id": "anag_v7_082",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of default_canonical_paths inside courtroom/stop_gate.py?",
+      "expected_keywords": [
+        "repo_root"
+      ],
+      "expected_files": [
+        "courtroom/stop_gate.py"
+      ],
+      "expected_symbols": [
+        "default_canonical_paths"
+      ]
+    },
+    {
+      "id": "anag_v7_083",
+      "family": "anag_raise_exc",
+      "question": "What error class does main in tools/serve_showcase.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/serve_showcase.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_084",
+      "family": "anag_raise_exc",
+      "question": "What error class does stabilize_unitary_polar in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "stabilize_unitary_polar"
+      ]
+    },
+    {
+      "id": "anag_v7_085",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of run_sphragis_secret_exclusion_campaign inside tools/zkaedi_tetrakrator_v10_1_campaigns.py?",
+      "expected_keywords": [
+        "bundle_dir"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_v10_1_campaigns.py"
+      ],
+      "expected_symbols": [
+        "run_sphragis_secret_exclusion_campaign"
+      ]
+    },
+    {
+      "id": "anag_v7_086",
+      "family": "anag_raise_exc",
+      "question": "What error class does main in tools/zkaedi_catalyst_triton_worker.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_triton_worker.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_087",
+      "family": "anag_raise_exc",
+      "question": "What error class does main in tools/zkaedi_nous_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_api.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_088",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter steps_h in _eval_schrodinger_gpu (tools/zkaedi_catalyst_evolution_triton.py)?",
+      "expected_keywords": [
+        "80"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_evolution_triton.py"
+      ],
+      "expected_symbols": [
+        "_eval_schrodinger_gpu"
+      ]
+    },
+    {
+      "id": "anag_v7_089",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter min_ie_gain in SophiaNoodynamicsPolicy.__init__ (tools/zkaedi_sophia.py)?",
+      "expected_keywords": [
+        "0.0005"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "SophiaNoodynamicsPolicy.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_090",
+      "family": "anag_raise_exc",
+      "question": "What error class does build_merkle_receipt_batch in tools/zkaedi_tetrakrator_receipts.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "build_merkle_receipt_batch"
+      ]
+    },
+    {
+      "id": "anag_v7_091",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of evaluate_pyknosis_iii_500q inside tools/zkaedi_nous_engine.py?",
+      "expected_keywords": [
+        "db_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_engine.py"
+      ],
+      "expected_symbols": [
+        "evaluate_pyknosis_iii_500q"
+      ]
+    },
+    {
+      "id": "anag_v7_092",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter dimensions in FourierEmbedder (tools/zkaedi_temporal_drift_unified.py)?",
+      "expected_keywords": [
+        "128"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "FourierEmbedder"
+      ]
+    },
+    {
+      "id": "anag_v7_093",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_showcase_portal.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_showcase_portal.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_094",
+      "family": "anag_raise_exc",
+      "question": "What error class does run_chp_tableau_qasm in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "run_chp_tableau_qasm"
+      ]
+    },
+    {
+      "id": "anag_v7_095",
+      "family": "anag_raise_exc",
+      "question": "What error class does _resolve_1q_gate in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "_resolve_1q_gate"
+      ]
+    },
+    {
+      "id": "anag_v7_096",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter seed in _select_live_adversarial_sample (tools/zkaedi_metron_championship.py)?",
+      "expected_keywords": [
+        "42"
+      ],
+      "expected_files": [
+        "tools/zkaedi_metron_championship.py"
+      ],
+      "expected_symbols": [
+        "_select_live_adversarial_sample"
+      ]
+    },
+    {
+      "id": "anag_v7_097",
+      "family": "anag_base_class",
+      "question": "What base class does McpInvalidParamsError inherit from in tools/zkaedi_tetrakrator_mcp.py?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_mcp.py"
+      ],
+      "expected_symbols": [
+        "McpInvalidParamsError"
+      ]
+    },
+    {
+      "id": "anag_v7_098",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_phronesis_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_phronesis_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_099",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_henosis_observatory.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_henosis_observatory.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_100",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter L in _eval_grover2d_gpu (tools/zkaedi_catalyst_evolution_triton.py)?",
+      "expected_keywords": [
+        "32"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_evolution_triton.py"
+      ],
+      "expected_symbols": [
+        "_eval_grover2d_gpu"
+      ]
+    },
+    {
+      "id": "anag_v7_101",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter allow_exec in _atlantis_hard_gate (tools/zkaedi_sophia.py)?",
+      "expected_keywords": [
+        "False"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "_atlantis_hard_gate"
+      ]
+    },
+    {
+      "id": "anag_v7_102",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of SophiaShallowTreePolicy.predict inside tools/zkaedi_sophia.py?",
+      "expected_keywords": [
+        "feats"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "SophiaShallowTreePolicy.predict"
+      ]
+    },
+    {
+      "id": "anag_v7_103",
+      "family": "anag_raise_exc",
+      "question": "What error class does _compile_zcc_strict in tools/zkaedi_teleios_wasm_runtime.py raise?",
+      "expected_keywords": [
+        "FileNotFoundError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_wasm_runtime.py"
+      ],
+      "expected_symbols": [
+        "_compile_zcc_strict"
+      ]
+    },
+    {
+      "id": "anag_v7_104",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter min_ie_gain in SophiaNoodynamicsPolicy (tools/zkaedi_sophia.py)?",
+      "expected_keywords": [
+        "0.0005"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "SophiaNoodynamicsPolicy"
+      ]
+    },
+    {
+      "id": "anag_v7_105",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter min_atom_dist in _sample_clean_domain (tools/zkaedi_npu_surrogate.py)?",
+      "expected_keywords": [
+        "1.2"
+      ],
+      "expected_files": [
+        "tools/zkaedi_npu_surrogate.py"
+      ],
+      "expected_symbols": [
+        "_sample_clean_domain"
+      ]
+    },
+    {
+      "id": "anag_v7_106",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter elem_type in _onnx_value_info_nd (tools/zkaedi_quad_silicon_engine.py)?",
+      "expected_keywords": [
+        "1"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_onnx_value_info_nd"
+      ]
+    },
+    {
+      "id": "anag_v7_107",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of AgentAuthenticityGuardrail inside tools/zkaedi_temporal_drift_unified.py?",
+      "expected_keywords": [
+        "script_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "AgentAuthenticityGuardrail"
+      ]
+    },
+    {
+      "id": "anag_v7_108",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter dimensions in FourierEmbedder.__init__ (tools/zkaedi_temporal_drift_unified.py)?",
+      "expected_keywords": [
+        "128"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "FourierEmbedder.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_109",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter high_threshold in ZKAEDITemporalDriftSubstrate.phase_5_classify (tools/zkaedi_temporal_drift_unified.py)?",
+      "expected_keywords": [
+        "0.75"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "ZKAEDITemporalDriftSubstrate.phase_5_classify"
+      ]
+    },
+    {
+      "id": "anag_v7_110",
+      "family": "anag_raise_exc",
+      "question": "What error class does DurableGroupCommitJournal._open_wal_connection in tools/zkaedi_exomartyria_persistence.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_persistence.py"
+      ],
+      "expected_symbols": [
+        "DurableGroupCommitJournal._open_wal_connection"
+      ]
+    },
+    {
+      "id": "anag_v7_111",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_sophia_track_a.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia_track_a.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_112",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tests/test_apodosis_portable_ci.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tests/test_apodosis_portable_ci.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_113",
+      "family": "anag_base_class",
+      "question": "What base class does IncompleteBodyError inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "IncompleteBodyError"
+      ]
+    },
+    {
+      "id": "anag_v7_114",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_catalyst_explorer_html.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_catalyst_explorer_html.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_115",
+      "family": "anag_base_class",
+      "question": "What base class does LogosControlServer inherit from in tools/zkaedi_logos_api.py?",
+      "expected_keywords": [
+        "NousControlServer"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_api.py"
+      ],
+      "expected_symbols": [
+        "LogosControlServer"
+      ]
+    },
+    {
+      "id": "anag_v7_116",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _atomic_write_json inside tools/zkaedi_exomartyria_trust.py?",
+      "expected_keywords": [
+        "doc"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_trust.py"
+      ],
+      "expected_symbols": [
+        "_atomic_write_json"
+      ]
+    },
+    {
+      "id": "anag_v7_117",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter repeats in _bench_best_3d (tools/zkaedi_3d_grover_walk_triton.py)?",
+      "expected_keywords": [
+        "5"
+      ],
+      "expected_files": [
+        "tools/zkaedi_3d_grover_walk_triton.py"
+      ],
+      "expected_symbols": [
+        "_bench_best_3d"
+      ]
+    },
+    {
+      "id": "anag_v7_118",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_logos_gpu_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_gpu_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_119",
+      "family": "anag_raise_exc",
+      "question": "What error class does _handle_tool in tools/zkaedi_nous_mcp.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_mcp.py"
+      ],
+      "expected_symbols": [
+        "_handle_tool"
+      ]
+    },
+    {
+      "id": "anag_v7_120",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter per_family in _stratified_subset (tools/zkaedi_metron_championship.py)?",
+      "expected_keywords": [
+        "3"
+      ],
+      "expected_files": [
+        "tools/zkaedi_metron_championship.py"
+      ],
+      "expected_symbols": [
+        "_stratified_subset"
+      ]
+    },
+    {
+      "id": "anag_v7_121",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _apply_2q_state inside tools/zkaedi_quantum_stabilizer.py?",
+      "expected_keywords": [
+        "num_qubits"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "_apply_2q_state"
+      ]
+    },
+    {
+      "id": "anag_v7_122",
+      "family": "anag_base_class",
+      "question": "What base class does NumericalContractError inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "NumericalContractError"
+      ]
+    },
+    {
+      "id": "anag_v7_123",
+      "family": "anag_raise_exc",
+      "question": "What error class does TestQuadSiliconBattle.test_rtx5070_exclusive_lock_blocks_contention in tests/test_quad_silicon_battle.py raise?",
+      "expected_keywords": [
+        "AssertionError"
+      ],
+      "expected_files": [
+        "tests/test_quad_silicon_battle.py"
+      ],
+      "expected_symbols": [
+        "TestQuadSiliconBattle.test_rtx5070_exclusive_lock_blocks_contention"
+      ]
+    },
+    {
+      "id": "anag_v7_124",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _atomic_write_json inside tools/zkaedi_exomartyria_orthotes.py?",
+      "expected_keywords": [
+        "doc"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_orthotes.py"
+      ],
+      "expected_symbols": [
+        "_atomic_write_json"
+      ]
+    },
+    {
+      "id": "anag_v7_125",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of verify_cached_artifact_digest inside tools/zkaedi_quad_silicon_engine.py?",
+      "expected_keywords": [
+        "expected_sha256"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "verify_cached_artifact_digest"
+      ]
+    },
+    {
+      "id": "anag_v7_126",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter n_bins in _adaptive_ece (tools/zkaedi_logos_engine.py)?",
+      "expected_keywords": [
+        "8"
+      ],
+      "expected_files": [
+        "tools/zkaedi_logos_engine.py"
+      ],
+      "expected_symbols": [
+        "_adaptive_ece"
+      ]
+    },
+    {
+      "id": "anag_v7_127",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of to_wsl_path inside tools/zkaedi_tri_silicon_catalyst_cross_val.py?",
+      "expected_keywords": [
+        "win_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tri_silicon_catalyst_cross_val.py"
+      ],
+      "expected_symbols": [
+        "to_wsl_path"
+      ]
+    },
+    {
+      "id": "anag_v7_128",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter lam_e in SophiaLogisticPolicy.__init__ (tools/zkaedi_sophia.py)?",
+      "expected_keywords": [
+        "0.0006"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "SophiaLogisticPolicy.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_129",
+      "family": "anag_raise_exc",
+      "question": "What error class does _resolve_providers in tools/zkaedi_quad_dml_worker.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_dml_worker.py"
+      ],
+      "expected_symbols": [
+        "_resolve_providers"
+      ]
+    },
+    {
+      "id": "anag_v7_130",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _chmod_owner_only inside tools/zkaedi_tetrakrator_receipts.py?",
+      "expected_keywords": [
+        "path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "_chmod_owner_only"
+      ]
+    },
+    {
+      "id": "anag_v7_131",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _extract_chunks inside tools/zkaedi_agent_corpus.py?",
+      "expected_keywords": [
+        "kind"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_corpus.py"
+      ],
+      "expected_symbols": [
+        "_extract_chunks"
+      ]
+    },
+    {
+      "id": "anag_v7_132",
+      "family": "anag_raise_exc",
+      "question": "What error class does parse_complex_entry in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "parse_complex_entry"
+      ]
+    },
+    {
+      "id": "anag_v7_133",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _resign_sandbox_bundle inside tools/ANEXARTESIA_VERIFY.py?",
+      "expected_keywords": [
+        "eph_seed"
+      ],
+      "expected_files": [
+        "tools/ANEXARTESIA_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_resign_sandbox_bundle"
+      ]
+    },
+    {
+      "id": "anag_v7_134",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _read_json inside tools/ANEXARTESIA_VERIFY.py?",
+      "expected_keywords": [
+        "path"
+      ],
+      "expected_files": [
+        "tools/ANEXARTESIA_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_read_json"
+      ]
+    },
+    {
+      "id": "anag_v7_135",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of main inside tools/zkaedi_mnemosyne_bench.py?",
+      "expected_keywords": [
+        "argv"
+      ],
+      "expected_files": [
+        "tools/zkaedi_mnemosyne_bench.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_136",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tests/verify_pqc_openssl_interop.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tests/verify_pqc_openssl_interop.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_137",
+      "family": "anag_raise_exc",
+      "question": "What error class does _canonical_dtype_name in tools/zkaedi_quad_dml_worker.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_dml_worker.py"
+      ],
+      "expected_symbols": [
+        "_canonical_dtype_name"
+      ]
+    },
+    {
+      "id": "anag_v7_138",
+      "family": "anag_raise_exc",
+      "question": "What error class does validate_loopback_url in tools/zkaedi_agent_trainer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_trainer.py"
+      ],
+      "expected_symbols": [
+        "validate_loopback_url"
+      ]
+    },
+    {
+      "id": "anag_v7_139",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of AporiaV6Calibrator.predict_proba inside tools/zkaedi_aporia6_engine.py?",
+      "expected_keywords": [
+        "signals"
+      ],
+      "expected_files": [
+        "tools/zkaedi_aporia6_engine.py"
+      ],
+      "expected_symbols": [
+        "AporiaV6Calibrator.predict_proba"
+      ]
+    },
+    {
+      "id": "anag_v7_140",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of run_aletheia_backend_truth_campaign inside tools/zkaedi_tetrakrator_v10_1_campaigns.py?",
+      "expected_keywords": [
+        "bundle_dir"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_v10_1_campaigns.py"
+      ],
+      "expected_symbols": [
+        "run_aletheia_backend_truth_campaign"
+      ]
+    },
+    {
+      "id": "anag_v7_141",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _extract_query_identifiers inside tools/zkaedi_sophia.py?",
+      "expected_keywords": [
+        "query"
+      ],
+      "expected_files": [
+        "tools/zkaedi_sophia.py"
+      ],
+      "expected_symbols": [
+        "_extract_query_identifiers"
+      ]
+    },
+    {
+      "id": "anag_v7_142",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _nested_json inside tools/zkaedi_apodosis_tartarus.py?",
+      "expected_keywords": [
+        "depth"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_tartarus.py"
+      ],
+      "expected_symbols": [
+        "_nested_json"
+      ]
+    },
+    {
+      "id": "anag_v7_143",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of run_gate_mutation_suite inside tools/zkaedi_episteme.py?",
+      "expected_keywords": [
+        "repo_root"
+      ],
+      "expected_files": [
+        "tools/zkaedi_episteme.py"
+      ],
+      "expected_symbols": [
+        "run_gate_mutation_suite"
+      ]
+    },
+    {
+      "id": "anag_v7_144",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_henosis_runner.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_runner.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_145",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of episteme_decompose_query inside tools/zkaedi_episteme.py?",
+      "expected_keywords": [
+        "query"
+      ],
+      "expected_files": [
+        "tools/zkaedi_episteme.py"
+      ],
+      "expected_symbols": [
+        "episteme_decompose_query"
+      ]
+    },
+    {
+      "id": "anag_v7_146",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of Charge inside courtroom/courtroom.py?",
+      "expected_keywords": [
+        "tier"
+      ],
+      "expected_files": [
+        "courtroom/courtroom.py"
+      ],
+      "expected_symbols": [
+        "Charge"
+      ]
+    },
+    {
+      "id": "anag_v7_147",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter eta in _eval_vf_fp64 (tools/zkaedi_npu_surrogate.py)?",
+      "expected_keywords": [
+        "0.24"
+      ],
+      "expected_files": [
+        "tools/zkaedi_npu_surrogate.py"
+      ],
+      "expected_symbols": [
+        "_eval_vf_fp64"
+      ]
+    },
+    {
+      "id": "anag_v7_148",
+      "family": "anag_raise_exc",
+      "question": "What error class does ref_reduce_sum in tools/zkaedi_tetrakrator_numerical.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_numerical.py"
+      ],
+      "expected_symbols": [
+        "ref_reduce_sum"
+      ]
+    },
+    {
+      "id": "anag_v7_149",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_phronesis_observatory.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_phronesis_observatory.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_150",
+      "family": "anag_raise_exc",
+      "question": "What error class does _compile_zcc_strict in tools/zkaedi_hephaestus_zcc.py raise?",
+      "expected_keywords": [
+        "FileNotFoundError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_hephaestus_zcc.py"
+      ],
+      "expected_symbols": [
+        "_compile_zcc_strict"
+      ]
+    },
+    {
+      "id": "anag_v7_151",
+      "family": "anag_raise_exc",
+      "question": "What error class does run_henosis_v4 in tools/zkaedi_henosis_runner.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_runner.py"
+      ],
+      "expected_symbols": [
+        "run_henosis_v4"
+      ]
+    },
+    {
+      "id": "anag_v7_152",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _openssl_verify inside tools/TETRAKRATOR_V10_1_VERIFY.py?",
+      "expected_keywords": [
+        "msg_p"
+      ],
+      "expected_files": [
+        "tools/TETRAKRATOR_V10_1_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_openssl_verify"
+      ]
+    },
+    {
+      "id": "anag_v7_153",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter threshold in CouplingMatrix.compute (tools/zkaedi_temporal_drift_unified.py)?",
+      "expected_keywords": [
+        "0.15"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "CouplingMatrix.compute"
+      ]
+    },
+    {
+      "id": "anag_v7_154",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter eta in _eval_v_and_f_torch (tools/zkaedi_catalyst_evolution_triton.py)?",
+      "expected_keywords": [
+        "0.24"
+      ],
+      "expected_files": [
+        "tools/zkaedi_catalyst_evolution_triton.py"
+      ],
+      "expected_symbols": [
+        "_eval_v_and_f_torch"
+      ]
+    },
+    {
+      "id": "anag_v7_155",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter max_entries in HenosisVerifiedCache.__init__ (tools/zkaedi_henosis_router.py)?",
+      "expected_keywords": [
+        "256"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_router.py"
+      ],
+      "expected_symbols": [
+        "HenosisVerifiedCache.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_156",
+      "family": "anag_base_class",
+      "question": "What base class does _QuietHTTPHandler inherit from in tools/zkaedi_apodosis_panoptes.py?",
+      "expected_keywords": [
+        "SimpleHTTPRequestHandler"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_panoptes.py"
+      ],
+      "expected_symbols": [
+        "_QuietHTTPHandler"
+      ]
+    },
+    {
+      "id": "anag_v7_157",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter max_lines in _extract_balanced_def_signature (tools/zkaedi_aporia6_engine.py)?",
+      "expected_keywords": [
+        "12"
+      ],
+      "expected_files": [
+        "tools/zkaedi_aporia6_engine.py"
+      ],
+      "expected_symbols": [
+        "_extract_balanced_def_signature"
+      ]
+    },
+    {
+      "id": "anag_v7_158",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter elem_type in _onnx_value_info_2d (tools/zkaedi_quad_silicon_engine.py)?",
+      "expected_keywords": [
+        "1"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_onnx_value_info_2d"
+      ]
+    },
+    {
+      "id": "anag_v7_159",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_sophia_observatory.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_sophia_observatory.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_160",
+      "family": "anag_raise_exc",
+      "question": "What error class does main in tools/zkaedi_teleios_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_api.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_161",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _onnx_tensor inside tools/zkaedi_npu_surrogate.py?",
+      "expected_keywords": [
+        "arr"
+      ],
+      "expected_files": [
+        "tools/zkaedi_npu_surrogate.py"
+      ],
+      "expected_symbols": [
+        "_onnx_tensor"
+      ]
+    },
+    {
+      "id": "anag_v7_162",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of _onnx_attr_ints inside tools/zkaedi_quad_silicon_engine.py?",
+      "expected_keywords": [
+        "vals"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_onnx_attr_ints"
+      ]
+    },
+    {
+      "id": "anag_v7_163",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter threshold in CouplingMatrix (tools/zkaedi_temporal_drift_unified.py)?",
+      "expected_keywords": [
+        "0.15"
+      ],
+      "expected_files": [
+        "tools/zkaedi_temporal_drift_unified.py"
+      ],
+      "expected_symbols": [
+        "CouplingMatrix"
+      ]
+    },
+    {
+      "id": "anag_v7_164",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter timeout_s in _CDPClient.__init__ (tools/zkaedi_apodosis_panoptes.py)?",
+      "expected_keywords": [
+        "10.0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_panoptes.py"
+      ],
+      "expected_symbols": [
+        "_CDPClient.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_165",
+      "family": "anag_base_class",
+      "question": "What base class does RequestTimeoutError inherit from in tools/zkaedi_tetrakrator_api.py?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "RequestTimeoutError"
+      ]
+    },
+    {
+      "id": "anag_v7_166",
+      "family": "anag_raise_exc",
+      "question": "What error class does QuadDmlWorkerSession._prepare_cosine_queries in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "QuadDmlWorkerSession._prepare_cosine_queries"
+      ]
+    },
+    {
+      "id": "anag_v7_167",
+      "family": "anag_raise_exc",
+      "question": "What error class does _checked_f64_finite in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_checked_f64_finite"
+      ]
+    },
+    {
+      "id": "anag_v7_168",
+      "family": "anag_base_class",
+      "question": "What base class does NousControlServer inherit from in tools/zkaedi_nous_api.py?",
+      "expected_keywords": [
+        "ThreadingHTTPServer"
+      ],
+      "expected_files": [
+        "tools/zkaedi_nous_api.py"
+      ],
+      "expected_symbols": [
+        "NousControlServer"
+      ]
+    },
+    {
+      "id": "anag_v7_169",
+      "family": "anag_raise_exc",
+      "question": "What error class does RuntimeKeyringManager.mark_compromised in tools/zkaedi_tetrakrator_receipts.py raise?",
+      "expected_keywords": [
+        "KeyError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "RuntimeKeyringManager.mark_compromised"
+      ]
+    },
+    {
+      "id": "anag_v7_170",
+      "family": "anag_raise_exc",
+      "question": "What error class does _decode_tensor in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_decode_tensor"
+      ]
+    },
+    {
+      "id": "anag_v7_171",
+      "family": "anag_raise_exc",
+      "question": "What error class does _onnx_tensor_typed in tools/zkaedi_quad_silicon_engine.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_silicon_engine.py"
+      ],
+      "expected_symbols": [
+        "_onnx_tensor_typed"
+      ]
+    },
+    {
+      "id": "anag_v7_172",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_teleios_freeze.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_freeze.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_173",
+      "family": "anag_raise_exc",
+      "question": "What error class does ref_identity in tools/zkaedi_tetrakrator_numerical.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_numerical.py"
+      ],
+      "expected_symbols": [
+        "ref_identity"
+      ]
+    },
+    {
+      "id": "anag_v7_174",
+      "family": "anag_raise_exc",
+      "question": "What error class does _encode_array in tools/zkaedi_quad_dml_worker.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quad_dml_worker.py"
+      ],
+      "expected_symbols": [
+        "_encode_array"
+      ]
+    },
+    {
+      "id": "anag_v7_175",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _derived_kid_from_pem inside tools/zkaedi_exomartyria_trust.py?",
+      "expected_keywords": [
+        "public_key_pem"
+      ],
+      "expected_files": [
+        "tools/zkaedi_exomartyria_trust.py"
+      ],
+      "expected_symbols": [
+        "_derived_kid_from_pem"
+      ]
+    },
+    {
+      "id": "anag_v7_176",
+      "family": "anag_raise_exc",
+      "question": "What error class does AsyncRecursiveCaseFuzzer.__init__ in courtroom/release_energy.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "courtroom/release_energy.py"
+      ],
+      "expected_symbols": [
+        "AsyncRecursiveCaseFuzzer.__init__"
+      ]
+    },
+    {
+      "id": "anag_v7_177",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter interval_s in TrapezoidalGpuPowerMeter (tools/zkaedi_phronesis.py)?",
+      "expected_keywords": [
+        "0.25"
+      ],
+      "expected_files": [
+        "tools/zkaedi_phronesis.py"
+      ],
+      "expected_symbols": [
+        "TrapezoidalGpuPowerMeter"
+      ]
+    },
+    {
+      "id": "anag_v7_178",
+      "family": "anag_raise_exc",
+      "question": "What error class does _spawn_teleios_server in tools/zkaedi_teleios_exousia3.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_exousia3.py"
+      ],
+      "expected_symbols": [
+        "_spawn_teleios_server"
+      ]
+    },
+    {
+      "id": "anag_v7_179",
+      "family": "anag_raise_exc",
+      "question": "What error class does _wait_for_studio in tools/zkaedi_agent_trainer.py raise?",
+      "expected_keywords": [
+        "TimeoutError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_agent_trainer.py"
+      ],
+      "expected_symbols": [
+        "_wait_for_studio"
+      ]
+    },
+    {
+      "id": "anag_v7_180",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of _cross_seed_summary inside tools/zkaedi_henosis_grand.py?",
+      "expected_keywords": [
+        "vals"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_grand.py"
+      ],
+      "expected_symbols": [
+        "_cross_seed_summary"
+      ]
+    },
+    {
+      "id": "anag_v7_181",
+      "family": "anag_raise_exc",
+      "question": "What error class does _pem_to_pub32 in tools/TETRAKRATOR_V10_1_VERIFY.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/TETRAKRATOR_V10_1_VERIFY.py"
+      ],
+      "expected_symbols": [
+        "_pem_to_pub32"
+      ]
+    },
+    {
+      "id": "anag_v7_182",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of sophrosyne_should_escalate inside tools/zkaedi_henosis_router.py?",
+      "expected_keywords": [
+        "stage1_text"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_router.py"
+      ],
+      "expected_symbols": [
+        "sophrosyne_should_escalate"
+      ]
+    },
+    {
+      "id": "anag_v7_183",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of compute_calibration_ece inside tools/zkaedi_phronesis.py?",
+      "expected_keywords": [
+        "pairs"
+      ],
+      "expected_files": [
+        "tools/zkaedi_phronesis.py"
+      ],
+      "expected_symbols": [
+        "compute_calibration_ece"
+      ]
+    },
+    {
+      "id": "anag_v7_184",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/zkaedi_synergeia_8seed.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/zkaedi_synergeia_8seed.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_185",
+      "family": "anag_return_lit",
+      "question": "What literal value is returned by main in tools/build_episteme_observatory.py?",
+      "expected_keywords": [
+        "0"
+      ],
+      "expected_files": [
+        "tools/build_episteme_observatory.py"
+      ],
+      "expected_symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "anag_v7_186",
+      "family": "anag_raise_exc",
+      "question": "What error class does _reject_duplicate_keys in tools/zkaedi_tetrakrator_api.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_api.py"
+      ],
+      "expected_symbols": [
+        "_reject_duplicate_keys"
+      ]
+    },
+    {
+      "id": "anag_v7_187",
+      "family": "anag_param2",
+      "question": "What is the second non-self parameter name of quantum_walk_hadamard_shift_kernel inside tools/zkaedi_ultra_quantum_walk_triton.py?",
+      "expected_keywords": [
+        "in_li"
+      ],
+      "expected_files": [
+        "tools/zkaedi_ultra_quantum_walk_triton.py"
+      ],
+      "expected_symbols": [
+        "quantum_walk_hadamard_shift_kernel"
+      ]
+    },
+    {
+      "id": "anag_v7_188",
+      "family": "anag_base_class",
+      "question": "What base class does TeleiosControlServer inherit from in tools/zkaedi_teleios_api.py?",
+      "expected_keywords": [
+        "LogosControlServer"
+      ],
+      "expected_files": [
+        "tools/zkaedi_teleios_api.py"
+      ],
+      "expected_symbols": [
+        "TeleiosControlServer"
+      ]
+    },
+    {
+      "id": "anag_v7_189",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter decimals in _extract_y_slice (tools/build_catalyst_explorer_html.py)?",
+      "expected_keywords": [
+        "3"
+      ],
+      "expected_files": [
+        "tools/build_catalyst_explorer_html.py"
+      ],
+      "expected_symbols": [
+        "_extract_y_slice"
+      ]
+    },
+    {
+      "id": "anag_v7_190",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter ctx in _start_studio_session (tools/zkaedi_henosis_grand.py)?",
+      "expected_keywords": [
+        "1024"
+      ],
+      "expected_files": [
+        "tools/zkaedi_henosis_grand.py"
+      ],
+      "expected_symbols": [
+        "_start_studio_session"
+      ]
+    },
+    {
+      "id": "anag_v7_191",
+      "family": "anag_raise_exc",
+      "question": "What error class does generate_software_keypair in tools/zkaedi_apodosis_kleidokrator.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_apodosis_kleidokrator.py"
+      ],
+      "expected_symbols": [
+        "generate_software_keypair"
+      ]
+    },
+    {
+      "id": "anag_v7_192",
+      "family": "anag_raise_exc",
+      "question": "What error class does _collect_snapshot_candidates in tools/zkaedi_tetrakrator_snapshot.py raise?",
+      "expected_keywords": [
+        "RuntimeError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_snapshot.py"
+      ],
+      "expected_symbols": [
+        "_collect_snapshot_candidates"
+      ]
+    },
+    {
+      "id": "anag_v7_193",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of audit_pe32_plus inside tools/zkaedi_courtroom_zcc_bridge.py?",
+      "expected_keywords": [
+        "exe_path"
+      ],
+      "expected_files": [
+        "tools/zkaedi_courtroom_zcc_bridge.py"
+      ],
+      "expected_symbols": [
+        "audit_pe32_plus"
+      ]
+    },
+    {
+      "id": "anag_v7_194",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter stabilize_every in simulate_pauli_circuit (tools/zkaedi_quantum_stabilizer.py)?",
+      "expected_keywords": [
+        "16"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "simulate_pauli_circuit"
+      ]
+    },
+    {
+      "id": "anag_v7_195",
+      "family": "anag_param1",
+      "question": "What is the first non-self parameter name of audit_sophia_v6 inside tools/SOPHIA_EXTERNAL_AUDITOR.py?",
+      "expected_keywords": [
+        "repo_root"
+      ],
+      "expected_files": [
+        "tools/SOPHIA_EXTERNAL_AUDITOR.py"
+      ],
+      "expected_symbols": [
+        "audit_sophia_v6"
+      ]
+    },
+    {
+      "id": "anag_v7_196",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter label in generate_ephemeral_test_keypair (tools/zkaedi_tetrakrator_receipts.py)?",
+      "expected_keywords": [
+        "ephemeral_test"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_receipts.py"
+      ],
+      "expected_symbols": [
+        "generate_ephemeral_test_keypair"
+      ]
+    },
+    {
+      "id": "anag_v7_197",
+      "family": "anag_raise_exc",
+      "question": "What error class does rotation_gate_2x2 in tools/zkaedi_quantum_stabilizer.py raise?",
+      "expected_keywords": [
+        "ValueError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_quantum_stabilizer.py"
+      ],
+      "expected_symbols": [
+        "rotation_gate_2x2"
+      ]
+    },
+    {
+      "id": "anag_v7_198",
+      "family": "anag_base_class",
+      "question": "What base class does Verdict inherit from in courtroom/invariant_compiler.py?",
+      "expected_keywords": [
+        "str"
+      ],
+      "expected_files": [
+        "courtroom/invariant_compiler.py"
+      ],
+      "expected_symbols": [
+        "Verdict"
+      ]
+    },
+    {
+      "id": "anag_v7_199",
+      "family": "anag_raise_exc",
+      "question": "What error class does _validate_tool_args in tools/zkaedi_tetrakrator_mcp.py raise?",
+      "expected_keywords": [
+        "McpInvalidParamsError"
+      ],
+      "expected_files": [
+        "tools/zkaedi_tetrakrator_mcp.py"
+      ],
+      "expected_symbols": [
+        "_validate_tool_args"
+      ]
+    },
+    {
+      "id": "anag_v7_200",
+      "family": "anag_default_arg",
+      "question": "What default value is assigned to parameter grid_l in _py_fp64_grover_2d (tools/zkaedi_zcc_wasm_bridge.py)?",
+      "expected_keywords": [
+        "32"
+      ],
+      "expected_files": [
+        "tools/zkaedi_zcc_wasm_bridge.py"
+      ],
+      "expected_symbols": [
+        "_py_fp64_grover_2d"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "protocol": "ZKAEDI-APORIA6-KAIROS5-V1",
+  "generated_at": "2026-12-05T02:47:44Z",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "dev_fit": {
+    "fitted_on": "TELEIOS_DEV_80Q",
+    "dev_samples": 80,
+    "dev_base_rate": 0.725,
+    "state_probs": {
+      "mismatch": 0.02,
+      "unparsed": 0.02,
+      "match": 0.98
+    },
+    "evasive_prob": 0.08,
+    "alpha": 0.0,
+    "temperature": 1.0,
+    "aux_weight": 0.0,
+    "conformal_q90": 0.0213,
+    "dev_oof_ece": 0.008,
+    "dev_oof_adaptive_ece": 0.0275,
+    "dev_oof_brier": 0.0124,
+    "dev_oof_auroc": 0.96,
+    "dev_oof_auprc": 0.9643,
+    "tau_escalate": 0.0201,
+    "base_rate_val": 0.725,
+    "conformal_q90_val": 0.0213,
+    "dev_stage1_acc": 0.725
+  },
+  "calibration_eval": {
+    "blind_holdout_80q": {
+      "count": 80,
+      "mean_conf": 0.74,
+      "accuracy": 0.75,
+      "ece": 0.02,
+      "adaptive_ece": 0.02,
+      "brier": 0.0004,
+      "nll": 0.0202,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "conformal_q90_radius": 0.0213,
+      "conformal_empirical_coverage": 1.0,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.2,
+          "n": 16.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.4,
+          "n": 32.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.6,
+          "n": 48.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.8,
+          "n": 64.0,
+          "accuracy": 0.9375,
+          "risk": 0.0625
+        },
+        {
+          "coverage": 1.0,
+          "n": 80.0,
+          "accuracy": 0.75,
+          "risk": 0.25
+        }
+      ]
+    },
+    "fresh_holdout_60q": {
+      "count": 60,
+      "mean_conf": 0.708,
+      "accuracy": 0.7167,
+      "ece": 0.08,
+      "adaptive_ece": 0.104,
+      "brier": 0.0964,
+      "nll": 0.4094,
+      "auroc": 0.8769,
+      "auprc": 0.89,
+      "conformal_q90_radius": 0.0213,
+      "conformal_empirical_coverage": 0.9,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.2,
+          "n": 12.0,
+          "accuracy": 0.8333,
+          "risk": 0.1667
+        },
+        {
+          "coverage": 0.4,
+          "n": 24.0,
+          "accuracy": 0.875,
+          "risk": 0.125
+        },
+        {
+          "coverage": 0.6,
+          "n": 36.0,
+          "accuracy": 0.9167,
+          "risk": 0.0833
+        },
+        {
+          "coverage": 0.8,
+          "n": 48.0,
+          "accuracy": 0.8333,
+          "risk": 0.1667
+        },
+        {
+          "coverage": 1.0,
+          "n": 60.0,
+          "accuracy": 0.7167,
+          "risk": 0.2833
+        }
+      ]
+    }
+  },
+  "routing_eval": {
+    "matched_120q": {
+      "arm": {
+        "arm": "hold120_aporia6_kairos5",
+        "passed": 111,
+        "stage1_passed": 101,
+        "total": 120,
+        "accuracy": 0.925,
+        "stage1_accuracy": 0.8417,
+        "elapsed_s": 435.036,
+        "cpu_ms": 22156.25,
+        "total_gpu_energy_j": 22663.633,
+        "j_per_q": 188.86,
+        "correct_per_kj": 4.898,
+        "prompt_tokens_exact": 44815,
+        "completion_tokens_exact": 3877,
+        "kv_prefix_hit_tokens": 7054,
+        "peak_vram_mib": 3999.0,
+        "escalated_count": 30,
+        "escalation_rate": 0.25,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 1440,
+          "duration_s": 434.992,
+          "energy_j": 22663.633,
+          "mean_power_w": 52.1,
+          "peak_vram_mib": 3999.0
+        }
+      },
+      "comparator_v6_120q_pk1260_direct": {
+        "arm": "hold120_pk1260_direct",
+        "passed": 106,
+        "total": 120,
+        "accuracy": 0.8833,
+        "elapsed_s": 844.46,
+        "routing_cpu_ms": 11437.5,
+        "total_gpu_energy_j": 39768.419,
+        "joules_per_correct": 375.17,
+        "correct_per_kj": 2.665,
+        "prompt_tokens_exact": 63348,
+        "completion_tokens_exact": 3884,
+        "kv_prefix_hit_tokens": 4666,
+        "kv_cache_swaps_end": 11,
+        "kv_cache_evictions_end": 4,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 2803,
+          "duration_s": 844.406,
+          "energy_j": 39768.419,
+          "mean_power_w": 47.1,
+          "peak_vram_mib": 7627.0
+        }
+      },
+      "accuracy_delta_pp": 4.17,
+      "energy_reduction_pct": 43.01,
+      "meets_gate": true
+    },
+    "hybrid_80q_1p5b_to_7b": {
+      "stage1": {
+        "arm": "hold80_1p5b_pyk6_stage1",
+        "passed": 60,
+        "total": 80,
+        "accuracy": 0.75,
+        "elapsed_s": 180.388,
+        "cpu_ms": 3593.75,
+        "total_gpu_energy_j": 9214.979,
+        "j_per_q": 115.19,
+        "correct_per_kj": 6.511,
+        "prompt_tokens_exact": 20088,
+        "completion_tokens_exact": 1720,
+        "kv_prefix_hit_tokens": 4133,
+        "peak_vram_mib": 3725.0,
+        "escalated_count": 20,
+        "escalation_rate": 0.25,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 600,
+          "duration_s": 180.33,
+          "energy_j": 9214.979,
+          "mean_power_w": 51.1,
+          "peak_vram_mib": 3725.0
+        }
+      },
+      "hybrid": {
+        "arm": "hold80_hybrid_1p5b_to_7b_aporia6",
+        "passed": 78,
+        "total": 80,
+        "accuracy": 0.975,
+        "elapsed_s": 359.972,
+        "cpu_ms": 3593.75,
+        "total_gpu_energy_j": 18150.214,
+        "stage1_1p5b_j": 9214.979,
+        "stage2_7b_escalation_j": 8935.235,
+        "escalated_to_7b_count": 20,
+        "escalation_rate_7b": 0.25,
+        "j_per_q": 226.88,
+        "correct_per_kj": 4.297,
+        "prompt_tokens_exact": 26230,
+        "completion_tokens_exact": 2673,
+        "peak_vram_mib": 7352.0
+      },
+      "static_7b": {
+        "arm": "hold80_7b_pyk5_bal",
+        "passed": 71,
+        "total": 80,
+        "accuracy": 0.8875,
+        "elapsed_s": 775.519,
+        "cpu_ms": 9625.0,
+        "total_gpu_energy_j": 42039.502,
+        "j_per_q": 525.49,
+        "correct_per_kj": 1.689,
+        "prompt_tokens_exact": 25516,
+        "completion_tokens_exact": 4907,
+        "kv_prefix_hit_tokens": 4245,
+        "peak_vram_mib": 6390.0,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 2545,
+          "duration_s": 775.474,
+          "energy_j": 42039.502,
+          "mean_power_w": 54.21,
+          "peak_vram_mib": 6390.0
+        }
+      },
+      "accuracy_delta_pp": 8.75,
+      "energy_reduction_pct": 56.83,
+      "meets_gate": true
+    },
+    "hybrid_fresh60_1p5b_to_7b": {
+      "stage1": {
+        "arm": "fresh60_1p5b_pyk6_stage1",
+        "passed": 43,
+        "total": 60,
+        "accuracy": 0.7167,
+        "elapsed_s": 125.811,
+        "cpu_ms": 1890.62,
+        "total_gpu_energy_j": 6524.56,
+        "j_per_q": 108.74,
+        "correct_per_kj": 6.59,
+        "prompt_tokens_exact": 14377,
+        "completion_tokens_exact": 1360,
+        "kv_prefix_hit_tokens": 3053,
+        "peak_vram_mib": 4104.0,
+        "escalated_count": 17,
+        "escalation_rate": 0.2833,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 418,
+          "duration_s": 125.759,
+          "energy_j": 6524.56,
+          "mean_power_w": 51.88,
+          "peak_vram_mib": 4104.0
+        }
+      },
+      "hybrid": {
+        "arm": "fresh60_hybrid_1p5b_to_7b_aporia6",
+        "passed": 56,
+        "total": 60,
+        "accuracy": 0.9333,
+        "elapsed_s": 268.422,
+        "cpu_ms": 1890.62,
+        "total_gpu_energy_j": 13964.867,
+        "stage1_1p5b_j": 6524.56,
+        "stage2_7b_escalation_j": 7440.307,
+        "escalated_to_7b_count": 17,
+        "escalation_rate_7b": 0.2833,
+        "j_per_q": 232.75,
+        "correct_per_kj": 4.01,
+        "prompt_tokens_exact": 19250,
+        "completion_tokens_exact": 2171,
+        "peak_vram_mib": 7305.0
+      },
+      "static_7b": {
+        "arm": "fresh60_7b_pyk5_bal",
+        "passed": 54,
+        "total": 60,
+        "accuracy": 0.9,
+        "elapsed_s": 528.881,
+        "cpu_ms": 7687.5,
+        "total_gpu_energy_j": 28630.644,
+        "j_per_q": 477.18,
+        "correct_per_kj": 1.886,
+        "prompt_tokens_exact": 18333,
+        "completion_tokens_exact": 3678,
+        "kv_prefix_hit_tokens": 3100,
+        "peak_vram_mib": 6894.0,
+        "power_telemetry": {
+          "integration_method": "trapezoidal_nvidia_smi",
+          "sampling_interval_ms": 250,
+          "sample_count": 1781,
+          "duration_s": 528.834,
+          "energy_j": 28630.644,
+          "mean_power_w": 54.14,
+          "peak_vram_mib": 6894.0
+        }
+      },
+      "accuracy_delta_pp": 3.33,
+      "energy_reduction_pct": 51.22,
+      "meets_gate": true
+    }
+  },
+  "hypotheses": {
+    "T4_APORIA_VI_BLIND_80Q_CALIBRATION": "SUPPORTED",
+    "T5_APORIA_VI_FRESH_60Q_GENERALIZATION": "NOT_SUPPORTED",
+    "T6_KAIROS_V_120Q_MATCHED_ROUTING": "SUPPORTED",
+    "T7_KAIROS_V_HYBRID_1P5B_TO_7B": "SUPPORTED"
+  }
+}

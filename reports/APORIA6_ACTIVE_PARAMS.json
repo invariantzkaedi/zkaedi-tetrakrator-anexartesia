@@ -1,0 +1,24 @@
+{
+  "fitted_on": "TELEIOS_DEV_80Q",
+  "dev_samples": 80,
+  "dev_base_rate": 0.725,
+  "state_probs": {
+    "mismatch": 0.02,
+    "unparsed": 0.02,
+    "match": 0.98
+  },
+  "evasive_prob": 0.08,
+  "alpha": 0.0,
+  "temperature": 1.0,
+  "aux_weight": 0.0,
+  "conformal_q90": 0.0213,
+  "dev_oof_ece": 0.008,
+  "dev_oof_adaptive_ece": 0.0275,
+  "dev_oof_brier": 0.0124,
+  "dev_oof_auroc": 0.96,
+  "dev_oof_auprc": 0.9643,
+  "tau_escalate": 0.0201,
+  "base_rate_val": 0.725,
+  "conformal_q90_val": 0.0213,
+  "dev_stage1_acc": 0.725
+}

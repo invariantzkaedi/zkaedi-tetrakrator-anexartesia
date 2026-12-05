@@ -1,0 +1,121 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-STAGE0-VI1-STATS",
+  "generated_at": "2026-12-05T03:47:44Z",
+  "classification_notice": {
+    "hold_80": "EXPOSED_DEV_ABLATION",
+    "fresh_60": "EXPOSED_DEV_ABLATION"
+  },
+  "paired_exact_comparisons": {
+    "hold120_vi1_kairos5_vs_v9_kairos4": {
+      "paired_per_item_available": true,
+      "total": 120,
+      "a_passed": 111,
+      "b_passed": 84,
+      "n11": 82,
+      "n10": 29,
+      "n01": 2,
+      "n00": 7,
+      "mcnemar_exact_two_sided_p": 0.0,
+      "paired_bootstrap_acc_delta": {
+        "n": 120,
+        "mean_delta": 0.225,
+        "ci95_low": 0.141667,
+        "ci95_high": 0.308333,
+        "n_boot": 2000,
+        "seed": 20261205
+      }
+    },
+    "hold80_stage1_1p5b_pyk6_vs_static7b": {
+      "paired_per_item_available": true,
+      "total": 80,
+      "a_passed": 60,
+      "b_passed": 71,
+      "n11": 56,
+      "n10": 4,
+      "n01": 15,
+      "n00": 5,
+      "mcnemar_exact_two_sided_p": 0.019211,
+      "paired_bootstrap_acc_delta": {
+        "n": 80,
+        "mean_delta": -0.1375,
+        "ci95_low": -0.2375,
+        "ci95_high": -0.0375,
+        "n_boot": 2000,
+        "seed": 20261205
+      }
+    },
+    "fresh60_stage1_1p5b_pyk6_vs_static7b": {
+      "paired_per_item_available": true,
+      "total": 60,
+      "a_passed": 43,
+      "b_passed": 54,
+      "n11": 40,
+      "n10": 3,
+      "n01": 14,
+      "n00": 3,
+      "mcnemar_exact_two_sided_p": 0.012726,
+      "paired_bootstrap_acc_delta": {
+        "n": 60,
+        "mean_delta": -0.183333,
+        "ci95_low": -0.3,
+        "ci95_high": -0.066667,
+        "n_boot": 2000,
+        "seed": 20261205
+      }
+    }
+  },
+  "hybrid_marginal_bounds": {
+    "hold80_vi1_hybrid_vs_static7b": {
+      "marginals": {
+        "a_passed": 78,
+        "b_passed": 71,
+        "total": 80
+      },
+      "fisher_exact_two_sided_p": 0.056434,
+      "mcnemar_p_min_possible": 0.015625,
+      "mcnemar_p_max_possible": 0.06543,
+      "optimistic_table": {
+        "n11": 71,
+        "n10": 7,
+        "n01": 0,
+        "n00": 2,
+        "mcnemar_p_two_sided": 0.015625
+      },
+      "conservative_table": {
+        "n11": 69,
+        "n10": 9,
+        "n01": 2,
+        "n00": 0,
+        "mcnemar_p_two_sided": 0.06543
+      },
+      "paired_per_item_available": false,
+      "logging_gap_note": "aporia6_kairos5_gpu_ckpt.json persisted aggregate passed counts without per_item escalated-7B outcomes; PHILOPONOS VII records full per_item outcomes on all 6 arms."
+    },
+    "fresh60_vi1_hybrid_vs_static7b": {
+      "marginals": {
+        "a_passed": 56,
+        "b_passed": 54,
+        "total": 60
+      },
+      "fisher_exact_two_sided_p": 0.743012,
+      "mcnemar_p_min_possible": 0.5,
+      "mcnemar_p_max_possible": 0.753906,
+      "optimistic_table": {
+        "n11": 54,
+        "n10": 2,
+        "n01": 0,
+        "n00": 4,
+        "mcnemar_p_two_sided": 0.5
+      },
+      "conservative_table": {
+        "n11": 50,
+        "n10": 6,
+        "n01": 4,
+        "n00": 0,
+        "mcnemar_p_two_sided": 0.753906
+      },
+      "paired_per_item_available": false,
+      "logging_gap_note": "aporia6_kairos5_gpu_ckpt.json persisted aggregate passed counts without per_item escalated-7B outcomes; PHILOPONOS VII records full per_item outcomes on all 6 arms."
+    }
+  }
+}

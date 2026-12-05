@@ -1,0 +1,38 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-STAGE0-FREEZE",
+  "generated_at": "2026-12-05T03:46:44Z",
+  "immutable_vi1_files": [
+    {
+      "rel_path": "tools/zkaedi_aporia6_engine.py",
+      "sha256": "ea4c8ec5813dafb8fd7a824267c6b3237e479aaa8bf0909d7406049688169d0e",
+      "bytes": 37442
+    },
+    {
+      "rel_path": "tools/zkaedi_aporia6_gpu_runner.py",
+      "sha256": "d8d95b4e94273650003d8ab0305b15825d76edf0913ecc3db2fbff29572755a0",
+      "bytes": 28640
+    },
+    {
+      "rel_path": "reports/APORIA6_KAIROS5_REPORT.json",
+      "sha256": "3c8d921682308215540f238f2ef1bc03456b5376f941d5078d45a1c48f9e58e9",
+      "bytes": 9670
+    },
+    {
+      "rel_path": "reports/APORIA6_ACTIVE_PARAMS.json",
+      "sha256": "2e8c9bd7c49617c58b98cb8c8a0db352944deef4d2872134a9fc83b73eef7843",
+      "bytes": 551
+    },
+    {
+      "rel_path": "reports/PYKNOSIS_VI_RETENTION_REPORT.json",
+      "sha256": "8e6c19ff9f43a27189a86f20002ac11d3e1ce6503e87c604842aca7026f37846",
+      "bytes": 1361
+    }
+  ],
+  "predecessor_anchor": {
+    "name": "ZKAEDI-APODOSIS-v11.0.0",
+    "release_report_present": false,
+    "release_report_sha256": "",
+    "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452"
+  },
+  "stage0_freeze_sha256": "438cff9d8210abb7a362d9e7cf326d58c937d0261929d32502ef0943e6418c3d"
+}

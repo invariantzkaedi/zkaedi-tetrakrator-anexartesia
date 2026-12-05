@@ -1,0 +1,21 @@
+{
+  "spdx_version": "SPDX-2.3-MINIMAL",
+  "protocol": "ZKAEDI-PHILOPONOS-V7-SBOM",
+  "generated_at": "2026-12-05T05:36:18Z",
+  "python_version": "3.15.2",
+  "external_python_dependencies": [],
+  "external_cdn_dependencies": [],
+  "models_evaluated": [
+    "zkaedi-prime-dpo-q4_k_m.gguf",
+    "zcc-mini-v7-q4_k_m.gguf"
+  ],
+  "anagnorisis_benchmark_count": 200,
+  "anagnorisis_sha256": "61319089ac12998191127695ba466824e92f11b752cf5e0c4d404b4ececb0e8a",
+  "core_modules": [
+    "tools/zkaedi_philoponos_stage0.py",
+    "tools/zkaedi_philoponos_engine.py",
+    "tools/zkaedi_philoponos_gpu_runner.py",
+    "tools/zkaedi_philoponos_seal.py",
+    "tools/PHILOPONOS_INDEPENDENT_VERIFIER.py"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-PREREGISTRATION",
+  "generated_at": "2026-12-05T03:47:45Z",
+  "stage0_freeze_sha256": "438cff9d8210abb7a362d9e7cf326d58c937d0261929d32502ef0943e6418c3d",
+  "anagnorisis_200q_sha256": "61319089ac12998191127695ba466824e92f11b752cf5e0c4d404b4ececb0e8a",
+  "partition_reclassification": {
+    "TELEIOS_DEV_80Q": "DEV_ONLY_CALIBRATION_AND_ALLOCATOR_FIT",
+    "LOGOS_LIVE_HOLD_80Q": "EXPOSED_DEV_ABLATION (excluded from unseen claims)",
+    "TELEIOS_FRESH_HOLD_60Q": "EXPOSED_DEV_ABLATION (excluded from unseen claims)",
+    "SOPHIA_HOLD_120Q": "EXPOSED_DEV_ABLATION (excluded from unseen claims)",
+    "ANAGNORISIS_200Q_SEALED": "PRISTINE_BLIND_UNSEEN_HOLDOUT"
+  },
+  "frozen_methodology": {
+    "calibration_fit_source": "TELEIOS_DEV_80Q",
+    "calibrator_type": "Agresti-Coull Wilson-center posterior + one-sided 90% Wilson LCB",
+    "ece_definition": "8 uniform bins on [0, 1] (compute_brier_nll_ece n_bins=8)",
+    "phronesis_objective": {
+      "lambda_E": 1.0,
+      "lambda_T": 0.5,
+      "lambda_M": 0.1,
+      "lambda_R": 400.0,
+      "epsilon": 0.15,
+      "required_p_lcb": 0.85
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 20261205,
+      "ci_level": 0.95
+    },
+    "mcnemar": "exact_two_sided_binomial",
+    "abstention_accounting": "Abstained ANAGNORISIS tasks count as incorrect in unconditional accuracy; selective accuracy and coverage reported separately."
+  },
+  "gates_t01_to_t14": {
+    "T01_BLIND_INTEGRITY": "200 unseen ANAGNORISIS tasks pre-committed via SHA-256 before execution with 0 overlap.",
+    "T02_ORACLE_INVARIANCE": "0 prompt, ast_state, p_cal, or routing diffs under expected_keywords mutation.",
+    "T03_CALIBRATION": "ANAGNORISIS Stage-1 ECE <= 0.05 using frozen 8 uniform bins.",
+    "T04_ACCURACY_NON_INFERIORITY": "Unconditional accuracy paired bootstrap 95% CI lower bound vs static 7B >= -0.05.",
+    "T05_ENERGY_EFFICIENCY": "Joules per correct answer reduced by >= 25.0% vs static 7B.",
+    "T06_CONTEXT_EFFICIENCY": "Mean context character reduction >= 30.0% vs 1260c reference.",
+    "T07_DETERMINISM": "0 mismatches across independent deterministic routing replays.",
+    "T08_STATISTICAL_VALIDITY": "Exact two-sided McNemar + paired bootstrap 95% CIs recorded.",
+    "T09_SECURITY": "100% pass across all NEMESIS VII adversarial controls.",
+    "T10_PORTABILITY": "4 hosted CI environments pass CPU-portable verification (distinct from GPU qualification).",
+    "T11_SELECTIVE_RISK": "ANAGNORISIS selective_risk <= 0.15 at coverage >= 0.80 AND >= 80% abstention on unanswerable/poisoned control slice.",
+    "T12_AUTHENTICATION": "PHILOPONOS_INDEPENDENT_VERIFIER.py passes under python -O -B with 100% tamper detection.",
+    "T13_IMMUTABILITY": "Frozen VI.1 Stage 0 SHAs unchanged + authenticated predecessor chain from APODOSIS v11.0.0.",
+    "T14_REPRODUCTION": "SBOM, migration guide, reproduction instructions, SHA256SUMS, and Ed25519 signature sealed."
+  }
+}
