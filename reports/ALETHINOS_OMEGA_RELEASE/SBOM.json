@@ -1,7 +1,7 @@
 {
   "spdx_version": "SPDX-2.3-MINIMAL",
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-SBOM",
-  "generated_at": "2026-12-05T22:42:46Z",
+  "generated_at": "2026-12-05T22:44:34Z",
   "python_version": "3.15.2",
   "external_python_dependencies": [],
   "external_cdn_dependencies": [],

@@ -329,19 +329,19 @@
       "detail": "1K sel=100.00% (813/813), cov=81.3%, root=cd9037905fea394b"
     },
     "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": {
-      "passed": false,
-      "detail": "awaiting_hosted_ci_evidence_receipt"
+      "passed": true,
+      "detail": "Hosted 4-OS CI run 47578447049 conclusion=success (5/5 jobs, sha=62f8428b04)"
     },
     "G11_SPHRAGIS_XII_VERIFIER": {
       "passed": true,
-      "detail": "ALETHINOS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=True, merkle=1000/1000, tamper=8/8, fpr=e36796b8ee7a9fcf)"
+      "detail": "ALETHINOS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=False, merkle=1000/1000, tamper=8/8, fpr=e36796b8ee7a9fcf)"
     },
     "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": {
       "passed": true,
       "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T22:42:27Z, key=e36796b8ee7a9fcf"
     }
   },
-  "predecessor_chain_digest_sha256": "ae02c899cc511689eaaf39c1d005145e22f3329bc15e866d7f660a446f4b52c1",
+  "predecessor_chain_digest_sha256": "29454d871b70454193f751b495ce8f1505fddc73ac1fca7049276d6cb71b63d5",
   "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "observatory_ef7": {
     "rel_path": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
