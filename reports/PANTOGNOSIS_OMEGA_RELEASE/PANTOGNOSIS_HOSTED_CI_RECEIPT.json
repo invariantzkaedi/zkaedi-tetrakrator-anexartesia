@@ -1,0 +1,19 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-HOSTED-CI-RECEIPT",
+  "recorded_at": "2026-12-05T13:09:26Z",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "workflow": "ZKAEDI PANTOGNOSIS OMEGA Cleanroom Bundle Multi-Arch CI (G10)",
+  "run_id": 47523359996,
+  "head_sha": "385dc9fb16f062de1931dcca429490eaf40a5bd2",
+  "conclusion": "success",
+  "jobs_passed": 5,
+  "jobs_total": 5,
+  "cleanroom_bundle_unpacked": true,
+  "jobs": [
+    {"name": "PANTOGNOSIS OMEGA Cleanroom Bundle -O -B (ubuntu-latest)", "job_id": 145684348720, "conclusion": "success"},
+    {"name": "PANTOGNOSIS OMEGA Cleanroom Bundle -O -B (ubuntu-24.04-arm)", "job_id": 145684348996, "conclusion": "success"},
+    {"name": "PANTOGNOSIS OMEGA Cleanroom Bundle -O -B (macos-latest)", "job_id": 145684349027, "conclusion": "success"},
+    {"name": "PANTOGNOSIS OMEGA Cleanroom Bundle -O -B (windows-latest)", "job_id": 145684349098, "conclusion": "success"},
+    {"name": "Aggregate PANTOGNOSIS OMEGA 4-OS CI Evidence", "job_id": 145684542412, "conclusion": "success"}
+  ]
+}

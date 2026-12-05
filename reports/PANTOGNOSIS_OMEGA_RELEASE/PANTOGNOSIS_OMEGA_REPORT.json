@@ -429,19 +429,19 @@
       "detail": "receipts=1000/1000, proofs=1000/1000, root=675f886d1190d2e4"
     },
     "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": {
-      "passed": false,
-      "detail": "awaiting_hosted_ci_evidence_receipt"
+      "passed": true,
+      "detail": "Hosted 4-OS CI run 47523359996 conclusion=success (5/5 jobs, sha=385dc9fb16)"
     },
     "G11_SPHRAGIS_X_XI_VERIFIER": {
       "passed": true,
-      "detail": "PANTOGNOSIS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=True, merkle=1000/1000, tamper=6/6, fpr=e36796b8ee7a9fcf)"
+      "detail": "PANTOGNOSIS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=False, merkle=1000/1000, tamper=6/6, fpr=e36796b8ee7a9fcf)"
     },
     "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": {
       "passed": true,
       "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T13:06:13Z, key=e36796b8ee7a9fcf"
     }
   },
-  "predecessor_chain_digest_sha256": "3f332b931eca82bf67a3908ed6528df502df3eea5dbe1cd3030199aa61c3bca8",
+  "predecessor_chain_digest_sha256": "24f533b2566e4dac44b404c1ee85a6998e8c847f619e21e38d9f2eb2a19d5289",
   "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "observatory_ef7": {
     "rel_path": "docs/showcase/PANTOGNOSIS_OMEGA_OBSERVATORY.html",

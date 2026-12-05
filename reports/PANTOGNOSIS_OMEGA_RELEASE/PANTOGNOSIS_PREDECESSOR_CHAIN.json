@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-05T13:07:42Z",
+  "generated_at": "2026-12-05T13:09:41Z",
   "stage0_freeze_sha256": "a5f5c5b2056ea3351085a797d05c6f1a7f951543b26d55867c7cb238112a7a3b",
   "predecessors": {
     "apodosis_v11_0_0": {
@@ -46,5 +46,5 @@
       "sig_sha256": "0aaec13e5751aebfac3af11590c9a0823ab5e6ee665afafa1fd0f3b9e37887dd"
     }
   },
-  "chain_digest_sha256": "3f332b931eca82bf67a3908ed6528df502df3eea5dbe1cd3030199aa61c3bca8"
+  "chain_digest_sha256": "24f533b2566e4dac44b404c1ee85a6998e8c847f619e21e38d9f2eb2a19d5289"
 }

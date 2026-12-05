@@ -1,9 +1,9 @@
 {
   "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-VERIFIER-RECEIPT",
-  "verified_at": "2026-12-05T13:06:45Z",
+  "verified_at": "2026-12-05T13:09:41Z",
   "ok": true,
-  "pre_ci_mode": true,
-  "hashed_files_checked": 15,
+  "pre_ci_mode": false,
+  "hashed_files_checked": 17,
   "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "openssl_ed25519_ok": null,
   "sphragis_xi_self_test": {
@@ -19,7 +19,7 @@
   "wasm_section7_verified": true,
   "relative_paths_only": true,
   "predecessors_recursively_verified": 6,
-  "sha256sums_sha256": "12a325e33835da220bc4b1056823bf6a5dd6bcd0dddb9be5aff155d0b4d4d635",
+  "sha256sums_sha256": "8e62d97d7ad9269c0ee7963e81de18b01448944d9b531d9c8b3d939d65526747",
   "tamper_mutations": {
     "total_mutations": 6,
     "passed_mutations": 6,
