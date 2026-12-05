@@ -515,8 +515,8 @@
       "detail": "CEGIS_quarantine=4/4, replay=1000/1000, merkle_root=5143a420103a96f5"
     },
     "G10_HOSTED_CI_4_OS": {
-      "passed": false,
-      "detail": "pending_4os_github_actions_export_and_watch"
+      "passed": true,
+      "detail": "4/4 hosted GitHub Actions OSes passed run 47511545838 (ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest) + Sigstore OIDC"
     },
     "G11_INDEPENDENT_VERIFIER_ZERO_ASSERT": {
       "passed": true,
@@ -527,7 +527,7 @@
       "detail": "Zero-CDN EF-7 Observatory verified live in Chrome (0 console/page errors), 1,000 untruncated receipts, complete SBOM, key_sha256=e36796b8ee7a9fcf"
     }
   },
-  "predecessor_chain_digest_sha256": "6982665b6d2c66cc58d3ded76881c91e9c2a0f39e582497cf259b024ac1ef717",
+  "predecessor_chain_digest_sha256": "61e3b5c867d8bdc21132dc651253a8b6bf3b8c04d3e21f3d7621ce4394df5fe3",
   "observatory_ef7": {
     "rel_path": "docs/showcase/ULTRAINSTINCT_OMEGA_OBSERVATORY.html",
     "external_cdn_refs": 0,

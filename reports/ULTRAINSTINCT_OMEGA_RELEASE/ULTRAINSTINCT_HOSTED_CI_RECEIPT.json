@@ -1,0 +1,36 @@
+{
+  "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-G10-HOSTED-CI-RECEIPT",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "workflow": ".github/workflows/ultrainstinct-omega-ci.yml",
+  "run_id": 47511545838,
+  "head_sha": "9d87beb7b7808e29ed61f657ef9dbfd95cf98a9c",
+  "conclusion": "success",
+  "scope": "CPU_PORTABLE_AND_MERKLE_VERIFICATION_DISTINCT_FROM_RTX5070_GPU",
+  "jobs": [
+    {
+      "name": "ULTRAINSTINCT OMEGA CPU CI -O -B (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ULTRAINSTINCT OMEGA CPU CI -O -B (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ULTRAINSTINCT OMEGA CPU CI -O -B (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ULTRAINSTINCT OMEGA CPU CI -O -B (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Aggregate ULTRAINSTINCT OMEGA 4-OS CI Evidence",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

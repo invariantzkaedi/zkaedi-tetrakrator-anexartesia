@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-05T10:49:36Z",
+  "generated_at": "2026-12-05T10:53:21Z",
   "stage0_freeze_sha256": "86fe60fd7c6a3b976edd29cd949e36d09dc22220759bb5f4e7996a240f610303",
   "predecessors": {
     "apodosis_v11_0_0": {
@@ -39,5 +39,5 @@
       "sig_sha256": "9e0ecfc817bc7ab62cface074d844bb499e4e18d53dd5b58ae79b2ffbe60592a"
     }
   },
-  "chain_digest_sha256": "6982665b6d2c66cc58d3ded76881c91e9c2a0f39e582497cf259b024ac1ef717"
+  "chain_digest_sha256": "61e3b5c867d8bdc21132dc651253a8b6bf3b8c04d3e21f3d7621ce4394df5fe3"
 }
