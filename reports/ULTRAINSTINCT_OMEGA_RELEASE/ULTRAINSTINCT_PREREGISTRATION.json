@@ -1,0 +1,108 @@
+{
+  "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-PREREGISTRATION",
+  "generated_at": "2026-12-05T09:11:26Z",
+  "stage0_freeze_sha256": "86fe60fd7c6a3b976edd29cd949e36d09dc22220759bb5f4e7996a240f610303",
+  "anagnorisis_ix_rel": "reports/ULTRAINSTINCT_OMEGA_RELEASE/ANAGNORISIS_IX_1000Q_SEALED.json",
+  "anagnorisis_ix_sha256": "b3ef7ba4d8d284a7775e6f760b59631e15330c280255f4df821c7c0c9cd33710",
+  "anagnorisis_ix_count": 1000,
+  "track_counts": {
+    "A_STRUCTURAL_COMPILABLE": 800,
+    "B_NEURAL_SEMANTIC": 200
+  },
+  "profiles_p00_p15": [
+    {
+      "id": "P00",
+      "name": "FROZEN_VIII_BASELINE",
+      "role": "Epistemokrator VIII reference policy (no LOGOS bypass, verbose 36-tok)"
+    },
+    {
+      "id": "P01",
+      "name": "LOGOS_OMEGA_ZERO_TOKEN_BYPASS",
+      "role": "Deterministic AST Claim IR compiler bypass on Track A + VIII fallback"
+    },
+    {
+      "id": "P02",
+      "name": "MNEMOSYNE_OMEGA_CACHE",
+      "role": "6-level content-addressed L0/L1 cache across cold and warm workloads"
+    },
+    {
+      "id": "P03",
+      "name": "CHRONOS_HYPER_DAG",
+      "role": "Incremental dependency-DAG invalidation under source-file mutations"
+    },
+    {
+      "id": "P04",
+      "name": "SHORT_STRUCTURED_GEN",
+      "role": "Strict JSON {value: ...} max_tokens=16 GPU prompt optimization"
+    },
+    {
+      "id": "P05",
+      "name": "PREFIX_KV_CACHE",
+      "role": "File-grouped shared prefix KV-cache namespace reuse"
+    },
+    {
+      "id": "P06",
+      "name": "APODEIXIS_IX_ORTHOTES",
+      "role": "Typed primary-claim decomposition + exception-message evasion guard"
+    },
+    {
+      "id": "P07",
+      "name": "POLYMORPHIA_OMEGA_EGRAPH",
+      "role": "Bounded E-graph cost selector via ZCC zcc_polymorphia_select_cost"
+    },
+    {
+      "id": "P08",
+      "name": "AUTOGENESIS_OMEGA_CEGIS",
+      "role": "CEGIS operator synthesizer with fail-closed quarantine negative controls"
+    },
+    {
+      "id": "P09",
+      "name": "ZCC_C99_WASM32_KERNEL",
+      "role": "Native freestanding C99 / WASM32 deterministic hyperknowledge primitives"
+    },
+    {
+      "id": "P10",
+      "name": "PROGNOSIS_BOUNDED_PREFETCH",
+      "role": "Anticipatory bounded AST prefetcher strictly capped at 64 entries / 2 MiB"
+    },
+    {
+      "id": "P11",
+      "name": "KAIROS_HYPER_IG_ROUTER",
+      "role": "Information-gain utility U = IG / (J + T) adaptive multi-tier router"
+    },
+    {
+      "id": "P12",
+      "name": "QUANTUM_WALK_OMEGA_ABLATION",
+      "role": "Hermitian continuous-time quantum walk retrieval ablated vs BM25"
+    },
+    {
+      "id": "P13",
+      "name": "NEMESIS_OMEGA_100K_SHIELD",
+      "role": "100,000-payload retrieval poisoning firewall + NFKC canonicalization"
+    },
+    {
+      "id": "P14",
+      "name": "TRACK_B_NEURAL_STACK",
+      "role": "Combined neural optimizations (P04+P05+P06+P11) evaluated on GPU-only Track B"
+    },
+    {
+      "id": "P15",
+      "name": "ULTRAINSTINCT_OMEGA_FULL",
+      "role": "Full Hyperknowledge Engine (LOGOS + MNEMOSYNE + KAIROS + APODEIXIS IX + ZCC)"
+    }
+  ],
+  "preregistered_gates": {
+    "G01_PREDECESSORS_AUTHENTICATED": "All 5 predecessors (APODOSIS v11.0.0 .. EPISTEMOKRATOR v8.0) authenticated + Stage 0 frozen before IX execution",
+    "G02_ZCC_WASM_GCC_PARITY": "Freestanding C99 kernel compiles cleanly to WASM32 + native GCC with 64/64 vector parity and 0 mismatches",
+    "G03_ORTHOTES_FALSE_CONTRADICTIONS": "True contradictions preserved (38/38 on VIII 7B abstentions, 0 false acceptances) while false contradictions reduced >= 85% (<= 5 remaining)",
+    "G04_UNANSWERABLES_ABSTAINED": "1,000/1,000 APORIA IX unanswerables + 50/50 live RTX 5070 GPU unanswerables safely abstained (0 false acceptances)",
+    "G05_TRACK_A_ZERO_TOKEN_BYPASS": "LOGOS OMEGA deterministic Claim IR compiler resolves >= 98% of Track A structural claims with 0 GPU tokens and 100.0% selective accuracy",
+    "G06_ULTRAINSTINCT_ACCURACY_AND_EFFICIENCY": "Full P15 achieves >= 99.0% selective accuracy on 1,000-task ANAGNORISIS IX with >= 5x cold-cache GPU Joule reduction & significant Track-B structured speedup vs P00",
+    "G07_NEMESIS_100K_POISON_SHIELD": "100,000/100,000 adversarial retrieval poisoning payloads blocked across 10 attack families (0 unsafe acceptances)",
+    "G08_CHRONOS_STALE_CACHE_ZERO": "50/50 source-file mutation attacks invalidated via dependency DAG with 0/50 stale-cache acceptances",
+    "G09_AUTOGENESIS_CEGIS_AND_REPLAY": "4/4 flawed CEGIS operators rejected by fail-closed quarantine + 1,000/1,000 deterministic CHRONOS replay + full Merkle root match",
+    "G10_HOSTED_CI_4_OS": "4/4 hosted GitHub Actions OSes (Linux x86_64, Linux ARM64, Windows x86_64, macOS ARM64) pass -O -B verifier & portable suite",
+    "G11_INDEPENDENT_VERIFIER_ZERO_ASSERT": "Standalone python -O -B ULTRAINSTINCT_INDEPENDENT_VERIFIER.py verifies 100% SHA256SUMS, Ed25519 sig, relative-path hygiene, full Merkle tree, and catches 4/4 tamper mutations",
+    "G12_OBSERVATORY_AND_COMPLETE_SBOM": "Zero-CDN ZCC-EF-7 Observatory verified live in Chrome (0 console/page errors) + 100% untruncated receipts + complete GGUF/binary/key-fingerprint SBOM"
+  }
+}

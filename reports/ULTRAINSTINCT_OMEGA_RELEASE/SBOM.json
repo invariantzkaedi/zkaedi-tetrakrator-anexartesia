@@ -1,0 +1,43 @@
+{
+  "spdx_version": "SPDX-2.3-MINIMAL",
+  "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-SBOM",
+  "generated_at": "2026-12-05T10:49:36Z",
+  "python_version": "3.15.2",
+  "external_python_dependencies": [],
+  "external_cdn_dependencies": [],
+  "pinned_release_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "pinned_release_key_id": "d2157ee73ce960ea",
+  "model_and_runtime_artifacts": {
+    "small_model_name": "zkaedi-prime-dpo-q4_k_m.gguf",
+    "small_model_sha256": "f7cc9b0b2acbe1902e4e72fdaddef4f3dfd58d2acd875bcaff32798431a465a8",
+    "small_adapter_rel": "build/zkaedi_core_agent.zcc_lora",
+    "small_adapter_sha256": "f2e88eba5a9ab41aca28a9fdf20f1ab67a9939341a1ba7d32fbe222ca98ac557",
+    "large_model_name": "zcc-mini-v7-q4_k_m.gguf",
+    "large_model_sha256": "48d266466f3d2957416bf70c102e0c581413db79fe61f55de2a3a692d893fceb",
+    "studio_binary_name": "zcc_gpu_lora_studio_linux",
+    "studio_binary_sha256": "1cc56dd948680b3ced0c6e978b21946021aab2b8e1b5bb4ceaf1c961ab0ceaad"
+  },
+  "zcc_kernel_c_rel": "src/hyperknowledge/zcc_ultrainstinct_kernel.c",
+  "zcc_kernel_c_sha256": "a6f18ffd8edcb927fed5802a7853b23f861e721c09549fe2bd4db56b7108e869",
+  "zcc_kernel_wasm_rel": "reports/ULTRAINSTINCT_OMEGA_RELEASE/zcc_ultrainstinct_kernel.wasm",
+  "zcc_kernel_wasm_sha256": "e5f417eb570ba5989dd51f72554a9ddb9d93f8d42f4a6ebdf9fa7a855415b6ea",
+  "anagnorisis_ix_count": 1000,
+  "anagnorisis_ix_sha256": "b3ef7ba4d8d284a7775e6f760b59631e15330c280255f4df821c7c0c9cd33710",
+  "receipt_merkle_root": "5143a420103a96f57f8b74dca82222211e063f313a9b772d157ca5b4b79915cb",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/ULTRAINSTINCT_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  },
+  "core_modules": [
+    "src/hyperknowledge/zcc_ultrainstinct_kernel.c",
+    "tools/zkaedi_ultrainstinct_zcc_bridge.py",
+    "tools/zkaedi_ultrainstinct_stage0.py",
+    "tools/zkaedi_ultrainstinct_engine.py",
+    "tools/zkaedi_ultrainstinct_championship.py",
+    "tools/zkaedi_ultrainstinct_observatory.py",
+    "tools/zkaedi_ultrainstinct_seal.py",
+    "tools/ULTRAINSTINCT_INDEPENDENT_VERIFIER.py"
+  ]
+}

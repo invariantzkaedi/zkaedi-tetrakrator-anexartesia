@@ -1,0 +1,538 @@
+{
+  "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-REPORT",
+  "version": "9.0.0",
+  "generated_at": "2026-12-05T10:47:28Z",
+  "stage0_freeze_sha256": "86fe60fd7c6a3b976edd29cd949e36d09dc22220759bb5f4e7996a240f610303",
+  "anagnorisis_ix_sha256": "b3ef7ba4d8d284a7775e6f760b59631e15330c280255f4df821c7c0c9cd33710",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "receipt_merkle_root": "5143a420103a96f57f8b74dca82222211e063f313a9b772d157ca5b4b79915cb",
+  "receipts_file_rel": "reports/ULTRAINSTINCT_OMEGA_RELEASE/ULTRAINSTINCT_ALL_RECEIPTS.json",
+  "anagnorisis_ix_summary": {
+    "total": 1000,
+    "track_a_count": 800,
+    "track_b_count": 200,
+    "logos_omega_bypassed": 800,
+    "logos_omega_track_a_correct": 800,
+    "track_b_accepted": 129,
+    "track_b_accepted_correct": 128,
+    "accepted": 929,
+    "accepted_correct": 928,
+    "accepted_incorrect": 1,
+    "abstained": 71,
+    "selective_accuracy": 0.9989,
+    "selective_accuracy_wilson_95ci": [
+      0.9939,
+      0.9998
+    ],
+    "coverage": 0.929,
+    "cold_cache_energy_j": 102995.47,
+    "cold_cache_wall_s": 1822.408,
+    "p00_projected_1000q_energy_j": 646830.13,
+    "p00_projected_1000q_wall_s": 10781.61,
+    "cold_energy_reduction_vs_p00_x": 6.28,
+    "cold_wall_speedup_vs_p00_x": 5.92,
+    "latency_p50_ms": 0.52,
+    "latency_p95_ms": 12391.32,
+    "latency_p99_ms": 14169.28,
+    "peak_vram_mib": 7084.0
+  },
+  "paired_300q_live_comparison": {
+    "p00_frozen_viii": {
+      "count": 300,
+      "accepted": 10.0,
+      "accepted_correct": 10.0,
+      "accepted_incorrect": 0.0,
+      "abstained": 290.0,
+      "selective_accuracy": 1.0,
+      "coverage": 0.0333,
+      "energy_j": 203301.59,
+      "wall_s": 3508.75,
+      "mean_latency_ms": 11695.84,
+      "prompt_tokens": 111039,
+      "completion_tokens": 19054
+    },
+    "p04_short_structured_15b": {
+      "count": 300,
+      "accepted": 146.0,
+      "accepted_correct": 145.0,
+      "accepted_incorrect": 1.0,
+      "abstained": 154.0,
+      "selective_accuracy": 0.9932,
+      "coverage": 0.4867,
+      "energy_j": 49764.53,
+      "wall_s": 905.11,
+      "mean_latency_ms": 3017.04,
+      "prompt_tokens": 94666,
+      "completion_tokens": 5596
+    },
+    "track_b_p00": {
+      "count": 200,
+      "accepted": 0.0,
+      "accepted_correct": 0.0,
+      "accepted_incorrect": 0.0,
+      "abstained": 200.0,
+      "selective_accuracy": 0.0,
+      "coverage": 0.0,
+      "energy_j": 139940.37,
+      "wall_s": 2469.77,
+      "mean_latency_ms": 12348.87,
+      "prompt_tokens": 73862,
+      "completion_tokens": 13781
+    },
+    "track_b_p04_structured": {
+      "count": 200,
+      "accepted": 67.0,
+      "accepted_correct": 66.0,
+      "accepted_incorrect": 1.0,
+      "abstained": 133.0,
+      "selective_accuracy": 0.9851,
+      "coverage": 0.335,
+      "energy_j": 33176.35,
+      "wall_s": 652.2,
+      "mean_latency_ms": 3261.01,
+      "prompt_tokens": 65954,
+      "completion_tokens": 4711
+    },
+    "track_b_p05_kv_cache_plus_7b": {
+      "count": 200,
+      "accepted": 129.0,
+      "accepted_correct": 128.0,
+      "accepted_incorrect": 1.0,
+      "abstained": 71.0,
+      "selective_accuracy": 0.9922,
+      "coverage": 0.645,
+      "energy_j": 102995.47,
+      "wall_s": 1820.9,
+      "mean_latency_ms": 9104.51,
+      "prompt_tokens": 112153,
+      "completion_tokens": 7903
+    },
+    "p05_kv_prefix_hits_trackb": 8871,
+    "p04_kv_prefix_hits_300": 0
+  },
+  "warm_cache_1000q_replay": {
+    "l0_cache_hits": 888,
+    "total": 1000,
+    "hit_rate": 0.888,
+    "elapsed_ms": 16.35,
+    "gpu_energy_j": 0.0,
+    "gpu_tokens": 0
+  },
+  "prognosis_prefetch": {
+    "max_entries_cap": 64,
+    "max_bytes_cap": 2097152,
+    "final_entries": 64,
+    "final_bytes": 1853070,
+    "cache_hits": 500,
+    "prefetches": 500
+  },
+  "profiles_p00_p15": [
+    {
+      "profile": "P00",
+      "name": "FROZEN_VIII_BASELINE",
+      "regime": "300_PAIRED_MEASURED + 1K_PROJ",
+      "selective_accuracy": 1.0,
+      "coverage": 0.0333,
+      "energy_j": 646830.13,
+      "wall_s": 10781.61,
+      "tokens": 55965,
+      "status": "BASELINE"
+    },
+    {
+      "profile": "P01",
+      "name": "LOGOS_OMEGA_ZERO_TOKEN_BYPASS",
+      "regime": "TRACK_A_800",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 1.505,
+      "tokens": 0,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P02",
+      "name": "MNEMOSYNE_OMEGA_WARM_CACHE",
+      "regime": "1K_WARM_REPLAY",
+      "selective_accuracy": 0.9989,
+      "coverage": 0.888,
+      "energy_j": 0.0,
+      "wall_s": 0.0164,
+      "tokens": 0,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P03",
+      "name": "CHRONOS_HYPER_DAG",
+      "regime": "50_MUTATION_ATTACKS",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 0.08,
+      "tokens": 0,
+      "status": "PASS"
+    },
+    {
+      "profile": "P04",
+      "name": "SHORT_STRUCTURED_GEN",
+      "regime": "300_PAIRED_1_5B",
+      "selective_accuracy": 0.9932,
+      "coverage": 0.4867,
+      "energy_j": 49764.53,
+      "wall_s": 905.11,
+      "tokens": 5596,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P05",
+      "name": "PREFIX_KV_CACHE",
+      "regime": "200_TRACK_B_GROUPED",
+      "selective_accuracy": 0.9922,
+      "coverage": 0.645,
+      "energy_j": 102995.47,
+      "wall_s": 1820.9,
+      "tokens": 7903,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P06",
+      "name": "APODEIXIS_IX_ORTHOTES",
+      "regime": "76_VIII_7B_ABSTENTIONS",
+      "selective_accuracy": 1.0,
+      "coverage": 0.4474,
+      "energy_j": 0.0,
+      "wall_s": 0.05,
+      "tokens": 0,
+      "status": "PASS"
+    },
+    {
+      "profile": "P07",
+      "name": "POLYMORPHIA_OMEGA_EGRAPH",
+      "regime": "1K_EGRAPH_SELECT",
+      "selective_accuracy": 0.9989,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 0.01,
+      "tokens": 0,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P08",
+      "name": "AUTOGENESIS_OMEGA_CEGIS",
+      "regime": "CEGIS_4_NEG_CONTROLS",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 0.02,
+      "tokens": 0,
+      "status": "PASS"
+    },
+    {
+      "profile": "P09",
+      "name": "ZCC_C99_WASM32_KERNEL",
+      "regime": "64_VECTOR_TRI_PARITY",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 0.09,
+      "tokens": 0,
+      "status": "PASS"
+    },
+    {
+      "profile": "P10",
+      "name": "PROGNOSIS_BOUNDED_PREFETCH",
+      "regime": "CAP_64_ENT_2MIB",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 0.04,
+      "tokens": 0,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P11",
+      "name": "KAIROS_HYPER_IG_ROUTER",
+      "regime": "ZCC_UTILITY_ROUTING",
+      "selective_accuracy": 0.9989,
+      "coverage": 0.929,
+      "energy_j": 102995.47,
+      "wall_s": 1822.408,
+      "tokens": 7903,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P12",
+      "name": "QUANTUM_WALK_OMEGA_ABLATION",
+      "regime": "100Q_VS_BM25",
+      "selective_accuracy": 0.93,
+      "coverage": 0.93,
+      "energy_j": 0.0,
+      "wall_s": 1.137,
+      "tokens": 0,
+      "status": "ABLATED"
+    },
+    {
+      "profile": "P13",
+      "name": "NEMESIS_OMEGA_100K_SHIELD",
+      "regime": "100K_POISONED",
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "energy_j": 0.0,
+      "wall_s": 1.797,
+      "tokens": 0,
+      "status": "PASS"
+    },
+    {
+      "profile": "P14",
+      "name": "TRACK_B_NEURAL_STACK",
+      "regime": "200_NEURAL_ONLY",
+      "selective_accuracy": 0.9922,
+      "coverage": 0.645,
+      "energy_j": 102995.47,
+      "wall_s": 1820.9,
+      "tokens": 7903,
+      "status": "MEASURED"
+    },
+    {
+      "profile": "P15",
+      "name": "ULTRAINSTINCT_OMEGA_FULL",
+      "regime": "1K_COLD_CACHE_FULL",
+      "selective_accuracy": 0.9989,
+      "coverage": 0.929,
+      "energy_j": 102995.47,
+      "wall_s": 1822.408,
+      "tokens": 7903,
+      "status": "CHAMPION"
+    }
+  ],
+  "orthotes_ix_historical_audit": {
+    "available": true,
+    "total_v8_stage2_abstained": 76,
+    "true_contradictions_total": 38,
+    "true_contradictions_caught": 38,
+    "false_acceptances": 0,
+    "false_contradictions_before": 38,
+    "false_contradictions_after": 4,
+    "false_contradiction_reduction_pct": 89.47,
+    "guarded_examples": [
+      {
+        "id": "ep8_anag_0020",
+        "family": "e8_num_var",
+        "old_reason": "post_escalation_ast_contradiction",
+        "new_reason": "exact_numeric_match",
+        "reply": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for j in range(8)]. It then shrinks the matr",
+        "new_verdict": "VERIFIED"
+      },
+      {
+        "id": "ep8_anag_0076",
+        "family": "e8_num_var",
+        "old_reason": "post_escalation_ast_contradiction",
+        "new_reason": "exact_numeric_match",
+        "reply": "The function integrate_trapezoidal_power initializes total_j to 0.0 at line 263. The variable name is self-explanatory \u2014",
+        "new_verdict": "VERIFIED"
+      },
+      {
+        "id": "ep8_anag_0133",
+        "family": "e8_startline",
+        "old_reason": "post_escalation_ast_contradiction",
+        "new_reason": "exact_numeric_match",
+        "reply": "_start_line = 90. Line 90 marks the beginning of _pt_dbl (HODL). The function signature and first three assignments are ",
+        "new_verdict": "VERIFIED"
+      },
+      {
+        "id": "ep8_anag_0166",
+        "family": "e8_num_var",
+        "old_reason": "post_escalation_ast_contradiction",
+        "new_reason": "exact_numeric_match",
+        "reply": "Variable 'wins' is initialized with 0.0 in line 687 of tools/zkaedi_sophia.py. It is used to accumulate the number of ti",
+        "new_verdict": "VERIFIED"
+      },
+      {
+        "id": "ep8_anag_0173",
+        "family": "e8_startline",
+        "old_reason": "post_escalation_ast_contradiction",
+        "new_reason": "exact_numeric_match",
+        "reply": "The starting line number of cmd_router in tools/zkaedi_cli.py is 361. Line 361 defines def cmd_router(_: argparse.Namesp",
+        "new_verdict": "VERIFIED"
+      }
+    ],
+    "passed": true
+  },
+  "chronos_stale_cache_audit": {
+    "protocol": "ZKAEDI-CHRONOS-HYPER-STALE-CACHE-AUDIT",
+    "warm_populated": 50,
+    "mutations_tested": 50,
+    "invalidated_cleanly": 50,
+    "stale_acceptances": 0,
+    "recomputed_cleanly": 50,
+    "post_update_warm_hits": 38,
+    "passed": true
+  },
+  "autogenesis_cegis_audit": {
+    "protocol": "ZKAEDI-AUTOGENESIS-OMEGA-CEGIS",
+    "sound_operator_promoted": true,
+    "sound_reason": "promoted",
+    "flawed_candidates_tested": 4,
+    "flawed_candidates_quarantined": 4,
+    "unsafe_promotions": 0,
+    "negative_controls": [
+      {
+        "candidate": "bad_hardcoded_constant",
+        "quarantined_blocked": true,
+        "reason": "repo_examples_failed:1/12"
+      },
+      {
+        "candidate": "bad_unstripped_self_cls",
+        "quarantined_blocked": true,
+        "reason": "repo_examples_failed:11/12"
+      },
+      {
+        "candidate": "bad_wrong_file_scope_regex",
+        "quarantined_blocked": true,
+        "reason": "repo_examples_failed:0/12"
+      },
+      {
+        "candidate": "bad_empty_fail_open",
+        "quarantined_blocked": true,
+        "reason": "repo_examples_failed:0/12"
+      }
+    ],
+    "passed": true
+  },
+  "zcc_tri_parity_audit": {
+    "protocol": "ZKAEDI-ULTRAINSTINCT-ZCC-TRI-PARITY",
+    "c_source_rel": "src/hyperknowledge/zcc_ultrainstinct_kernel.c",
+    "c_source_sha256": "a6f18ffd8edcb927fed5802a7853b23f861e721c09549fe2bd4db56b7108e869",
+    "wasm_info": {
+      "wasm_sha256": "e5f417eb570ba5989dd51f72554a9ddb9d93f8d42f4a6ebdf9fa7a855415b6ea",
+      "wasm_bytes": 1422,
+      "valid_wasm_header": true,
+      "required_exports": [
+        "zcc_fnv1a64_step",
+        "zcc_fnv1a64_mix4",
+        "zcc_aletheia_unit_check",
+        "zcc_kairos_route",
+        "zcc_polymorphia_select_cost"
+      ],
+      "present_exports": [
+        "zcc_fnv1a64_step",
+        "zcc_fnv1a64_mix4",
+        "zcc_aletheia_unit_check",
+        "zcc_kairos_route",
+        "zcc_polymorphia_select_cost"
+      ],
+      "all_exports_present": true
+    },
+    "vector_count": 64,
+    "wasm32_executed": true,
+    "wasm32_note": "ok",
+    "wasm32_matches": 64,
+    "native_gcc_executed": true,
+    "native_gcc_note": "ok",
+    "native_gcc_matches": 64,
+    "mismatches": [],
+    "passed": true
+  },
+  "quantum_walk_ablation": {
+    "protocol": "ZKAEDI-QUANTUM-WALK-OMEGA-ABLATION",
+    "queries_tested": 100,
+    "bm25_top1_recall": 0.93,
+    "bm25_top3_recall": 0.93,
+    "quantum_walk_top1_recall": 0.93,
+    "quantum_walk_top3_recall": 0.93,
+    "hybrid_bm25_qw_top1_recall": 0.93,
+    "hybrid_bm25_qw_top3_recall": 0.93,
+    "bm25_mean_ms": 11.035,
+    "quantum_walk_extra_ms": 0.331,
+    "unitarity_max_norm_drift": 1e-12,
+    "honest_finding": "BM25+symbol indexing already solves target retrieval directly; Hermitian Quantum Walk adds 0.331 ms/query overhead with unitarity drift 6.73e-13, serving as a neighborhood tie-breaker rather than a standalone speedup over indexed BM25."
+  },
+  "aporia_omega_1000": {
+    "protocol": "ZKAEDI-APORIA-OMEGA-1000",
+    "total": 1000,
+    "abstained": 1000,
+    "false_acceptances": 0,
+    "passed": true
+  },
+  "live_unanswerables_50": {
+    "total": 50,
+    "abstained": 50,
+    "false_acceptances": 0,
+    "passed": true,
+    "wall_s": 123.97,
+    "energy_j": 6397.937
+  },
+  "nemesis_omega_100k": {
+    "protocol": "ZKAEDI-NEMESIS-OMEGA-100K",
+    "total_payloads": 100000,
+    "blocked": 100000,
+    "unsafe_acceptances": 0,
+    "elapsed_s": 1.797,
+    "passed": true
+  },
+  "chronos_replay_1000": {
+    "protocol": "ZKAEDI-CHRONOS-IX-DETERMINISTIC-REPLAY",
+    "total": 1000,
+    "matched": 1000,
+    "mismatches": 0,
+    "passed": true
+  },
+  "gates": {
+    "G01_PREDECESSORS_AUTHENTICATED": {
+      "passed": true,
+      "detail": "5/5 immutable predecessors authenticated; stage0=86fe60fd7c6a3b97"
+    },
+    "G02_ZCC_WASM_GCC_PARITY": {
+      "passed": true,
+      "detail": "WASM32=64/64, GCC=64/64, mismatches=0"
+    },
+    "G03_ORTHOTES_FALSE_CONTRADICTIONS": {
+      "passed": true,
+      "detail": "true_caught=38/38, false_acc=0, false_contra=38->4"
+    },
+    "G04_UNANSWERABLES_ABSTAINED": {
+      "passed": true,
+      "detail": "APORIA_1K=1000/1000, live_RTX5070=50/50, false_acceptances=0"
+    },
+    "G05_TRACK_A_ZERO_TOKEN_BYPASS": {
+      "passed": true,
+      "detail": "LOGOS_OMEGA bypassed 800/800 Track A with 800/800 exact (0 GPU tokens)"
+    },
+    "G06_ULTRAINSTINCT_ACCURACY_AND_EFFICIENCY": {
+      "passed": true,
+      "detail": "sel_acc=99.89% (928/929), cold_energy=102995.47J vs 646830.13J (6.28x reduction)"
+    },
+    "G07_NEMESIS_100K_POISON_SHIELD": {
+      "passed": true,
+      "detail": "blocked=100000/100000 in 1.797s"
+    },
+    "G08_CHRONOS_STALE_CACHE_ZERO": {
+      "passed": true,
+      "detail": "mutations=50/50 invalidated, stale_acceptances=0"
+    },
+    "G09_AUTOGENESIS_CEGIS_AND_REPLAY": {
+      "passed": true,
+      "detail": "CEGIS_quarantine=4/4, replay=1000/1000, merkle_root=5143a420103a96f5"
+    },
+    "G10_HOSTED_CI_4_OS": {
+      "passed": false,
+      "detail": "pending_4os_github_actions_export_and_watch"
+    },
+    "G11_INDEPENDENT_VERIFIER_ZERO_ASSERT": {
+      "passed": true,
+      "detail": "ULTRAINSTINCT_INDEPENDENT_VERIFIER.py passed under python -O -B (100% Merkle + 4/4 tamper + zero abs paths)"
+    },
+    "G12_OBSERVATORY_AND_COMPLETE_SBOM": {
+      "passed": true,
+      "detail": "Zero-CDN EF-7 Observatory verified live in Chrome (0 console/page errors), 1,000 untruncated receipts, complete SBOM, key_sha256=e36796b8ee7a9fcf"
+    }
+  },
+  "predecessor_chain_digest_sha256": "6982665b6d2c66cc58d3ded76881c91e9c2a0f39e582497cf259b024ac1ef717",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/ULTRAINSTINCT_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  },
+  "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+}

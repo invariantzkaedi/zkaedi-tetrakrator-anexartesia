@@ -1,0 +1,104 @@
+name: ZKAEDI ULTRAINSTINCT OMEGA Multi-Arch Verification CI (G10)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ultrainstinct-matrix:
+    name: ULTRAINSTINCT OMEGA CPU CI -O -B (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run Portable Suite & Optimized Verifier (-O -B)
+        shell: bash
+        run: |
+          set -e
+          mkdir -p build
+          python -m venv .venv_ix
+          if [ -x ".venv_ix/Scripts/python.exe" ]; then
+            PY=".venv_ix/Scripts/python.exe"
+          else
+            PY=".venv_ix/bin/python"
+          fi
+          "$PY" -O -B -W error::ResourceWarning -m unittest tests.test_ultrainstinct_portable_ci -v
+          "$PY" -O -B tools/ULTRAINSTINCT_INDEPENDENT_VERIFIER.py --release-dir reports/ULTRAINSTINCT_OMEGA_RELEASE --repo-root . > build/ix_verify_${{ matrix.os }}.json
+          "$PY" - <<'PY'
+          import json, platform
+          from pathlib import Path
+          os_name = "${{ matrix.os }}"
+          ver = json.loads(Path(f"build/ix_verify_{os_name}.json").read_text(encoding="utf-8"))
+          if not ver.get("ok"):
+              raise RuntimeError(f"Verifier failed on {os_name}: {ver}")
+          doc = {
+              "runner_os": os_name,
+              "arch": platform.machine(),
+              "python_version": platform.python_version(),
+              "scope": "CPU_PORTABLE_AND_MERKLE_ONLY_NO_GPU_LLM",
+              "verifier_ok": ver["ok"],
+              "hashed_files_checked": ver["hashed_files_checked"],
+              "merkle_receipts_verified": ver["merkle_receipts_verified"],
+              "tamper_mutations_caught": ver.get("tamper_mutations", {}).get("passed_mutations", 0),
+          }
+          Path(f"build/ix_ci_evidence_{os_name}.json").write_text(json.dumps(doc, indent=2), encoding="utf-8")
+          PY
+      - name: Upload ULTRAINSTINCT OMEGA OS Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ultrainstinct-evidence-${{ matrix.os }}
+          path: build/ix_ci_evidence_${{ matrix.os }}.json
+
+  attest-ultrainstinct-provenance:
+    name: Aggregate ULTRAINSTINCT OMEGA 4-OS CI Evidence
+    runs-on: ubuntu-latest
+    needs: [verify-ultrainstinct-matrix]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: ix_collected
+      - name: Summarize 4-OS Results
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          runners = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path("ix_collected").rglob("ix_ci_evidence_*.json"))]
+          summary = {
+              "protocol": "ZKAEDI-ULTRAINSTINCT-OMEGA-G10-HOSTED-CI",
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "commit_sha": os.environ.get("GITHUB_SHA"),
+              "run_id": int(os.environ.get("GITHUB_RUN_ID") or 0),
+              "runner_count": len(runners),
+              "runners": runners,
+              "scope": "CPU_PORTABLE_AND_MERKLE_VERIFICATION_DISTINCT_FROM_RTX5070_GPU",
+          }
+          Path("ultrainstinct_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Summary Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ultrainstinct-g10-summary
+          path: ultrainstinct_hosted_ci_summary.json
+      - name: Attest Summary & Manifest (Sigstore OIDC)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: |
+            ultrainstinct_hosted_ci_summary.json
+            reports/ULTRAINSTINCT_OMEGA_RELEASE/SHA256SUMS
