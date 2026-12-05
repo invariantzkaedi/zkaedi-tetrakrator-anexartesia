@@ -1,0 +1,121 @@
+{
+  "protocol": "ZKAEDI-PHILOPONOS-V7-2-BOUNDARY-AUDIT",
+  "generated_at": "2026-12-05T06:40:11Z",
+  "passed_cases": 14,
+  "total_cases": 14,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "chunk_0.4999",
+      "abstained": true,
+      "reason": "unparsed_insufficient_target_chunk_hit",
+      "expected_abstained": true,
+      "expected_reason": "unparsed_insufficient_target_chunk_hit",
+      "passed": true
+    },
+    {
+      "case": "chunk_0.5000",
+      "abstained": false,
+      "reason": "accepted",
+      "expected_abstained": false,
+      "expected_reason": "accepted",
+      "passed": true
+    },
+    {
+      "case": "chunk_0.5001",
+      "abstained": false,
+      "reason": "accepted",
+      "expected_abstained": false,
+      "expected_reason": "accepted",
+      "passed": true
+    },
+    {
+      "case": "chunk_nan",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_pos_inf",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_neg_inf",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_none",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_str_nan",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_bool_true",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_neg_0.01",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "chunk_pos_1.01",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "grounded_nan",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "non_evasive_inf",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    },
+    {
+      "case": "missing_keys_empty_dict",
+      "abstained": true,
+      "reason": "malformed_signal_value",
+      "expected_abstained": true,
+      "expected_reason": "malformed_signal_value",
+      "passed": true
+    }
+  ]
+}

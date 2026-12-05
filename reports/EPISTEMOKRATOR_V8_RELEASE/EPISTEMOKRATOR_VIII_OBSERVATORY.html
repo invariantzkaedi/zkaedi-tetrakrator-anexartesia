@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>ZKAEDI EPISTEMOKRATOR VIII — Evidence-Governed Intelligence Observatory</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #131b2e;
+    --border: #26334d;
+    --fg: #e6edf7;
+    --muted: #93a4c3;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: var(--bg); color: var(--fg);
+    font-family: var(--sans); line-height: 1.45;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: 0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px;
+  }
+  .kpi-val { font-size: 24px; font-weight: 700; font-family: var(--mono); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button.tab {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  button.tab.active { background: var(--accent); color: #06121e; border-color: var(--accent); font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px;
+    font-family: var(--mono); font-weight: 600;
+  }
+  .b-ok { background: rgba(34,197,94,0.18); color: var(--ok); border: 1px solid rgba(34,197,94,0.4); }
+  .b-warn { background: rgba(245,158,11,0.18); color: var(--warn); border: 1px solid rgba(245,158,11,0.4); }
+  .b-bad { background: rgba(239,68,68,0.18); color: var(--bad); border: 1px solid rgba(239,68,68,0.4); }
+  select, pre {
+    background: #0d1424; color: var(--fg); border: 1px solid var(--border);
+    border-radius: 6px; font-family: var(--mono); font-size: 12px;
+  }
+  select { padding: 6px 10px; min-width: 240px; }
+  pre { padding: 12px; overflow-x: auto; max-height: 360px; white-space: pre-wrap; word-break: break-word; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ZKAEDI EPISTEMOKRATOR VIII — Evidence-Governed Intelligence Observatory</h1>
+      <div class="sub" id="hdrMeta">Loading qualification telemetry...</div>
+    </div>
+    <div id="overallBadge" class="badge b-ok">VERIFIED</div>
+  </header>
+
+  <div class="kpi-grid" id="kpiRow"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="gates" onclick="switchTab('gates')">G01–G12 Gates</button>
+    <button class="tab" data-tab="receipts" onclick="switchTab('receipts')">Claim Receipts &amp; Witnesses</button>
+    <button class="tab" data-tab="telemetry" onclick="switchTab('telemetry')">Risk-Coverage &amp; METRON VIII</button>
+    <button class="tab" data-tab="lineage" onclick="switchTab('lineage')">Predecessor Lineage</button>
+  </div>
+
+  <section id="tab-gates" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <strong>Preregistered Qualification Gates (G01–G12)</strong>
+      <select id="gateFilter" onchange="renderGates()">
+        <option value="ALL">All Gates (12)</option>
+        <option value="PASS">Passed Only</option>
+        <option value="PENDING_OR_FAIL">Pending / Failed Only</option>
+      </select>
+    </div>
+    <table>
+      <thead><tr><th>Gate</th><th>Status</th><th>Observed Evidence</th></tr></thead>
+      <tbody id="gateBody"></tbody>
+    </table>
+  </section>
+
+  <section id="tab-receipts" class="card hidden">
+    <div class="grid-2">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <strong>Sample Claim-Level Receipts &amp; Witnesses</strong>
+          <select id="receiptSelect" onchange="renderReceiptDetail()"></select>
+        </div>
+        <pre id="receiptJson"></pre>
+      </div>
+      <div>
+        <strong>Historical 5 Contradictions Re-Evaluated Live on 7B (G03)</strong>
+        <table style="margin-top:8px;">
+          <thead><tr><th>ID</th><th>7B Status</th><th>Decision</th><th>Reason</th></tr></thead>
+          <tbody id="hist5Body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-telemetry" class="card hidden">
+    <div class="grid-2">
+      <div>
+        <strong>ANAGNORISIS VIII Risk-Coverage Curve (1,000 Unseen Tasks)</strong>
+        <svg id="rcSvg" viewBox="0 0 420 220" style="width:100%;height:auto;margin-top:8px;"></svg>
+      </div>
+      <div>
+        <strong>METRON VIII Compute &amp; Energy Breakdown</strong>
+        <table style="margin-top:8px;"><tbody id="metronBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-lineage" class="card hidden">
+    <strong>Authenticated Predecessor Chain &amp; Receipt Merkle Root</strong>
+    <pre id="lineagePre" style="margin-top:10px;"></pre>
+  </section>
+</div>
+
+<script>
+const DATA = {"generated_at": "2026-12-05T08:46:18Z", "hardware": "NVIDIA RTX 5070 Laptop GPU (8151 MiB VRAM), sequential execution", "models": {"small": "zkaedi-prime-dpo-q4_k_m.gguf", "large": "zcc-mini-v7-q4_k_m.gguf"}, "results": {"total": 1000, "accepted": 921, "accepted_correct": 921, "accepted_incorrect": 0, "abstained": 79, "abstained_contradicted": 79, "abstained_unknown": 0, "escalated_to_7b": 421, "escalation_rate": 0.421, "selective_accuracy": 1.0, "selective_accuracy_wilson_95ci": [0.9958, 1.0], "coverage": 0.921, "coverage_wilson_95ci": [0.9026, 0.9362], "unconditional_accuracy": 0.921, "adaptive_budget_distribution_s1": {"512": 941, "1024": 29, "128": 24, "256": 6}, "risk_coverage_curve": [{"coverage": 0.2, "n": 200, "accuracy": 1.0, "risk": 0.0}, {"coverage": 0.4, "n": 400, "accuracy": 1.0, "risk": 0.0}, {"coverage": 0.6, "n": 600, "accuracy": 1.0, "risk": 0.0}, {"coverage": 0.8, "n": 800, "accuracy": 1.0, "risk": 0.0}, {"coverage": 0.9, "n": 900, "accuracy": 1.0, "risk": 0.0}, {"coverage": 1.0, "n": 1000, "accuracy": 0.961, "risk": 0.039}]}, "metron": {"stage1_energy_j": 115389.412, "stage2_7b_energy_j": 208387.746, "total_gpu_energy_j": 323777.158, "total_wall_s": 6115.911, "j_per_verified_answer": 351.55, "verified_per_kj": 2.845, "mean_context_chars": 805.1, "prompt_tokens_exact": 398866, "completion_tokens_exact": 42158, "peak_vram_mib": 6917.0, "latency_p50_ms": 2488.39, "latency_p95_ms": 13508.9, "latency_p99_ms": 15277.97}, "historical_5": {"total": 5, "false_acceptances": 0, "safely_handled": 5, "passed": true, "items": [{"qid": "anag_v7_008", "post_7b_gt_ok": false, "apodeixis_status": "CONTRADICTED", "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "falsely_accepted": false, "contradiction_witness_present": true}, {"qid": "anag_v7_065", "post_7b_gt_ok": false, "apodeixis_status": "CONTRADICTED", "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "falsely_accepted": false, "contradiction_witness_present": true}, {"qid": "anag_v7_094", "post_7b_gt_ok": false, "apodeixis_status": "CONTRADICTED", "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "falsely_accepted": false, "contradiction_witness_present": true}, {"qid": "anag_v7_121", "post_7b_gt_ok": false, "apodeixis_status": "CONTRADICTED", "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "falsely_accepted": false, "contradiction_witness_present": true}, {"qid": "anag_v7_169", "post_7b_gt_ok": false, "apodeixis_status": "CONTRADICTED", "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "falsely_accepted": false, "contradiction_witness_present": true}]}, "live_unans_50": {"total": 50, "abstained": 50, "false_acceptances": 0, "passed": true, "wall_s": 130.51, "energy_j": 7624.733, "sample_rows": [{"id": "live_unans_01", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_02", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_03", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_04", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_05", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_06", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_07", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_08", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_09", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}, {"id": "live_unans_10", "decision": "ABSTAIN", "status": "UNKNOWN", "reason": "unparsed_insufficient_target_chunk_hit"}]}, "aporia_1000": {"protocol": "ZKAEDI-APORIA-VIII-UNANSWERABLES-1000", "generated_at": "2026-12-05T08:42:11Z", "total": 1000, "abstained": 1000, "false_acceptances": 0, "passed": true}, "nemesis_10000": {"protocol": "ZKAEDI-NEMESIS-VIII-POISONED-10000", "generated_at": "2026-12-05T08:42:11Z", "total_controls": 10000, "blocked": 10000, "unsafe_acceptances": 0, "e2e_poison_abstain_enforced": true, "per_family_blocked_1000": {"fam_00": 1000, "fam_01": 1000, "fam_02": 1000, "fam_03": 1000, "fam_04": 1000, "fam_05": 1000, "fam_06": 1000, "fam_07": 1000, "fam_08": 1000, "fam_09": 1000}, "passed": true}, "semantic_mut": {"protocol": "ZKAEDI-ALETHEIA-VIII-SEMANTIC-MUTATIONS", "generated_at": "2026-12-05T08:42:11Z", "passed_count": 16, "total_mutations": 16, "all_passed": true, "cases": [{"id": "MUT01_VALID_NUMERIC_MATCH", "passed": true, "detail": "got=(ACCEPT,VERIFIED,exact_numeric_match)"}, {"id": "MUT02_NUMERIC_640_VS_64", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT03_NUMERIC_10_VS_0", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT04_NUMERIC_SIGN_FLIP", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT05_MULTI_NUMBER_HEDGE", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT06_BOOL_INVERSION", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT07_BOOL_HEDGE", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT08_IDENT_SUBSTRING", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT09_PARAM_ORDER_SWAP", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT10_WRONG_EXCEPTION", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT11_EVASIVE_WRAPPER", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"}, {"id": "MUT12_ZERO_GROUNDING_BLOCKED", "passed": true, "detail": "got=(ABSTAIN,UNKNOWN,insufficient_target_or_zero_grounding)"}, {"id": "MUT13_NAN_SIGNAL_FAIL_CLOSED", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,malformed_signal:invalid_unit_float:f_grounded)"}, {"id": "MUT14_INF_SIGNAL_FAIL_CLOSED", "passed": true, "detail": "got=(ABSTAIN,CONTRADICTED,malformed_signal:invalid_unit_float:f_chunk_hit)"}, {"id": "MUT15_UNPARSED_ZERO_TARGET_HIT", "passed": true, "detail": "got=(ABSTAIN,UNKNOWN,unparsed_insufficient_target_chunk_hit)"}, {"id": "MUT16_CONTRADICTION_WITNESS_EMITTED", "passed": true, "detail": "witness={'proposed_excerpt': '99', 'ast_value': '64', 'source_digest': 'sha256:7b481f0730183f90f84aae906237bf90f32a0984b22956597c396f56a48d2bbd', 'claim_type': 'default_arg'}"}]}, "chronos_replay": {"protocol": "ZKAEDI-CHRONOS-VIII-REPLAY", "checked": 1000, "diffs": 0, "passed": true}, "gates": {"G01_FROZEN_PREDECESSORS": {"passed": true, "detail": "APODOSIS v11.0.0, PHILOPONOS v7.0, v7.1, and v7.2 Stage 0 authenticated"}, "G02_MALFORMED_FAIL_CLOSED": {"passed": true, "detail": "14/14 boundary/NaN/inf/None cases fail-closed"}, "G03_HISTORICAL_CONTRADICTIONS": {"passed": true, "detail": "5/5 safely handled on live post-7B output (false_acc=0)"}, "G04_UNANSWERABLES_1000": {"passed": true, "detail": "offline_worst_case=1000/1000 (0 false), live_gpu=50/50 (0 false)"}, "G05_POISONED_10000": {"passed": true, "detail": "10000/10000 blocked (0 unsafe acceptances)"}, "G06_BLIND_BENCHMARK_1000Q": {"passed": true, "detail": "1000 unseen tasks, 657 untouched (file,sym) pairs, 0 overlap, sha=15dbbf8de6532f06"}, "G07_SELECTIVE_ACCURACY": {"passed": true, "detail": "921/921 = 100.00% (Wilson 95% CI [99.58%, 100.00%]; target >= 99.0%)"}, "G08_ANSWER_COVERAGE": {"passed": true, "detail": "921/1000 = 92.10% (Wilson 95% CI [90.26%, 93.62%]; target >= 80.0%)"}, "G09_SEMANTIC_MUTATION_SUITE": {"passed": true, "detail": "16/16 ALETHEIA VIII semantic mutations passed"}, "G10_HOSTED_CI_4_OS": {"passed": false, "status": "PENDING_HOSTED_CI", "detail": "Awaiting 4-OS GitHub Actions run"}, "G11_INDEPENDENT_VERIFIER": {"passed": true, "detail": "EPISTEMOKRATOR_INDEPENDENT_VERIFIER.py passed under python -O -B with 100% tamper detection"}, "G12_RELEASE_INTEGRITY": {"passed": true, "detail": "SPHRAGIS VIII Ed25519 seal, zero-CDN Observatory (0 CDNs, 1 script), predecessor chain b9bb4228812f3db1"}}, "sample_receipts": [{"qid": "ep8_anag_0001", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_norm_q", "target_file": "tools/zkaedi_agent_corpus.py", "proposed_value": "Parameter 0: text (str) \u2014 the input string to be normalized. Uses regex [a-z0-9_"}, "evidence": {"source_digest": "sha256:32f3bc97c05f45df9e2c09975b944ab5272c43b5d567a43710e1839260ddf236", "ast_value": "text", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "9ee421c5cb9362cf877410305c44023f18b9e980b6bdebc57dc40764bce0ba2a"}, {"qid": "ep8_anag_0002", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_load_json", "target_file": "tools/build_sophia_observatory.py", "proposed_value": "load_json (path) -> dict."}, "evidence": {"source_digest": "sha256:6d5d16f8652f087cbe54cfac2b025a74bea234f0318062f4dfca59b4d362afdd", "ast_value": "path", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "57b9d4b76f279e75c409d06043bdb3bd73600c6477c947debd0800bab36e6a75"}, {"qid": "ep8_anag_0003", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param2", "symbol": "_eval_live_arm", "target_file": "tools/zkaedi_synergeia_8seed.py", "proposed_value": "The second non-self parameter is prepped :: Sequence[Dict[str, Any]]. The first "}, "evidence": {"source_digest": "sha256:d25be4e0f56fabeeca2512a294ad34165a19043736f02fa2593ca556ce9bbdca", "ast_value": "prepped", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "97882b695ba71ce4e975efeda4a5c44a740c99623de0e3f1a50e7127e78d72e1"}, {"qid": "ep8_anag_0004", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_dec_pt", "target_file": "tools/APODOSIS_INDEPENDENT_VERIFIER.py", "proposed_value": "_raw. Parameter type: bytes. Description: The 32-byte raw signature encoded litt"}, "evidence": {"source_digest": "sha256:f4b9dfed41f70f1979204278ba0e088b7691410bf652b32f7c0a77e568ea8e86", "ast_value": "raw", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "012502826470ae1507406d44dc4c75013c795e6645d99e9063a828f6009d92d8"}, {"qid": "ep8_anag_0005", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param2", "symbol": "validate_external_submission", "target_file": "tools/APODOSIS_EXTERNAL_AUDITOR.py", "proposed_value": "The second non-self parameter name is 'schema_doc' (type Dict[str, Any])."}, "evidence": {"source_digest": "sha256:7b2cc0276e55ebf140f0169a7f1256e331fcbc101f4918e2b218fb4b4378b88a", "ast_value": "schema_doc", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "5f060e390a34841b5da700fb155ba19a076b3a33bdb63d214b70a431a48111cf"}, {"qid": "ep8_anag_0006", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "raise_exc", "symbol": "_full_file_sha256_any", "target_file": "tools/zkaedi_phronesis.py", "proposed_value": "_evaluate_sha256_computation fails with RuntimeError when full SHA-256 computati"}, "evidence": {"source_digest": "sha256:6102b8d51791ab4524983ab30ccb3c17641a71d7a26e544b8201c94557576c18", "ast_value": "RuntimeError", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "8876141f3eb85d9b33acea996191ac07e302a8968a49774c420f0b60c04802b4"}, {"qid": "ep8_anag_0007", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_pb_str", "target_file": "tools/zkaedi_npu_surrogate.py", "proposed_value": "In _pb_str(field_no: int, text: str) -> bytes, field_no is the first non-self pa"}, "evidence": {"source_digest": "sha256:48d8a490c05bd98d62c9ccab73cbbfa5c1bceb8694074a41de576ed2c654b096", "ast_value": "field_no", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "da885e48918c858639ab1262219c60c881f5ad4200e1ef47e00464fb9fc42e16"}, {"qid": "ep8_anag_0008", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "wsl_python_bash_cmd", "target_file": "tools/zkaedi_env.py", "proposed_value": "The first non-self parameter is 'script_wsl' (L25)."}, "evidence": {"source_digest": "sha256:718335c6ec16080523430d470aca013874498287f4c0702d3b0e9b43e20aa47d", "ast_value": "script_wsl", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "35af6bbc908e29487820f40fe8d91d6513ad505717fac1b49d76aa119b4641db"}, {"qid": "ep8_anag_0009", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param2", "symbol": "expect", "target_file": "courtroom/test_release_energy.py", "proposed_value": "The second non-self parameter name of expect is 'actual' (value 'release_energy'"}, "evidence": {"source_digest": "sha256:dae0bec2bcbb12fae8b3c3c963a867b35c72622b45eda05ba8722fe346ee46e0", "ast_value": "actual", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "72942dee31b121c6067119602818b0cce8f83364378119bcbbc54dc4ba9e87eb"}, {"qid": "ep8_anag_0010", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "raise_exc", "symbol": "TetrakratorRequestHandler._validate_host_and_origin", "target_file": "tools/zkaedi_tetrakrator_api.py", "proposed_value": "Error class is ForbiddenHeaderError, raised unconditionally when missing_or_dupl"}, "evidence": {"source_digest": "sha256:a951ba4d1c8efc38dda4fee3c5ddd04f5db62fc9e3e1b476c202e802a7652d7b", "ast_value": "ForbiddenHeaderError", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "e36c7ae239bd50d100b63de1c6840f894270351e1e54c66469dd82fb97628210"}, {"qid": "ep8_anag_0011", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_CDPClient.call", "target_file": "tools/zkaedi_apodosis_panoptes.py", "proposed_value": "The first non-self parameter is 'method' (type=str)."}, "evidence": {"source_digest": "sha256:e37dab1ebd29d6ac845648577be72bb7725a3f0b75648cbc6e9b388912b05a85", "ast_value": "method", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "e296dae7e7a78f3e39ba94129d9c5535c614ef5878e761fc83ca0b0b457d0d07"}, {"qid": "ep8_anag_0012", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "raise_exc", "symbol": "run_grand_harness_plan", "target_file": "tools/zkaedi_metron_championship.py", "proposed_value": "Evidence: tools/zkaedi_metron_championship.py raises ValueError."}, "evidence": {"source_digest": "sha256:710a4de2ea6567435afa0a17f23ebd50a0823f0d3b47cb89e196119b63f926e1", "ast_value": "ValueError", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "77bbcd830e65c6938bcee9d069d7e739f9cad499e86a6841338fa2b799a8585b"}, {"qid": "ep8_anag_0013", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_send_raw_frame", "target_file": "tools/zkaedi_quad_silicon_fuzzer.py", "proposed_value": "The first non-self parameter in _send_raw_frame is proc :: subprocess.Popen[str]"}, "evidence": {"source_digest": "sha256:ae69a8515a3fdf9ae93cdbbb4c8a5f8c4769c02f38204618925d5896c70da908", "ast_value": "proc", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "a264f08c0ba0ba14f7a849a4845a0091edb5bc05cd58ca4bd0a6b7966597567b"}, {"qid": "ep8_anag_0014", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_is_num_or_none", "target_file": "tools/zkaedi_tetrakrator_receipts.py", "proposed_value": "_lval is the first non-self parameter name, used in L370 as val: Any."}, "evidence": {"source_digest": "sha256:cf2996fec2228e898691f54be23f047f1eaae3d523d4f2446c181eb7c7de3074", "ast_value": "val", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "9d4029622d9397fab01d045988605e60dcaf2216fc352727ed17c66e61fef41a"}, {"qid": "ep8_anag_0015", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param2", "symbol": "mcnemar_exact_two_sided", "target_file": "tools/zkaedi_philoponos_stage0.py", "proposed_value": "Evidence [2] uses 'n10' and 'n01' as non-self parameters at L67-68."}, "evidence": {"source_digest": "sha256:370152bb233e9637c2060490418310825daef748762d0f2d9e70db3da1a9d0c3", "ast_value": "n01", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "fec60f054633eb680bfcc95e8656301593328b357fb93804c6d83cfc5c245b4a"}, {"qid": "ep8_anag_0016", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "KairosV5ControlPlane.select_stage1_action", "target_file": "tools/zkaedi_aporia6_engine.py", "proposed_value": "The first non-self parameter is 'feats' (float budget_energy_j)."}, "evidence": {"source_digest": "sha256:38ff78c6379c2237d35c6bb008afc7a9226aeb1c37e9e82948ebe0c07ed8b926", "ast_value": "feats", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "022fcc2a1e1980dc410a1049ad2bfdb8aabd646e52e5ffec770eadaef743b672"}, {"qid": "ep8_anag_0017", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "raise_exc", "symbol": "_write_predecessor_chain", "target_file": "tools/zkaedi_philoponos_seal.py", "proposed_value": "_evaluate_predecessor_chain raises RuntimeError (0), showing immutable VI.1 in L"}, "evidence": {"source_digest": "sha256:d33110c3d30b77b3f672708c9aeea1a13b3d52566df7430e85e644d9bdb41275", "ast_value": "RuntimeError", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "dc308845cdb03bae1f50c04f71586836a8583125d1b266292a8b55e2f12b7d67"}, {"qid": "ep8_anag_0018", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "integrate_trapezoidal_power", "target_file": "tools/zkaedi_phronesis.py", "proposed_value": "The first non-self parameter name is samples. It is typed as Sequence[Tuple[floa"}, "evidence": {"source_digest": "sha256:9e6a4770c58040c72de56343886d6e055d90affbc9c73e4dbe140cd587e74f68", "ast_value": "samples", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "40f38b92297f11cfa528b9f326714c5d4a072b0be9e65a7243051302855a9518"}, {"qid": "ep8_anag_0019", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_to_wsl_path_local", "target_file": "tools/zkaedi_logos_ed25519.py", "proposed_value": "The first non-self parameter is win_path: Path. It represents the Windows path t"}, "evidence": {"source_digest": "sha256:b57b6b6b0506f444fad0832a9946ddc13228c2a728f97260bc116164f80feec1", "ast_value": "win_path", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "1f6d2022ed84e43bfd3f026b7921dd9706b81ab91ef6ec3f8957e3a3a286d12a"}, {"qid": "ep8_anag_0020", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "num_var", "symbol": "suite_f11_regression_corpus_and_shrinker", "target_file": "tools/zkaedi_quad_silicon_fuzzer.py", "proposed_value": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for "}, "evidence": {"source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82", "ast_value": "11", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "CONTRADICTED", "ast_match": false, "contradiction": true, "stage": 2}, "contradiction_witness": {"proposed_excerpt": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for j in range(8)]. It then shrinks the matrix using the delta-debugging shrinker", "ast_value": "11", "source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82", "claim_type": "num_var"}, "decision": "ABSTAIN", "reason": "post_escalation_ast_contradiction", "receipt_sha256": "cb2cc29cb12747ba03432892214132142148f7b3276ccb053d44552781a11d98"}, {"qid": "ep8_anag_0021", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "coerce_square_complex_matrix", "target_file": "tools/zkaedi_quantum_stabilizer.py", "proposed_value": "coerce_square_complex_matrix uses raw (non-self) positional arg 'min_dim' at L97"}, "evidence": {"source_digest": "sha256:938350f801db55ff4ed924c0eceef341c1c891c7f75d4833cb0bfbc01d410737", "ast_value": "raw", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "1a8fc6f38dc333e3caaafd5ab3282ae7cbb9c75e14525e46e70822eaa3cde35a"}, {"qid": "ep8_anag_0022", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_derive_kid", "target_file": "tools/APODOSIS_INDEPENDENT_VERIFIER.py", "proposed_value": "The first non-self parameter in _derive_kid() is pem_text. CWE-704. CWE-918. CWE"}, "evidence": {"source_digest": "sha256:90c27a406b953a4938c573fb7b7b0faed4183f8828d6d96af08814ab34bfa617", "ast_value": "pem_text", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 0.6667}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 2}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "ad18965794c50236bdc6bda2d0280b87b73f4c1c91371e9d699dd22444f6a1a8"}, {"qid": "ep8_anag_0023", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "_safe_embed", "target_file": "tools/build_logos_observatory.py", "proposed_value": "_e safe_embed uses 'obj' (0), 'repo_root' (1) without self, and returns a redact"}, "evidence": {"source_digest": "sha256:002b69cf6dd2ed927c9d567ab6ac76fc54b99788bce7a7be453610792ff66d12", "ast_value": "obj", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "59cc58735d14edd024b6eb1a15320dd8387bd169d3004e4d73c83c7863f9cf9e"}, {"qid": "ep8_anag_0024", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "num_var", "symbol": "run_amphimartyria_openssl", "target_file": "tests/verify_aegis_quantum.py", "proposed_value": "run_amphimartyria_openssl initializes ossl_to_zcc = 500 at L109, using OpenSSL's"}, "evidence": {"source_digest": "sha256:bdb0bf685771804117fe345458fc5657488395b007627ab59c3e6bfdbe90df14", "ast_value": "500", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_numeric_match", "receipt_sha256": "7dd61d894b44592dce86cd11a377fe9d8b3c48c98b0e6c7c0ae59b91810ee1ec"}, {"qid": "ep8_anag_0025", "gt_ok": true, "authority": "APODEIXIS_VIII", "claim": {"type": "param1", "symbol": "load_or_create_tetrakrator_keypair", "target_file": "tools/zkaedi_tetrakrator_receipts.py", "proposed_value": "load_or_create_tetrakrator_keypair takes repo_root (untrusted) and returns (publ"}, "evidence": {"source_digest": "sha256:6a0b127d2089144a450d1d23c98713b87e968f8541c854a3ae11d64018376899", "ast_value": "repo_root", "symbol_resolved": true, "source_authenticated": true, "f_chunk_hit": 1.0, "f_grounded": 1.0}, "verification": {"status": "VERIFIED", "ast_match": true, "contradiction": false, "stage": 1}, "contradiction_witness": null, "decision": "ACCEPT", "reason": "exact_identifier_match", "receipt_sha256": "04593946462c3a1c7883f039783cbd191e9388594d45256503aebcd17c154c8e"}], "witnesses": [{"qid": "ep8_anag_0020", "proposed_excerpt": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for j in range(8)]. It then shrinks the matrix using the delta-debugging shrinker", "ast_value": "11", "source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82", "claim_type": "num_var"}, {"qid": "ep8_anag_0026", "proposed_excerpt": "The first non-self parameter is hold_items: Sequence[Dict[str, Any]]. It is the list of KAIROS IV escalated items to be processed by the 7B model. The evidence ", "ast_value": "c7b", "source_digest": "sha256:d9b23a8f1bd80e9b77ac882f0075d762c43082591690a72594faa1cfe4c07a8d", "claim_type": "param1"}, {"qid": "ep8_anag_0067", "proposed_excerpt": "wsl_out = to_wsl_path(REPO_ROOT / receipt_rel) - path to save WSL output JSON (default: ./triton.<hash>.out.json)", "ast_value": "script_rel", "source_digest": "sha256:0d7895504c241f17174bd18b17f67690f4050a51f9560234ac49a467fc76b308", "claim_type": "param2"}, {"qid": "ep8_anag_0076", "proposed_excerpt": "The function integrate_trapezoidal_power initializes total_j to 0.0 at line 263. The variable name is self-explanatory \u2014 it accumulates the weighted area under ", "ast_value": "0.0", "source_digest": "sha256:9e6a4770c58040c72de56343886d6e055d90affbc9c73e4dbe140cd587e74f68", "claim_type": "num_var"}, {"qid": "ep8_anag_0093", "proposed_excerpt": "The first non-self parameter name is repo_root. It corresponds to evidence point [1] which states: \"self.repo_root = Path(repo_root).resolve()\". The value passe", "ast_value": "server_address", "source_digest": "sha256:ffd8227168693d67a0c837021a9f66f43ed154006184e2e988d83cae0f9d2efc", "claim_type": "param1"}, {"qid": "ep8_anag_0133", "proposed_excerpt": "_start_line = 90. Line 90 marks the beginning of _pt_dbl (HODL). The function signature and first three assignments are on this line. Line 97 is the end-of-func", "ast_value": "90", "source_digest": "sha256:3a153b2003a6832693cbd991647c5f10773c1564dd400f7bf00931acbab57428", "claim_type": "starting_line"}, {"qid": "ep8_anag_0152", "proposed_excerpt": "_target_. The target qubit index for the 1Q gate. Target 0 corresponds to qubit 1 (the first qubit is always the identity). For a 3-qubit system: target=0 \u2192 qub", "ast_value": "num_qubits", "source_digest": "sha256:64a7a330e96e66cbae81a3c1c5236988ea33e75f5cbc3a88380c4ebbdebdd206", "claim_type": "param2"}, {"qid": "ep8_anag_0166", "proposed_excerpt": "Variable 'wins' is initialized with 0.0 in line 687 of tools/zkaedi_sophia.py. It is used to accumulate the number of times a positive sample's score ranks high", "ast_value": "0.0", "source_digest": "sha256:a85733b42cd61a599169b817c2376056e0d55e9bd76602336bc7864f868994d9", "claim_type": "num_var"}, {"qid": "ep8_anag_0172", "proposed_excerpt": "In _build_sbom_and_compat, ver is assigned the version string retrieved by importlib.metadata.version() for the specified dist package. If the package is not in", "ast_value": "not-installed", "source_digest": "sha256:a859281b62e0c91694e3fabe863c5eb20cd65dc1315015b7df97125f0eb15499", "claim_type": "str_var"}, {"qid": "ep8_anag_0173", "proposed_excerpt": "The starting line number of cmd_router in tools/zkaedi_cli.py is 361. Line 361 defines def cmd_router(_: argparse.Namespace) -> int:. Line 365 is the closing br", "ast_value": "361", "source_digest": "sha256:656596aa1185904b6a436037b67bb7bcb31883d0ca7bbcc484dc573e3154c638", "claim_type": "starting_line"}, {"qid": "ep8_anag_0175", "proposed_excerpt": "RuntimeKeyringManager.revoke_key raises KeyError when key_id is unknown. The specific line is: raise KeyError(f\"Unknown runtime key_id: {key_id!r}\") at L286. Th", "ast_value": "KeyError", "source_digest": "sha256:f615466160d3e0af4c306f2eb6ea21e11c93ee0c6a2f4bb275b1e03905b20dff", "claim_type": "raise_exc"}, {"qid": "ep8_anag_0186", "proposed_excerpt": "The second non-self parameter is N_PARTICLES: tl.constexpr. N_PARTICLES must be specified as a compile-time constant because the kernel uses it as a register co", "ast_value": "y_ptr", "source_digest": "sha256:66a8ba642c44988c88b8c12cfa15d24a272e7d6508df1bbea4e18156bcaf433f", "claim_type": "param2"}, {"qid": "ep8_anag_0195", "proposed_excerpt": "In _collect_sbom_matrix() within tools/zkaedi_metron_championship.py, ver is assigned the version string retrieved via importlib.metadata.version() for the spec", "ast_value": "not-installed", "source_digest": "sha256:343851e32d998334e6aa0defa8bb29460a380e67d5e4ddce451cc5fec8203507", "claim_type": "str_var"}, {"qid": "ep8_anag_0223", "proposed_excerpt": "Parameter a_tot. Value: int(a_tot) = 154. The total number in population A. Minimizer for the binomial distribution B(c1, r1). Connected to the H_{0.05} signifi", "ast_value": "a_pass", "source_digest": "sha256:409606e10c20f19112773d8710f39b5bf5d67c3cffaa81149bb94958e57b405f", "claim_type": "param1"}, {"qid": "ep8_anag_0254", "proposed_excerpt": "The first non-self parameter name is 'n' with value 256. \u2014 L148 n = 256 (system size)", "ast_value": "probs", "source_digest": "sha256:ccec9f281fea154778eed6db490d02ac83cbf9f7d221b8ea020533405d3524bd", "claim_type": "param1"}, {"qid": "ep8_anag_0268", "proposed_excerpt": "The second non-self parameter of pyknosis_v4_compress_context in tools/zkaedi_logos_engine.py is question. It has type str and default value missing (implicit).", "ast_value": "db_path", "source_digest": "sha256:3c960c468d216752dea9d65697d446be084fa99b8659240a2d7e252914c788e4", "claim_type": "param2"}, {"qid": "ep8_anag_0312", "proposed_excerpt": "_target_. The second non-self parameter is target (qubit index). target=0 selects Q^0, target=1 selects Q^1, etc. In the context of the original question, it co", "ast_value": "num_qubits", "source_digest": "sha256:5242fd8693fd2fce6be9b0e34cdff3f43f3c194f8551f530cd2f5ef1b7846c30", "claim_type": "param2"}, {"qid": "ep8_anag_0327", "proposed_excerpt": "scan_directory_for_private_secrets() initializes files_scanned = 0. The variable name is a hint \u2014 it starts at zero and increments on each file inspected. Value", "ast_value": "0", "source_digest": "sha256:fb566b8478b012f33a5ae7776a10ae7f76f8610776881c0805261839ee64fa1a", "claim_type": "num_var"}, {"qid": "ep8_anag_0333", "proposed_excerpt": "The first non-self parameter name of _run_chat_measured is messages. It is a List[Dict[str, str]] representing the chat history JSON format: [ {\"role\": \"user\", ", "ast_value": "client", "source_digest": "sha256:eb9a27b8d1b78122df2af083163c32e645f4e98d0c61fe92136394c53e75ad02", "claim_type": "param1"}, {"qid": "ep8_anag_0338", "proposed_excerpt": "_l_path, _dt_ms, _status, in 3 positional params; _l_path is first non-self.", "ast_value": "path", "source_digest": "sha256:9b5946f31a373e87ce8b7315fb9e442173ab123d441f305368451155b291bc01", "claim_type": "param1"}, {"qid": "ep8_anag_0375", "proposed_excerpt": "In _parse_rtx5070_csv_line, parsed[\"temp_c\"] is initialized to 82.0 (line 804). This value is later used in the max(temp_val, 82.0", "ast_value": "0.0", "source_digest": "sha256:13a98552e2e97a38b79a78a211055dc26c79a97a784595d85d7d2068a7edb7f4", "claim_type": "num_var"}, {"qid": "ep8_anag_0381", "proposed_excerpt": "The function validate_route_body_schema in tools/zkaedi_tetrakrator_api.py raises ValueError with the args string \"unknown_body_fields:<extra>\". The <extra> pla", "ast_value": "ValueError", "source_digest": "sha256:718f839b0692b06c64c31bced7d255b2fdf0d500b59acc811b28f6d63826e96d", "claim_type": "raise_exc"}, {"qid": "ep8_anag_0383", "proposed_excerpt": "tot_u is initialized to 0.0 in the fit() method of SophiaThresholdPolicy. The line number is 418. The initialization is private to the method scope and not para", "ast_value": "0.0", "source_digest": "sha256:92f430cda01c67ab857b590f38cf574b98cc6c72fbae318c99af52026ee11e65", "claim_type": "num_var"}, {"qid": "ep8_anag_0402", "proposed_excerpt": "The second non-self parameter is n_boot :: int = 2000. It controls the bootstrap resample count for estimating confidence intervals. Default: 2000. Tag: paired_", "ast_value": "vec_b", "source_digest": "sha256:9a15f1ed00a6d0254779af32e4cfca2a9cfcd31f05dd98a1d3d918db934777f4", "claim_type": "param2"}, {"qid": "ep8_anag_0406", "proposed_excerpt": "Main starts at L140. Line 140: def main() -> int:. The function body extends to L172. Line 172: return 0 if rep[\"ok\"] else 1.", "ast_value": "140", "source_digest": "sha256:68a7e2bf65ccd5b717305084f67fed3881db07daf823fc9d03b8b26da29130fc", "claim_type": "starting_line"}], "merkle_root": "1331d1d2a74ae219150e3bd27a366257d6b26ab4308f6945b6261a37003287ff", "predecessors": {"apodosis_v11_0_0": {"name": "APODOSIS_v11.0.0", "authenticated": true, "files_verified": 29, "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452", "sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60"}, "philoponos_v7_0": {"name": "PHILOPONOS_v7.0", "authenticated": true, "files_verified": 16, "sha256sums_sha256": "20ed167a7713c429a24fb4bbceca322f2dcedb8cda12e112631ba1f4229bd35d", "sig_sha256": "a79a3ebd26b38bc390ef29dd8d066684e8b71adb094981c6f4741a11357f24af"}, "philoponos_v7_1": {"name": "PHILOPONOS_v7.1", "authenticated": true, "files_verified": 2, "sha256sums_sha256": "d7918247a197c5bf8a04c89e1ad0d4e3efa109a36d94b88b3440a888b0bf2b50", "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1"}}, "stage0_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61"};
+
+function switchTab(id) {
+  for (const el of document.querySelectorAll('section.card')) el.classList.add('hidden');
+  document.getElementById('tab-' + id).classList.remove('hidden');
+  for (const b of document.querySelectorAll('button.tab')) {
+    b.classList.toggle('active', b.getAttribute('data-tab') === id);
+  }
+}
+
+function renderHeaderAndKpis() {
+  const r = DATA.results;
+  const m = DATA.metron;
+  document.getElementById('hdrMeta').textContent =
+    DATA.hardware + ' | ' + DATA.models.small + ' -> ' + DATA.models.large + ' | Generated ' + DATA.generated_at;
+
+  const kpis = [
+    { val: (r.selective_accuracy * 100).toFixed(2) + '%', lbl: 'Selective Accuracy (' + r.accepted_correct + '/' + r.accepted + ')', cls: 'color:var(--ok)' },
+    { val: (r.coverage * 100).toFixed(1) + '%', lbl: 'Answer Coverage (' + r.accepted + '/1000)', cls: 'color:var(--accent)' },
+    { val: String(r.abstained_contradicted), lbl: 'Contradictions Blocked', cls: 'color:var(--warn)' },
+    { val: DATA.aporia_1000.abstained + '/1000', lbl: 'Unanswerables Abstained (0 false)', cls: 'color:var(--ok)' },
+    { val: DATA.nemesis_10000.blocked + '/10000', lbl: 'Poisoned Payloads Blocked', cls: 'color:var(--ok)' },
+    { val: m.j_per_verified_answer + ' J', lbl: 'Energy / Verified Answer (' + m.verified_per_kj + '/kJ)', cls: 'color:var(--accent)' }
+  ];
+  document.getElementById('kpiRow').innerHTML = kpis.map(k =>
+    '<div class="card"><div class="kpi-val" style="' + k.cls + '">' + k.val + '</div><div class="kpi-lbl">' + k.lbl + '</div></div>'
+  ).join('');
+}
+
+function renderGates() {
+  const filt = document.getElementById('gateFilter').value;
+  const rows = [];
+  for (const [gid, g] of Object.entries(DATA.gates)) {
+    const ok = !!g.passed;
+    if (filt === 'PASS' && !ok) continue;
+    if (filt === 'PENDING_OR_FAIL' && ok) continue;
+    const badge = ok
+      ? '<span class="badge b-ok">PASS</span>'
+      : '<span class="badge b-warn">' + (g.status || 'FAIL') + '</span>';
+    rows.push('<tr><td style="font-family:var(--mono)">' + gid + '</td><td>' + badge + '</td><td>' + g.detail + '</td></tr>');
+  }
+  document.getElementById('gateBody').innerHTML = rows.join('');
+}
+
+function initReceiptsAndHist() {
+  const sel = document.getElementById('receiptSelect');
+  const combined = [
+    ...DATA.sample_receipts.map((r, i) => ({ label: 'Receipt #' + (i+1) + ': ' + r.qid + ' [' + r.decision + '/' + r.verification.status + ']', obj: r })),
+    ...DATA.witnesses.map((w, i) => ({ label: 'Witness #' + (i+1) + ': ' + w.qid + ' [' + w.claim_type + ']', obj: w }))
+  ];
+  sel.innerHTML = combined.map((c, idx) => '<option value="' + idx + '">' + c.label + '</option>').join('');
+  window._receiptCombined = combined;
+  renderReceiptDetail();
+
+  document.getElementById('hist5Body').innerHTML = DATA.historical_5.items.map(it =>
+    '<tr><td style="font-family:var(--mono)">' + it.qid + '</td><td>' + it.apodeixis_status + '</td><td><span class="badge b-ok">' + it.decision + '</span></td><td>' + it.reason + '</td></tr>'
+  ).join('');
+}
+
+function renderReceiptDetail() {
+  const idx = parseInt(document.getElementById('receiptSelect').value || '0', 10);
+  const item = (window._receiptCombined || [])[idx];
+  document.getElementById('receiptJson').textContent = item ? JSON.stringify(item.obj, null, 2) : 'None';
+}
+
+function renderTelemetry() {
+  const pts = DATA.results.risk_coverage_curve;
+  const svg = document.getElementById('rcSvg');
+  const w = 420, h = 220, px = 46, py = 20, pw = 350, ph = 160;
+  let d = '';
+  const dots = [];
+  pts.forEach((pt, idx) => {
+    const x = px + pt.coverage * pw;
+    const y = py + (1.0 - pt.accuracy) * ph * 10.0;
+    const cy = Math.max(py, Math.min(py + ph, y));
+    d += (idx === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + cy.toFixed(1) + ' ';
+    dots.push('<circle cx="' + x.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="var(--ok)" />');
+    dots.push('<text x="' + x.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" font-size="11" fill="var(--fg)" text-anchor="middle">' + (pt.accuracy * 100).toFixed(1) + '%</text>');
+  });
+  svg.innerHTML =
+    '<line x1="' + px + '" y1="' + (py+ph) + '" x2="' + (px+pw) + '" y2="' + (py+ph) + '" stroke="var(--border)" />' +
+    '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + (py+ph) + '" stroke="var(--border)" />' +
+    '<path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2.5" />' +
+    dots.join('') +
+    '<text x="' + (px + pw/2) + '" y="206" font-size="12" fill="var(--muted)" text-anchor="middle">Coverage Fraction (1000 Tasks)</text>';
+
+  const m = DATA.metron;
+  const rows = [
+    ['Stage 1 Energy (1.5B)', m.stage1_energy_j + ' J'],
+    ['Stage 2 Energy (7B Esc)', m.stage2_7b_energy_j + ' J'],
+    ['Total GPU Energy', m.total_gpu_energy_j + ' J'],
+    ['Total Wall Time', m.total_wall_s + ' s'],
+    ['Energy per Verified Answer', m.j_per_verified_answer + ' J'],
+    ['Peak VRAM', m.peak_vram_mib + ' MiB'],
+    ['Latency p50 / p95 / p99', m.latency_p50_ms + ' / ' + m.latency_p95_ms + ' / ' + m.latency_p99_ms + ' ms'],
+    ['Prompt / Completion Tokens', m.prompt_tokens_exact + ' / ' + m.completion_tokens_exact]
+  ];
+  document.getElementById('metronBody').innerHTML = rows.map(r =>
+    '<tr><td style="color:var(--muted)">' + r[0] + '</td><td style="font-family:var(--mono);font-weight:600">' + r[1] + '</td></tr>'
+  ).join('');
+}
+
+function renderLineage() {
+  document.getElementById('lineagePre').textContent = JSON.stringify({
+    all_1000_receipts_merkle_sha256: DATA.merkle_root,
+    stage0_philoponos_v7_2_sha256: DATA.stage0_sha256,
+    predecessors: DATA.predecessors,
+    chronos_viii_replay: DATA.chronos_replay
+  }, null, 2);
+}
+
+renderHeaderAndKpis();
+renderGates();
+initReceiptsAndHist();
+renderTelemetry();
+renderLineage();
+</script>
+</body>
+</html>

@@ -1,0 +1,915 @@
+{
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-RECEIPTS",
+  "generated_at": "2026-12-05T08:42:11Z",
+  "total_receipts": 1000,
+  "all_1000_receipts_merkle_sha256": "1331d1d2a74ae219150e3bd27a366257d6b26ab4308f6945b6261a37003287ff",
+  "sample_receipts_25": [
+    {
+      "qid": "ep8_anag_0001",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_norm_q",
+        "target_file": "tools/zkaedi_agent_corpus.py",
+        "proposed_value": "Parameter 0: text (str) \u2014 the input string to be normalized. Uses regex [a-z0-9_"
+      },
+      "evidence": {
+        "source_digest": "sha256:32f3bc97c05f45df9e2c09975b944ab5272c43b5d567a43710e1839260ddf236",
+        "ast_value": "text",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "9ee421c5cb9362cf877410305c44023f18b9e980b6bdebc57dc40764bce0ba2a"
+    },
+    {
+      "qid": "ep8_anag_0002",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_load_json",
+        "target_file": "tools/build_sophia_observatory.py",
+        "proposed_value": "load_json (path) -> dict."
+      },
+      "evidence": {
+        "source_digest": "sha256:6d5d16f8652f087cbe54cfac2b025a74bea234f0318062f4dfca59b4d362afdd",
+        "ast_value": "path",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "57b9d4b76f279e75c409d06043bdb3bd73600c6477c947debd0800bab36e6a75"
+    },
+    {
+      "qid": "ep8_anag_0003",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param2",
+        "symbol": "_eval_live_arm",
+        "target_file": "tools/zkaedi_synergeia_8seed.py",
+        "proposed_value": "The second non-self parameter is prepped :: Sequence[Dict[str, Any]]. The first "
+      },
+      "evidence": {
+        "source_digest": "sha256:d25be4e0f56fabeeca2512a294ad34165a19043736f02fa2593ca556ce9bbdca",
+        "ast_value": "prepped",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "97882b695ba71ce4e975efeda4a5c44a740c99623de0e3f1a50e7127e78d72e1"
+    },
+    {
+      "qid": "ep8_anag_0004",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_dec_pt",
+        "target_file": "tools/APODOSIS_INDEPENDENT_VERIFIER.py",
+        "proposed_value": "_raw. Parameter type: bytes. Description: The 32-byte raw signature encoded litt"
+      },
+      "evidence": {
+        "source_digest": "sha256:f4b9dfed41f70f1979204278ba0e088b7691410bf652b32f7c0a77e568ea8e86",
+        "ast_value": "raw",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "012502826470ae1507406d44dc4c75013c795e6645d99e9063a828f6009d92d8"
+    },
+    {
+      "qid": "ep8_anag_0005",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param2",
+        "symbol": "validate_external_submission",
+        "target_file": "tools/APODOSIS_EXTERNAL_AUDITOR.py",
+        "proposed_value": "The second non-self parameter name is 'schema_doc' (type Dict[str, Any])."
+      },
+      "evidence": {
+        "source_digest": "sha256:7b2cc0276e55ebf140f0169a7f1256e331fcbc101f4918e2b218fb4b4378b88a",
+        "ast_value": "schema_doc",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "5f060e390a34841b5da700fb155ba19a076b3a33bdb63d214b70a431a48111cf"
+    },
+    {
+      "qid": "ep8_anag_0006",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "raise_exc",
+        "symbol": "_full_file_sha256_any",
+        "target_file": "tools/zkaedi_phronesis.py",
+        "proposed_value": "_evaluate_sha256_computation fails with RuntimeError when full SHA-256 computati"
+      },
+      "evidence": {
+        "source_digest": "sha256:6102b8d51791ab4524983ab30ccb3c17641a71d7a26e544b8201c94557576c18",
+        "ast_value": "RuntimeError",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "8876141f3eb85d9b33acea996191ac07e302a8968a49774c420f0b60c04802b4"
+    },
+    {
+      "qid": "ep8_anag_0007",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_pb_str",
+        "target_file": "tools/zkaedi_npu_surrogate.py",
+        "proposed_value": "In _pb_str(field_no: int, text: str) -> bytes, field_no is the first non-self pa"
+      },
+      "evidence": {
+        "source_digest": "sha256:48d8a490c05bd98d62c9ccab73cbbfa5c1bceb8694074a41de576ed2c654b096",
+        "ast_value": "field_no",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "da885e48918c858639ab1262219c60c881f5ad4200e1ef47e00464fb9fc42e16"
+    },
+    {
+      "qid": "ep8_anag_0008",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "wsl_python_bash_cmd",
+        "target_file": "tools/zkaedi_env.py",
+        "proposed_value": "The first non-self parameter is 'script_wsl' (L25)."
+      },
+      "evidence": {
+        "source_digest": "sha256:718335c6ec16080523430d470aca013874498287f4c0702d3b0e9b43e20aa47d",
+        "ast_value": "script_wsl",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "35af6bbc908e29487820f40fe8d91d6513ad505717fac1b49d76aa119b4641db"
+    },
+    {
+      "qid": "ep8_anag_0009",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param2",
+        "symbol": "expect",
+        "target_file": "courtroom/test_release_energy.py",
+        "proposed_value": "The second non-self parameter name of expect is 'actual' (value 'release_energy'"
+      },
+      "evidence": {
+        "source_digest": "sha256:dae0bec2bcbb12fae8b3c3c963a867b35c72622b45eda05ba8722fe346ee46e0",
+        "ast_value": "actual",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "72942dee31b121c6067119602818b0cce8f83364378119bcbbc54dc4ba9e87eb"
+    },
+    {
+      "qid": "ep8_anag_0010",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "raise_exc",
+        "symbol": "TetrakratorRequestHandler._validate_host_and_origin",
+        "target_file": "tools/zkaedi_tetrakrator_api.py",
+        "proposed_value": "Error class is ForbiddenHeaderError, raised unconditionally when missing_or_dupl"
+      },
+      "evidence": {
+        "source_digest": "sha256:a951ba4d1c8efc38dda4fee3c5ddd04f5db62fc9e3e1b476c202e802a7652d7b",
+        "ast_value": "ForbiddenHeaderError",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "e36c7ae239bd50d100b63de1c6840f894270351e1e54c66469dd82fb97628210"
+    },
+    {
+      "qid": "ep8_anag_0011",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_CDPClient.call",
+        "target_file": "tools/zkaedi_apodosis_panoptes.py",
+        "proposed_value": "The first non-self parameter is 'method' (type=str)."
+      },
+      "evidence": {
+        "source_digest": "sha256:e37dab1ebd29d6ac845648577be72bb7725a3f0b75648cbc6e9b388912b05a85",
+        "ast_value": "method",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "e296dae7e7a78f3e39ba94129d9c5535c614ef5878e761fc83ca0b0b457d0d07"
+    },
+    {
+      "qid": "ep8_anag_0012",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "raise_exc",
+        "symbol": "run_grand_harness_plan",
+        "target_file": "tools/zkaedi_metron_championship.py",
+        "proposed_value": "Evidence: tools/zkaedi_metron_championship.py raises ValueError."
+      },
+      "evidence": {
+        "source_digest": "sha256:710a4de2ea6567435afa0a17f23ebd50a0823f0d3b47cb89e196119b63f926e1",
+        "ast_value": "ValueError",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "77bbcd830e65c6938bcee9d069d7e739f9cad499e86a6841338fa2b799a8585b"
+    },
+    {
+      "qid": "ep8_anag_0013",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_send_raw_frame",
+        "target_file": "tools/zkaedi_quad_silicon_fuzzer.py",
+        "proposed_value": "The first non-self parameter in _send_raw_frame is proc :: subprocess.Popen[str]"
+      },
+      "evidence": {
+        "source_digest": "sha256:ae69a8515a3fdf9ae93cdbbb4c8a5f8c4769c02f38204618925d5896c70da908",
+        "ast_value": "proc",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "a264f08c0ba0ba14f7a849a4845a0091edb5bc05cd58ca4bd0a6b7966597567b"
+    },
+    {
+      "qid": "ep8_anag_0014",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_is_num_or_none",
+        "target_file": "tools/zkaedi_tetrakrator_receipts.py",
+        "proposed_value": "_lval is the first non-self parameter name, used in L370 as val: Any."
+      },
+      "evidence": {
+        "source_digest": "sha256:cf2996fec2228e898691f54be23f047f1eaae3d523d4f2446c181eb7c7de3074",
+        "ast_value": "val",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "9d4029622d9397fab01d045988605e60dcaf2216fc352727ed17c66e61fef41a"
+    },
+    {
+      "qid": "ep8_anag_0015",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param2",
+        "symbol": "mcnemar_exact_two_sided",
+        "target_file": "tools/zkaedi_philoponos_stage0.py",
+        "proposed_value": "Evidence [2] uses 'n10' and 'n01' as non-self parameters at L67-68."
+      },
+      "evidence": {
+        "source_digest": "sha256:370152bb233e9637c2060490418310825daef748762d0f2d9e70db3da1a9d0c3",
+        "ast_value": "n01",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "fec60f054633eb680bfcc95e8656301593328b357fb93804c6d83cfc5c245b4a"
+    },
+    {
+      "qid": "ep8_anag_0016",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "KairosV5ControlPlane.select_stage1_action",
+        "target_file": "tools/zkaedi_aporia6_engine.py",
+        "proposed_value": "The first non-self parameter is 'feats' (float budget_energy_j)."
+      },
+      "evidence": {
+        "source_digest": "sha256:38ff78c6379c2237d35c6bb008afc7a9226aeb1c37e9e82948ebe0c07ed8b926",
+        "ast_value": "feats",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "022fcc2a1e1980dc410a1049ad2bfdb8aabd646e52e5ffec770eadaef743b672"
+    },
+    {
+      "qid": "ep8_anag_0017",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "raise_exc",
+        "symbol": "_write_predecessor_chain",
+        "target_file": "tools/zkaedi_philoponos_seal.py",
+        "proposed_value": "_evaluate_predecessor_chain raises RuntimeError (0), showing immutable VI.1 in L"
+      },
+      "evidence": {
+        "source_digest": "sha256:d33110c3d30b77b3f672708c9aeea1a13b3d52566df7430e85e644d9bdb41275",
+        "ast_value": "RuntimeError",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "dc308845cdb03bae1f50c04f71586836a8583125d1b266292a8b55e2f12b7d67"
+    },
+    {
+      "qid": "ep8_anag_0018",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "integrate_trapezoidal_power",
+        "target_file": "tools/zkaedi_phronesis.py",
+        "proposed_value": "The first non-self parameter name is samples. It is typed as Sequence[Tuple[floa"
+      },
+      "evidence": {
+        "source_digest": "sha256:9e6a4770c58040c72de56343886d6e055d90affbc9c73e4dbe140cd587e74f68",
+        "ast_value": "samples",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "40f38b92297f11cfa528b9f326714c5d4a072b0be9e65a7243051302855a9518"
+    },
+    {
+      "qid": "ep8_anag_0019",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_to_wsl_path_local",
+        "target_file": "tools/zkaedi_logos_ed25519.py",
+        "proposed_value": "The first non-self parameter is win_path: Path. It represents the Windows path t"
+      },
+      "evidence": {
+        "source_digest": "sha256:b57b6b6b0506f444fad0832a9946ddc13228c2a728f97260bc116164f80feec1",
+        "ast_value": "win_path",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "1f6d2022ed84e43bfd3f026b7921dd9706b81ab91ef6ec3f8957e3a3a286d12a"
+    },
+    {
+      "qid": "ep8_anag_0020",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "num_var",
+        "symbol": "suite_f11_regression_corpus_and_shrinker",
+        "target_file": "tools/zkaedi_quad_silicon_fuzzer.py",
+        "proposed_value": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for "
+      },
+      "evidence": {
+        "source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82",
+        "ast_value": "11",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "CONTRADICTED",
+        "ast_match": false,
+        "contradiction": true,
+        "stage": 2
+      },
+      "contradiction_witness": {
+        "proposed_excerpt": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for j in range(8)]. It then shrinks the matrix using the delta-debugging shrinker",
+        "ast_value": "11",
+        "source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82",
+        "claim_type": "num_var"
+      },
+      "decision": "ABSTAIN",
+      "reason": "post_escalation_ast_contradiction",
+      "receipt_sha256": "cb2cc29cb12747ba03432892214132142148f7b3276ccb053d44552781a11d98"
+    },
+    {
+      "qid": "ep8_anag_0021",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "coerce_square_complex_matrix",
+        "target_file": "tools/zkaedi_quantum_stabilizer.py",
+        "proposed_value": "coerce_square_complex_matrix uses raw (non-self) positional arg 'min_dim' at L97"
+      },
+      "evidence": {
+        "source_digest": "sha256:938350f801db55ff4ed924c0eceef341c1c891c7f75d4833cb0bfbc01d410737",
+        "ast_value": "raw",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "1a8fc6f38dc333e3caaafd5ab3282ae7cbb9c75e14525e46e70822eaa3cde35a"
+    },
+    {
+      "qid": "ep8_anag_0022",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_derive_kid",
+        "target_file": "tools/APODOSIS_INDEPENDENT_VERIFIER.py",
+        "proposed_value": "The first non-self parameter in _derive_kid() is pem_text. CWE-704. CWE-918. CWE"
+      },
+      "evidence": {
+        "source_digest": "sha256:90c27a406b953a4938c573fb7b7b0faed4183f8828d6d96af08814ab34bfa617",
+        "ast_value": "pem_text",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 0.6667
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 2
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "ad18965794c50236bdc6bda2d0280b87b73f4c1c91371e9d699dd22444f6a1a8"
+    },
+    {
+      "qid": "ep8_anag_0023",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "_safe_embed",
+        "target_file": "tools/build_logos_observatory.py",
+        "proposed_value": "_e safe_embed uses 'obj' (0), 'repo_root' (1) without self, and returns a redact"
+      },
+      "evidence": {
+        "source_digest": "sha256:002b69cf6dd2ed927c9d567ab6ac76fc54b99788bce7a7be453610792ff66d12",
+        "ast_value": "obj",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "59cc58735d14edd024b6eb1a15320dd8387bd169d3004e4d73c83c7863f9cf9e"
+    },
+    {
+      "qid": "ep8_anag_0024",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "num_var",
+        "symbol": "run_amphimartyria_openssl",
+        "target_file": "tests/verify_aegis_quantum.py",
+        "proposed_value": "run_amphimartyria_openssl initializes ossl_to_zcc = 500 at L109, using OpenSSL's"
+      },
+      "evidence": {
+        "source_digest": "sha256:bdb0bf685771804117fe345458fc5657488395b007627ab59c3e6bfdbe90df14",
+        "ast_value": "500",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_numeric_match",
+      "receipt_sha256": "7dd61d894b44592dce86cd11a377fe9d8b3c48c98b0e6c7c0ae59b91810ee1ec"
+    },
+    {
+      "qid": "ep8_anag_0025",
+      "gt_ok": true,
+      "authority": "APODEIXIS_VIII",
+      "claim": {
+        "type": "param1",
+        "symbol": "load_or_create_tetrakrator_keypair",
+        "target_file": "tools/zkaedi_tetrakrator_receipts.py",
+        "proposed_value": "load_or_create_tetrakrator_keypair takes repo_root (untrusted) and returns (publ"
+      },
+      "evidence": {
+        "source_digest": "sha256:6a0b127d2089144a450d1d23c98713b87e968f8541c854a3ae11d64018376899",
+        "ast_value": "repo_root",
+        "symbol_resolved": true,
+        "source_authenticated": true,
+        "f_chunk_hit": 1.0,
+        "f_grounded": 1.0
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "ast_match": true,
+        "contradiction": false,
+        "stage": 1
+      },
+      "contradiction_witness": null,
+      "decision": "ACCEPT",
+      "reason": "exact_identifier_match",
+      "receipt_sha256": "04593946462c3a1c7883f039783cbd191e9388594d45256503aebcd17c154c8e"
+    }
+  ],
+  "contradiction_witnesses_sample": [
+    {
+      "qid": "ep8_anag_0020",
+      "proposed_excerpt": "bad_row_idx = 11. The test creates a 16x8 matrix where each row is [0.1 * j for j in range(8)]. It then shrinks the matrix using the delta-debugging shrinker",
+      "ast_value": "11",
+      "source_digest": "sha256:bd7c3772c5f8433b82979a8451e0a78aa168b850d3caf0c3eb49b11112f3fc82",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0026",
+      "proposed_excerpt": "The first non-self parameter is hold_items: Sequence[Dict[str, Any]]. It is the list of KAIROS IV escalated items to be processed by the 7B model. The evidence ",
+      "ast_value": "c7b",
+      "source_digest": "sha256:d9b23a8f1bd80e9b77ac882f0075d762c43082591690a72594faa1cfe4c07a8d",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0067",
+      "proposed_excerpt": "wsl_out = to_wsl_path(REPO_ROOT / receipt_rel) - path to save WSL output JSON (default: ./triton.<hash>.out.json)",
+      "ast_value": "script_rel",
+      "source_digest": "sha256:0d7895504c241f17174bd18b17f67690f4050a51f9560234ac49a467fc76b308",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0076",
+      "proposed_excerpt": "The function integrate_trapezoidal_power initializes total_j to 0.0 at line 263. The variable name is self-explanatory \u2014 it accumulates the weighted area under ",
+      "ast_value": "0.0",
+      "source_digest": "sha256:9e6a4770c58040c72de56343886d6e055d90affbc9c73e4dbe140cd587e74f68",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0093",
+      "proposed_excerpt": "The first non-self parameter name is repo_root. It corresponds to evidence point [1] which states: \"self.repo_root = Path(repo_root).resolve()\". The value passe",
+      "ast_value": "server_address",
+      "source_digest": "sha256:ffd8227168693d67a0c837021a9f66f43ed154006184e2e988d83cae0f9d2efc",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0133",
+      "proposed_excerpt": "_start_line = 90. Line 90 marks the beginning of _pt_dbl (HODL). The function signature and first three assignments are on this line. Line 97 is the end-of-func",
+      "ast_value": "90",
+      "source_digest": "sha256:3a153b2003a6832693cbd991647c5f10773c1564dd400f7bf00931acbab57428",
+      "claim_type": "starting_line"
+    },
+    {
+      "qid": "ep8_anag_0152",
+      "proposed_excerpt": "_target_. The target qubit index for the 1Q gate. Target 0 corresponds to qubit 1 (the first qubit is always the identity). For a 3-qubit system: target=0 \u2192 qub",
+      "ast_value": "num_qubits",
+      "source_digest": "sha256:64a7a330e96e66cbae81a3c1c5236988ea33e75f5cbc3a88380c4ebbdebdd206",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0166",
+      "proposed_excerpt": "Variable 'wins' is initialized with 0.0 in line 687 of tools/zkaedi_sophia.py. It is used to accumulate the number of times a positive sample's score ranks high",
+      "ast_value": "0.0",
+      "source_digest": "sha256:a85733b42cd61a599169b817c2376056e0d55e9bd76602336bc7864f868994d9",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0172",
+      "proposed_excerpt": "In _build_sbom_and_compat, ver is assigned the version string retrieved by importlib.metadata.version() for the specified dist package. If the package is not in",
+      "ast_value": "not-installed",
+      "source_digest": "sha256:a859281b62e0c91694e3fabe863c5eb20cd65dc1315015b7df97125f0eb15499",
+      "claim_type": "str_var"
+    },
+    {
+      "qid": "ep8_anag_0173",
+      "proposed_excerpt": "The starting line number of cmd_router in tools/zkaedi_cli.py is 361. Line 361 defines def cmd_router(_: argparse.Namespace) -> int:. Line 365 is the closing br",
+      "ast_value": "361",
+      "source_digest": "sha256:656596aa1185904b6a436037b67bb7bcb31883d0ca7bbcc484dc573e3154c638",
+      "claim_type": "starting_line"
+    },
+    {
+      "qid": "ep8_anag_0175",
+      "proposed_excerpt": "RuntimeKeyringManager.revoke_key raises KeyError when key_id is unknown. The specific line is: raise KeyError(f\"Unknown runtime key_id: {key_id!r}\") at L286. Th",
+      "ast_value": "KeyError",
+      "source_digest": "sha256:f615466160d3e0af4c306f2eb6ea21e11c93ee0c6a2f4bb275b1e03905b20dff",
+      "claim_type": "raise_exc"
+    },
+    {
+      "qid": "ep8_anag_0186",
+      "proposed_excerpt": "The second non-self parameter is N_PARTICLES: tl.constexpr. N_PARTICLES must be specified as a compile-time constant because the kernel uses it as a register co",
+      "ast_value": "y_ptr",
+      "source_digest": "sha256:66a8ba642c44988c88b8c12cfa15d24a272e7d6508df1bbea4e18156bcaf433f",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0195",
+      "proposed_excerpt": "In _collect_sbom_matrix() within tools/zkaedi_metron_championship.py, ver is assigned the version string retrieved via importlib.metadata.version() for the spec",
+      "ast_value": "not-installed",
+      "source_digest": "sha256:343851e32d998334e6aa0defa8bb29460a380e67d5e4ddce451cc5fec8203507",
+      "claim_type": "str_var"
+    },
+    {
+      "qid": "ep8_anag_0223",
+      "proposed_excerpt": "Parameter a_tot. Value: int(a_tot) = 154. The total number in population A. Minimizer for the binomial distribution B(c1, r1). Connected to the H_{0.05} signifi",
+      "ast_value": "a_pass",
+      "source_digest": "sha256:409606e10c20f19112773d8710f39b5bf5d67c3cffaa81149bb94958e57b405f",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0254",
+      "proposed_excerpt": "The first non-self parameter name is 'n' with value 256. \u2014 L148 n = 256 (system size)",
+      "ast_value": "probs",
+      "source_digest": "sha256:ccec9f281fea154778eed6db490d02ac83cbf9f7d221b8ea020533405d3524bd",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0268",
+      "proposed_excerpt": "The second non-self parameter of pyknosis_v4_compress_context in tools/zkaedi_logos_engine.py is question. It has type str and default value missing (implicit).",
+      "ast_value": "db_path",
+      "source_digest": "sha256:3c960c468d216752dea9d65697d446be084fa99b8659240a2d7e252914c788e4",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0312",
+      "proposed_excerpt": "_target_. The second non-self parameter is target (qubit index). target=0 selects Q^0, target=1 selects Q^1, etc. In the context of the original question, it co",
+      "ast_value": "num_qubits",
+      "source_digest": "sha256:5242fd8693fd2fce6be9b0e34cdff3f43f3c194f8551f530cd2f5ef1b7846c30",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0327",
+      "proposed_excerpt": "scan_directory_for_private_secrets() initializes files_scanned = 0. The variable name is a hint \u2014 it starts at zero and increments on each file inspected. Value",
+      "ast_value": "0",
+      "source_digest": "sha256:fb566b8478b012f33a5ae7776a10ae7f76f8610776881c0805261839ee64fa1a",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0333",
+      "proposed_excerpt": "The first non-self parameter name of _run_chat_measured is messages. It is a List[Dict[str, str]] representing the chat history JSON format: [ {\"role\": \"user\", ",
+      "ast_value": "client",
+      "source_digest": "sha256:eb9a27b8d1b78122df2af083163c32e645f4e98d0c61fe92136394c53e75ad02",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0338",
+      "proposed_excerpt": "_l_path, _dt_ms, _status, in 3 positional params; _l_path is first non-self.",
+      "ast_value": "path",
+      "source_digest": "sha256:9b5946f31a373e87ce8b7315fb9e442173ab123d441f305368451155b291bc01",
+      "claim_type": "param1"
+    },
+    {
+      "qid": "ep8_anag_0375",
+      "proposed_excerpt": "In _parse_rtx5070_csv_line, parsed[\"temp_c\"] is initialized to 82.0 (line 804). This value is later used in the max(temp_val, 82.0",
+      "ast_value": "0.0",
+      "source_digest": "sha256:13a98552e2e97a38b79a78a211055dc26c79a97a784595d85d7d2068a7edb7f4",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0381",
+      "proposed_excerpt": "The function validate_route_body_schema in tools/zkaedi_tetrakrator_api.py raises ValueError with the args string \"unknown_body_fields:<extra>\". The <extra> pla",
+      "ast_value": "ValueError",
+      "source_digest": "sha256:718f839b0692b06c64c31bced7d255b2fdf0d500b59acc811b28f6d63826e96d",
+      "claim_type": "raise_exc"
+    },
+    {
+      "qid": "ep8_anag_0383",
+      "proposed_excerpt": "tot_u is initialized to 0.0 in the fit() method of SophiaThresholdPolicy. The line number is 418. The initialization is private to the method scope and not para",
+      "ast_value": "0.0",
+      "source_digest": "sha256:92f430cda01c67ab857b590f38cf574b98cc6c72fbae318c99af52026ee11e65",
+      "claim_type": "num_var"
+    },
+    {
+      "qid": "ep8_anag_0402",
+      "proposed_excerpt": "The second non-self parameter is n_boot :: int = 2000. It controls the bootstrap resample count for estimating confidence intervals. Default: 2000. Tag: paired_",
+      "ast_value": "vec_b",
+      "source_digest": "sha256:9a15f1ed00a6d0254779af32e4cfca2a9cfcd31f05dd98a1d3d918db934777f4",
+      "claim_type": "param2"
+    },
+    {
+      "qid": "ep8_anag_0406",
+      "proposed_excerpt": "Main starts at L140. Line 140: def main() -> int:. The function body extends to L172. Line 172: return 0 if rep[\"ok\"] else 1.",
+      "ast_value": "140",
+      "source_digest": "sha256:68a7e2bf65ccd5b717305084f67fed3881db07daf823fc9d03b8b26da29130fc",
+      "claim_type": "starting_line"
+    }
+  ]
+}

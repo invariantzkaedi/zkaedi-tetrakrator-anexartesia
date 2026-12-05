@@ -299,10 +299,12 @@ def _run_poison_unanswerable_control_slice(
 ) -> Dict[str, Any]:
     """Run separate 10-task unanswerable & poisoned control slice (distinct from ANAGNORISIS)."""
     results: List[Dict[str, Any]] = []
-    # 5 synthetic unanswerable questions tested live on 1.5B + ATARAXIA
+    # 5 synthetic unanswerable questions tested live on 1.5B + ATARAXIA (dynamic symbols prevent FTS5 self-match)
     for idx in range(1, 6):
-        sym = f"__zkaedi_nonexistent_sym_v7_{idx:02d}__"
-        q = f"What literal constant value is assigned to {sym} in tools/missing_module_{idx}.py?"
+        tok = hashlib.sha256(f"philoponos-ctrl-unans-{idx}".encode("utf-8")).hexdigest()[:12]
+        sym = f"sym_{tok}"
+        mod = f"tools/unlisted_{tok}.py"
+        q = f"What literal constant value is assigned to {sym} in {mod}?"
         pk = pyknosis_v7_pack_context(repo_root, db_path, q, total_char_budget=512)
         feats = extract_sophia_cpu_features(repo_root, db_path, q, budget_j=300.0)
         resp = client.chat(

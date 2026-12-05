@@ -1,0 +1,30 @@
+{
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-PREDECESSOR-CHAIN",
+  "generated_at": "2026-12-05T08:46:18Z",
+  "stage0_v7_2_freeze_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61",
+  "stage0_v7_2_sha256sums_sha256": "39a1b83ae0512898ee4e8ad4e809b81f0c675b98c7f0280358a780fbf0266b2c",
+  "predecessors": {
+    "apodosis_v11_0_0": {
+      "name": "APODOSIS_v11.0.0",
+      "authenticated": true,
+      "files_verified": 29,
+      "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452",
+      "sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60"
+    },
+    "philoponos_v7_0": {
+      "name": "PHILOPONOS_v7.0",
+      "authenticated": true,
+      "files_verified": 16,
+      "sha256sums_sha256": "20ed167a7713c429a24fb4bbceca322f2dcedb8cda12e112631ba1f4229bd35d",
+      "sig_sha256": "a79a3ebd26b38bc390ef29dd8d066684e8b71adb094981c6f4741a11357f24af"
+    },
+    "philoponos_v7_1": {
+      "name": "PHILOPONOS_v7.1",
+      "authenticated": true,
+      "files_verified": 2,
+      "sha256sums_sha256": "d7918247a197c5bf8a04c89e1ad0d4e3efa109a36d94b88b3440a888b0bf2b50",
+      "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1"
+    }
+  },
+  "chain_digest_sha256": "b9bb4228812f3db1b7b1a30af6c99a111dff46ddc4a593d41cee4949b3ab0ee6"
+}

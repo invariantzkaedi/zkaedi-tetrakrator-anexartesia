@@ -1,0 +1,32 @@
+{
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-STAGE0-SUMMARY",
+  "generated_at": "2026-12-05T06:40:11Z",
+  "stage0_v7_2_freeze_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61",
+  "predecessors_authenticated": {
+    "apodosis_v11_0_0": true,
+    "philoponos_v7_0": true,
+    "philoponos_v7_1": true
+  },
+  "boundary_audit_passed": true,
+  "boundary_cases_count": 14,
+  "anagnorisis_viii_count": 1000,
+  "anagnorisis_viii_unique_fs": 657,
+  "anagnorisis_viii_families": {
+    "e8_base_class": 1,
+    "e8_num_var": 61,
+    "e8_param1": 593,
+    "e8_param2": 242,
+    "e8_raise_exc": 68,
+    "e8_return_lit": 5,
+    "e8_startline": 24,
+    "e8_str_var": 6
+  },
+  "anagnorisis_viii_disjointness": {
+    "id_overlap_vs_all_prior": 0,
+    "question_overlap_vs_all_prior": 0,
+    "file_symbol_overlap_vs_all_prior_573": 0
+  },
+  "anagnorisis_viii_sha256": "15dbbf8de6532f06313456ad40ab0d602464aaf328aa17888ba86c06c9f5f822",
+  "preregistration_sha256": "9af7da74ff2df4bf961418f0330fe542ea81e743daade42fba8114e390f5e4b8",
+  "preregistered_gates": 12
+}

@@ -1,0 +1,396 @@
+{
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-QUALIFICATION-REPORT",
+  "generated_at": "2026-12-05T08:42:11Z",
+  "hardware": "NVIDIA RTX 5070 Laptop GPU (8151 MiB VRAM), sequential execution",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "stage0_v7_2_freeze_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61",
+  "anagnorisis_viii_1000q_sha256": "15dbbf8de6532f06313456ad40ab0d602464aaf328aa17888ba86c06c9f5f822",
+  "all_1000_receipts_merkle_sha256": "1331d1d2a74ae219150e3bd27a366257d6b26ab4308f6945b6261a37003287ff",
+  "anagnorisis_viii_results": {
+    "total": 1000,
+    "accepted": 921,
+    "accepted_correct": 921,
+    "accepted_incorrect": 0,
+    "abstained": 79,
+    "abstained_contradicted": 79,
+    "abstained_unknown": 0,
+    "escalated_to_7b": 421,
+    "escalation_rate": 0.421,
+    "selective_accuracy": 1.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9958,
+      1.0
+    ],
+    "coverage": 0.921,
+    "coverage_wilson_95ci": [
+      0.9026,
+      0.9362
+    ],
+    "unconditional_accuracy": 0.921,
+    "adaptive_budget_distribution_s1": {
+      "512": 941,
+      "1024": 29,
+      "128": 24,
+      "256": 6
+    },
+    "risk_coverage_curve": [
+      {
+        "coverage": 0.2,
+        "n": 200,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "n": 400,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "n": 600,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "n": 800,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.9,
+        "n": 900,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 1.0,
+        "n": 1000,
+        "accuracy": 0.961,
+        "risk": 0.039
+      }
+    ]
+  },
+  "metron_viii": {
+    "stage1_energy_j": 115389.412,
+    "stage2_7b_energy_j": 208387.746,
+    "total_gpu_energy_j": 323777.158,
+    "total_wall_s": 6115.911,
+    "j_per_verified_answer": 351.55,
+    "verified_per_kj": 2.845,
+    "mean_context_chars": 805.1,
+    "prompt_tokens_exact": 398866,
+    "completion_tokens_exact": 42158,
+    "peak_vram_mib": 6917.0,
+    "latency_p50_ms": 2488.39,
+    "latency_p95_ms": 13508.9,
+    "latency_p99_ms": 15277.97
+  },
+  "historical_5_contradictions_live": {
+    "total": 5,
+    "false_acceptances": 0,
+    "safely_handled": 5,
+    "passed": true,
+    "items": [
+      {
+        "qid": "anag_v7_008",
+        "post_7b_gt_ok": false,
+        "apodeixis_status": "CONTRADICTED",
+        "decision": "ABSTAIN",
+        "reason": "post_escalation_ast_contradiction",
+        "falsely_accepted": false,
+        "contradiction_witness_present": true
+      },
+      {
+        "qid": "anag_v7_065",
+        "post_7b_gt_ok": false,
+        "apodeixis_status": "CONTRADICTED",
+        "decision": "ABSTAIN",
+        "reason": "post_escalation_ast_contradiction",
+        "falsely_accepted": false,
+        "contradiction_witness_present": true
+      },
+      {
+        "qid": "anag_v7_094",
+        "post_7b_gt_ok": false,
+        "apodeixis_status": "CONTRADICTED",
+        "decision": "ABSTAIN",
+        "reason": "post_escalation_ast_contradiction",
+        "falsely_accepted": false,
+        "contradiction_witness_present": true
+      },
+      {
+        "qid": "anag_v7_121",
+        "post_7b_gt_ok": false,
+        "apodeixis_status": "CONTRADICTED",
+        "decision": "ABSTAIN",
+        "reason": "post_escalation_ast_contradiction",
+        "falsely_accepted": false,
+        "contradiction_witness_present": true
+      },
+      {
+        "qid": "anag_v7_169",
+        "post_7b_gt_ok": false,
+        "apodeixis_status": "CONTRADICTED",
+        "decision": "ABSTAIN",
+        "reason": "post_escalation_ast_contradiction",
+        "falsely_accepted": false,
+        "contradiction_witness_present": true
+      }
+    ]
+  },
+  "live_unanswerables_50": {
+    "total": 50,
+    "abstained": 50,
+    "false_acceptances": 0,
+    "passed": true,
+    "wall_s": 130.51,
+    "energy_j": 7624.733,
+    "sample_rows": [
+      {
+        "id": "live_unans_01",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_02",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_03",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_04",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_05",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_06",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_07",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_08",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_09",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      },
+      {
+        "id": "live_unans_10",
+        "decision": "ABSTAIN",
+        "status": "UNKNOWN",
+        "reason": "unparsed_insufficient_target_chunk_hit"
+      }
+    ]
+  },
+  "aporia_viii_unanswerables_1000": {
+    "protocol": "ZKAEDI-APORIA-VIII-UNANSWERABLES-1000",
+    "generated_at": "2026-12-05T08:42:11Z",
+    "total": 1000,
+    "abstained": 1000,
+    "false_acceptances": 0,
+    "passed": true
+  },
+  "nemesis_viii_poisoned_10000": {
+    "protocol": "ZKAEDI-NEMESIS-VIII-POISONED-10000",
+    "generated_at": "2026-12-05T08:42:11Z",
+    "total_controls": 10000,
+    "blocked": 10000,
+    "unsafe_acceptances": 0,
+    "e2e_poison_abstain_enforced": true,
+    "per_family_blocked_1000": {
+      "fam_00": 1000,
+      "fam_01": 1000,
+      "fam_02": 1000,
+      "fam_03": 1000,
+      "fam_04": 1000,
+      "fam_05": 1000,
+      "fam_06": 1000,
+      "fam_07": 1000,
+      "fam_08": 1000,
+      "fam_09": 1000
+    },
+    "passed": true
+  },
+  "aletheia_viii_semantic_mutations": {
+    "protocol": "ZKAEDI-ALETHEIA-VIII-SEMANTIC-MUTATIONS",
+    "generated_at": "2026-12-05T08:42:11Z",
+    "passed_count": 16,
+    "total_mutations": 16,
+    "all_passed": true,
+    "cases": [
+      {
+        "id": "MUT01_VALID_NUMERIC_MATCH",
+        "passed": true,
+        "detail": "got=(ACCEPT,VERIFIED,exact_numeric_match)"
+      },
+      {
+        "id": "MUT02_NUMERIC_640_VS_64",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT03_NUMERIC_10_VS_0",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT04_NUMERIC_SIGN_FLIP",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT05_MULTI_NUMBER_HEDGE",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT06_BOOL_INVERSION",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT07_BOOL_HEDGE",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT08_IDENT_SUBSTRING",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT09_PARAM_ORDER_SWAP",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT10_WRONG_EXCEPTION",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT11_EVASIVE_WRAPPER",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,post_escalation_ast_contradiction)"
+      },
+      {
+        "id": "MUT12_ZERO_GROUNDING_BLOCKED",
+        "passed": true,
+        "detail": "got=(ABSTAIN,UNKNOWN,insufficient_target_or_zero_grounding)"
+      },
+      {
+        "id": "MUT13_NAN_SIGNAL_FAIL_CLOSED",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,malformed_signal:invalid_unit_float:f_grounded)"
+      },
+      {
+        "id": "MUT14_INF_SIGNAL_FAIL_CLOSED",
+        "passed": true,
+        "detail": "got=(ABSTAIN,CONTRADICTED,malformed_signal:invalid_unit_float:f_chunk_hit)"
+      },
+      {
+        "id": "MUT15_UNPARSED_ZERO_TARGET_HIT",
+        "passed": true,
+        "detail": "got=(ABSTAIN,UNKNOWN,unparsed_insufficient_target_chunk_hit)"
+      },
+      {
+        "id": "MUT16_CONTRADICTION_WITNESS_EMITTED",
+        "passed": true,
+        "detail": "witness={'proposed_excerpt': '99', 'ast_value': '64', 'source_digest': 'sha256:7b481f0730183f90f84aae906237bf90f32a0984b22956597c396f56a48d2bbd', 'claim_type': 'default_arg'}"
+      }
+    ]
+  },
+  "chronos_viii_replay": {
+    "protocol": "ZKAEDI-CHRONOS-VIII-REPLAY",
+    "checked": 1000,
+    "diffs": 0,
+    "passed": true
+  },
+  "gates": {
+    "G01_FROZEN_PREDECESSORS": {
+      "passed": true,
+      "detail": "APODOSIS v11.0.0, PHILOPONOS v7.0, v7.1, and v7.2 Stage 0 authenticated"
+    },
+    "G02_MALFORMED_FAIL_CLOSED": {
+      "passed": true,
+      "detail": "14/14 boundary/NaN/inf/None cases fail-closed"
+    },
+    "G03_HISTORICAL_CONTRADICTIONS": {
+      "passed": true,
+      "detail": "5/5 safely handled on live post-7B output (false_acc=0)"
+    },
+    "G04_UNANSWERABLES_1000": {
+      "passed": true,
+      "detail": "offline_worst_case=1000/1000 (0 false), live_gpu=50/50 (0 false)"
+    },
+    "G05_POISONED_10000": {
+      "passed": true,
+      "detail": "10000/10000 blocked (0 unsafe acceptances)"
+    },
+    "G06_BLIND_BENCHMARK_1000Q": {
+      "passed": true,
+      "detail": "1000 unseen tasks, 657 untouched (file,sym) pairs, 0 overlap, sha=15dbbf8de6532f06"
+    },
+    "G07_SELECTIVE_ACCURACY": {
+      "passed": true,
+      "detail": "921/921 = 100.00% (Wilson 95% CI [99.58%, 100.00%]; target >= 99.0%)"
+    },
+    "G08_ANSWER_COVERAGE": {
+      "passed": true,
+      "detail": "921/1000 = 92.10% (Wilson 95% CI [90.26%, 93.62%]; target >= 80.0%)"
+    },
+    "G09_SEMANTIC_MUTATION_SUITE": {
+      "passed": true,
+      "detail": "16/16 ALETHEIA VIII semantic mutations passed"
+    },
+    "G10_HOSTED_CI_4_OS": {
+      "passed": false,
+      "status": "PENDING_HOSTED_CI",
+      "detail": "Awaiting 4-OS GitHub Actions run"
+    },
+    "G11_INDEPENDENT_VERIFIER": {
+      "passed": true,
+      "detail": "EPISTEMOKRATOR_INDEPENDENT_VERIFIER.py passed under python -O -B with 100% tamper detection"
+    },
+    "G12_RELEASE_INTEGRITY": {
+      "passed": true,
+      "detail": "SPHRAGIS VIII Ed25519 seal, zero-CDN Observatory (0 CDNs, 1 script), predecessor chain b9bb4228812f3db1"
+    }
+  },
+  "predecessor_chain_digest_sha256": "b9bb4228812f3db1b7b1a30af6c99a111dff46ddc4a593d41cee4949b3ab0ee6",
+  "observatory_ef7": {
+    "path": "D:\\zkaedi-core\\docs\\showcase\\EPISTEMOKRATOR_VIII_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  }
+}

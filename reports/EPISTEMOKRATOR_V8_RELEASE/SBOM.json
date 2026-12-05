@@ -1,0 +1,28 @@
+{
+  "spdx_version": "SPDX-2.3-MINIMAL",
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-SBOM",
+  "generated_at": "2026-12-05T08:46:18Z",
+  "python_version": "3.15.2",
+  "external_python_dependencies": [],
+  "external_cdn_dependencies": [],
+  "models_evaluated": [
+    "zkaedi-prime-dpo-q4_k_m.gguf",
+    "zcc-mini-v7-q4_k_m.gguf"
+  ],
+  "anagnorisis_viii_count": 1000,
+  "anagnorisis_viii_sha256": "15dbbf8de6532f06313456ad40ab0d602464aaf328aa17888ba86c06c9f5f822",
+  "observatory_ef7": {
+    "path": "D:\\zkaedi-core\\docs\\showcase\\EPISTEMOKRATOR_VIII_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  },
+  "core_modules": [
+    "tools/zkaedi_epistemokrator_stage0.py",
+    "tools/zkaedi_epistemokrator_engine.py",
+    "tools/zkaedi_epistemokrator_gpu_runner.py",
+    "tools/zkaedi_epistemokrator_observatory.py",
+    "tools/zkaedi_epistemokrator_seal.py",
+    "tools/EPISTEMOKRATOR_INDEPENDENT_VERIFIER.py"
+  ]
+}

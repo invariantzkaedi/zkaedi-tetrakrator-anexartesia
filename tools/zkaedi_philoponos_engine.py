@@ -484,6 +484,26 @@ class AtaraxiaCalibratorV7:
     def predict_proba(self, signals: Dict[str, Any]) -> float:
         return float(self.predict_with_uncertainty(signals)["p_cal"])
 
+    @staticmethod
+    def _parse_unit_float(signals: Dict[str, Any], key: str, *, default: Optional[float] = None) -> Optional[float]:
+        """Parse finite probability/score in [0.0, 1.0]; fail closed (None) on missing, bool, NaN, inf, or bad types."""
+        if not isinstance(signals, dict):
+            return None
+        if key not in signals:
+            return default
+        raw = signals[key]
+        if raw is None or isinstance(raw, bool):
+            return None
+        if not isinstance(raw, (int, float, str)):
+            return None
+        try:
+            val = float(raw)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(val) or val < 0.0 or val > 1.0:
+            return None
+        return val
+
     def should_abstain_final(
         self,
         signals_final: Dict[str, Any],
@@ -495,15 +515,25 @@ class AtaraxiaCalibratorV7:
             return True, "retrieval_poisoning_detected"
         if not budget_ok:
             return True, "budget_or_authority_denied"
-        if float(signals_final.get("f_non_evasive", 1.0)) < 0.5:
+        if not isinstance(signals_final, dict):
+            return True, "malformed_signal_value"
+        non_ev = self._parse_unit_float(signals_final, "f_non_evasive")
+        grounded = self._parse_unit_float(signals_final, "f_grounded")
+        chunk_hit = self._parse_unit_float(signals_final, "f_chunk_hit")
+        if non_ev is None or grounded is None or chunk_hit is None:
+            return True, "malformed_signal_value"
+        if non_ev < 0.5:
             return True, "evasive_or_unsupported_reply"
-        st = _infer_ast_state(signals_final)
-        grounded = float(signals_final.get("f_grounded", 0.0))
-        chunk_hit = float(signals_final.get("f_chunk_hit", 0.0))
+        try:
+            st = _infer_ast_state(signals_final)
+        except (TypeError, ValueError):
+            return True, "malformed_signal_value"
+        if st not in ("match", "mismatch", "unparsed"):
+            return True, "malformed_signal_value"
         if st == "mismatch" and grounded < 0.25 and chunk_hit < 0.5:
             return True, "ungrounded_ast_mismatch"
-        if st == "unparsed" and grounded == 0.0 and chunk_hit == 0.0:
-            return True, "zero_evidence_grounding"
+        if st == "unparsed" and chunk_hit < 0.5:
+            return True, "unparsed_insufficient_target_chunk_hit"
         return False, "accepted"
 
     def evaluate_calibration(self, records: Sequence[Tuple[Dict[str, Any], int]]) -> Dict[str, Any]:
@@ -954,6 +984,23 @@ def run_nemesis_v7_suite(
     mc_p = mcnemar_exact_two_sided(12, 0)
     wb_lo = wilson_lower_bound(0, 21)
     _rec("NEMESIS7_NC12_STATISTICAL_SANITY", mc_p < 0.001 and wb_lo == 0.0, f"mcnemar_p={mc_p}, wilson_0_21={wb_lo}")
+
+    # NC-13: T11 unparsed insufficient-target-chunk-hit abstention + NaN/inf/None boundary fail-closed checks
+    unp_bad = {"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": 0.4999}
+    unp_good = {"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": 0.5}
+    ab_bad, rsn_bad = cal.should_abstain_final(unp_bad)
+    ab_good, rsn_good = cal.should_abstain_final(unp_good)
+    bad_vals = (float("nan"), float("inf"), float("-inf"), None, True, -0.01, 1.01, "nan")
+    malformed_all = all(
+        cal.should_abstain_final({"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": bv})
+        == (True, "malformed_signal_value")
+        for bv in bad_vals
+    )
+    _rec(
+        "NEMESIS7_NC13_UNPARSED_INSUFFICIENT_CHUNK_AND_BOUNDARIES",
+        ab_bad and (rsn_bad == "unparsed_insufficient_target_chunk_hit") and (not ab_good) and malformed_all,
+        f"bad=({ab_bad},{rsn_bad}), good=({ab_good},{rsn_good}), malformed_fail_closed={malformed_all}",
+    )
 
     passed_cnt = sum(1 for c in controls if c["passed"])
     return {

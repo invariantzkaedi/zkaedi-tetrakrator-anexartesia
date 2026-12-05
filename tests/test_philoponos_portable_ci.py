@@ -57,6 +57,22 @@ class TestPhiloponosPortableCI(unittest.TestCase):
         )
         self.assertEqual(ab["action"], "ABSTAIN")
 
+        ab_ghost, rsn_ghost = cal.should_abstain_final(
+            {"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": 0.4999}
+        )
+        self.assertTrue(ab_ghost)
+        self.assertEqual(rsn_ghost, "unparsed_insufficient_target_chunk_hit")
+        ab_real, rsn_real = cal.should_abstain_final(
+            {"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": 0.5}
+        )
+        self.assertFalse(ab_real)
+        self.assertEqual(rsn_real, "accepted")
+        for bad_val in (float("nan"), float("inf"), float("-inf"), None, True, -0.01, 1.01):
+            self.assertEqual(
+                cal.should_abstain_final({"ast_state": "unparsed", "f_non_evasive": 1.0, "f_grounded": 1.0, "f_chunk_hit": bad_val}),
+                (True, "malformed_signal_value"),
+            )
+
     def test_adaptive_budget_stats_and_frontier(self) -> None:
         b = select_adaptive_context_budget_v7(
             "What is the starting line number of sym in mod.py?",

@@ -1,0 +1,10 @@
+{
+  "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-FROZEN-RUNTIME",
+  "frozen_before_eval_at": "2026-12-05T06:42:38Z",
+  "stage0_v7_2_freeze_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61",
+  "anagnorisis_viii_1000q_sha256": "15dbbf8de6532f06313456ad40ab0d602464aaf328aa17888ba86c06c9f5f822",
+  "engine_source_sha256": "29b9453f5758ff9429d110f8977fa3828c1273e9c42b51940f2f27e9f48d7632",
+  "runner_source_sha256": "1975b76d0752677bda192aeaf05c1424059c26f118288ac04f4f74c1c2f59f83",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf"
+}
