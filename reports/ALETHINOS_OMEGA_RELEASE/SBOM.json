@@ -1,7 +1,7 @@
 {
   "spdx_version": "SPDX-2.3-MINIMAL",
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-SBOM",
-  "generated_at": "2026-12-05T22:00:30Z",
+  "generated_at": "2026-12-05T22:42:46Z",
   "python_version": "3.15.2",
   "external_python_dependencies": [],
   "external_cdn_dependencies": [],
@@ -22,9 +22,9 @@
   "hamiltonian_c_rel": "src/hamiltonian.c",
   "hamiltonian_c_sha256": "d682b05d38f74b6501f6d47b2e344bd67cb96c9f07cf805067ecd52f4c913f2b",
   "benchmark_count": 1000,
-  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
-  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
-  "receipt_merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "benchmark_sha256": "f98447c8dc8728f57b234acefb4f1bc8dfcc12fc5a8c4d8e02419bc19008dfcd",
+  "stage0_freeze_sha256": "a253b59774c744d6c56f41c044de6add61005f8fdc932e2f590e3ef9cdc30c4a",
+  "receipt_merkle_root": "cd9037905fea394bbbb74c0054497cda8cbe03aee3102b9a968dbd38fdc82d1c",
   "observatory_ef7": {
     "rel_path": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
     "external_cdn_refs": 0,

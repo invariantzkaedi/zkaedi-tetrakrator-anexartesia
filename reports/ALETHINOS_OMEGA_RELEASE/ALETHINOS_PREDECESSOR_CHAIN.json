@@ -1,8 +1,8 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-05T22:00:30Z",
+  "generated_at": "2026-12-05T22:42:46Z",
   "predecessors_count": 7,
-  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
+  "stage0_freeze_sha256": "a253b59774c744d6c56f41c044de6add61005f8fdc932e2f590e3ef9cdc30c4a",
   "predecessors": {
     "apodosis_v11_0_0": {
       "name": "APODOSIS_RELEASE",
@@ -75,5 +75,5 @@
       "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
     }
   },
-  "chain_digest_sha256": "af9ddaf25dc9fa9d0d4fdd592e207aacc201661d6956f78b0bbca1ddbdcaec1f"
+  "chain_digest_sha256": "ae02c899cc511689eaaf39c1d005145e22f3329bc15e866d7f660a446f4b52c1"
 }

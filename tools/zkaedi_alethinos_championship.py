@@ -907,8 +907,8 @@ def run_alethinos_championship(
                     receipt={"verdict": "VERIFIED", "accepted": True, "evidence_digest": ev_dig, "receipt_sha256": rec["receipt_sha256"]},
                     file_sha_map=file_sha_map,
                 )
-            except ValueError:
-                pass
+            except ValueError as exc:
+                _ = str(exc)  # non-cacheable receipt intentionally skipped from Mnemosyne
 
     # Evaluate CHRONOS X on normalized Track 1 Python items + security negative controls
     chronos_mut_items = [

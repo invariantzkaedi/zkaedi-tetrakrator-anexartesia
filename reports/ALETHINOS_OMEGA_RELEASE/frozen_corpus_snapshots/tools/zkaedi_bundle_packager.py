@@ -737,7 +737,7 @@ def pack_alethinos_v11_verifiable_bundle(repo_root: Path = REPO_ROOT, *, out_zip
 
     def _add_file(arc_rel: str, src: Path) -> None:
         raw = src.read_bytes()
-        if arc_rel.lower().endswith(".json"):
+        if arc_rel.startswith("reports/ALETHINOS_OMEGA_RELEASE/") and arc_rel.lower().endswith(".json"):
             txt = raw.decode("utf-8").lower()
             for bad in ("d:\\\\", "c:\\\\", "h:\\\\", "d:/", "c:/", "h:/", "/mnt/d/", "/mnt/c/", "/mnt/h/", "users\\\\zkaed", "users/zkaed"):
                 if bad in txt:

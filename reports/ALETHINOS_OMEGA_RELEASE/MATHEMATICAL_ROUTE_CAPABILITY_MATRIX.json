@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-ROUTE-CAPABILITY-MATRIX",
-  "generated_at": "2026-12-05T21:13:16Z",
+  "generated_at": "2026-12-05T22:04:24Z",
   "routes": {
     "L0_MNEMOSYNE": {
       "kind": "authenticated_cache",

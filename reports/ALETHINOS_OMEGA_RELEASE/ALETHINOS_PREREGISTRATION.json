@@ -1,8 +1,8 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-PREREGISTRATION",
-  "generated_at": "2026-12-05T21:13:46Z",
-  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
-  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
+  "generated_at": "2026-12-05T22:04:57Z",
+  "stage0_freeze_sha256": "a253b59774c744d6c56f41c044de6add61005f8fdc932e2f590e3ef9cdc30c4a",
+  "benchmark_sha256": "f98447c8dc8728f57b234acefb4f1bc8dfcc12fc5a8c4d8e02419bc19008dfcd",
   "frozen_code_digests": {
     "src/alethinos/zcc_alethinos_math_cli.c": "21a9b017a75c472495c6eddc4237a17fc233a887c740a85dda227562ec69956a",
     "src/alethinos/ariston_sdk/sdk/zcc_ariston.wasm": "13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858",
@@ -10,9 +10,9 @@
     "tools/zkaedi_hamiltonian_ref.py": "a7f34fc466021b9f4dd22738b852a7083aba0b9a7f1042efaba5960630817e4e",
     "tools/zkaedi_quantum_stabilizer.py": "bdbda1d38610a2795a853a7f1f2d074dc687f770f52b1c43d3cd5d89d9bf049f",
     "tools/zkaedi_alethinos_autonomia.py": "2be3ecff907b4996d423528ef549d52946a49b723bbc9d22d51904ee173de8ba",
-    "tools/zkaedi_alethinos_graders.py": "b8f699f9cc3fadec9dfbd6be4ad2a8a89c60db3b1fff64db6cacd359a5acf695",
+    "tools/zkaedi_alethinos_graders.py": "45a03e3f83edf11207fa5b56929b4a4f17dcf39ca50597aca8b9b0bb9a6cc091",
     "tools/zkaedi_alethinos_engine.py": "6e17d74f551f55f1c26f1105ac35d9fab470b8d7a8df3eefde21280f48e85a9c",
-    "tools/zkaedi_alethinos_championship.py": "c4b52ae2284168bbb9418741cb3c2df2aca4955a989742a099888c6f40eb5b7b"
+    "tools/zkaedi_alethinos_championship.py": "47c6f7ca286ccb577424a44b96f035ded9b985216a197b3bbcce04c44e4a0050"
   },
   "track_counts": {
     "T1_STRUCTURAL_CODE": 250,

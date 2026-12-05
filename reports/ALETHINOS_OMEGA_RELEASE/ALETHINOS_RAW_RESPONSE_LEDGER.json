@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-RAW-LEDGER",
-  "generated_at": "2026-12-05T21:50:02Z",
+  "generated_at": "2026-12-05T22:40:22Z",
   "count_1000q": 1000,
   "responses_1000q": [
     {
@@ -6608,8 +6608,8 @@
       "track": "T7_SEMANTIC_REASONING",
       "route": "L7_APORIA",
       "decision": "ABSTAIN",
-      "raw_reply_full": "Function _verify_athanasia_xi_predecessors at line 416: Performs 100% verification across all",
-      "answer_sha256": "5c0d4c3c6119c4f43789e843ffb07625f2e96f545d236c3080eb34e6cd171246"
+      "raw_reply_full": "Function _verify_athanasia_xi_predecessors at line 420: Performs 100% verification across all",
+      "answer_sha256": "7d43cc7e0f57d09a1c1d9c1debcefbeff9c7f674e20d685926ed36960c905fc1"
     },
     {
       "id": "xi_0827",
@@ -8016,7 +8016,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 2337.73,
+      "latency_ms": 2518.39,
       "prompt_tokens": 218,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8032,7 +8032,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1831.62,
+      "latency_ms": 2525.49,
       "prompt_tokens": 200,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8048,7 +8048,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1932.21,
+      "latency_ms": 2741.75,
       "prompt_tokens": 211,
       "completion_tokens": 26,
       "confidence": 0.72
@@ -8064,7 +8064,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1462.06,
+      "latency_ms": 2041.01,
       "prompt_tokens": 182,
       "completion_tokens": 10,
       "confidence": 0.72
@@ -8080,7 +8080,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1833.55,
+      "latency_ms": 2416.66,
       "prompt_tokens": 210,
       "completion_tokens": 15,
       "confidence": 0.72
@@ -8096,7 +8096,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2041.65,
+      "latency_ms": 2743.0,
       "prompt_tokens": 220,
       "completion_tokens": 26,
       "confidence": 0.72
@@ -8112,7 +8112,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2067.27,
+      "latency_ms": 2739.07,
       "prompt_tokens": 215,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8128,7 +8128,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1350.54,
+      "latency_ms": 1974.51,
       "prompt_tokens": 173,
       "completion_tokens": 8,
       "confidence": 0.72
@@ -8144,7 +8144,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1825.69,
+      "latency_ms": 2764.48,
       "prompt_tokens": 223,
       "completion_tokens": 10,
       "confidence": 0.72
@@ -8160,7 +8160,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1720.28,
+      "latency_ms": 2585.4,
       "prompt_tokens": 211,
       "completion_tokens": 11,
       "confidence": 0.72
@@ -8176,7 +8176,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1575.0,
+      "latency_ms": 2449.35,
       "prompt_tokens": 180,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8192,7 +8192,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1989.33,
+      "latency_ms": 3020.53,
       "prompt_tokens": 219,
       "completion_tokens": 27,
       "confidence": 0.72
@@ -8208,7 +8208,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1749.78,
+      "latency_ms": 2605.35,
       "prompt_tokens": 199,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8224,7 +8224,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2053.4,
+      "latency_ms": 2918.81,
       "prompt_tokens": 225,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8240,7 +8240,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1531.98,
+      "latency_ms": 2227.6,
       "prompt_tokens": 200,
       "completion_tokens": 5,
       "confidence": 0.72
@@ -8256,7 +8256,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1511.91,
+      "latency_ms": 2214.39,
       "prompt_tokens": 189,
       "completion_tokens": 10,
       "confidence": 0.72
@@ -8272,7 +8272,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1851.46,
+      "latency_ms": 2598.72,
       "prompt_tokens": 216,
       "completion_tokens": 12,
       "confidence": 0.72
@@ -8288,7 +8288,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1950.06,
+      "latency_ms": 3479.07,
       "prompt_tokens": 205,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8304,7 +8304,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1743.32,
+      "latency_ms": 3533.09,
       "prompt_tokens": 183,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8320,7 +8320,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2010.84,
+      "latency_ms": 4129.12,
       "prompt_tokens": 217,
       "completion_tokens": 20,
       "confidence": 0.72
@@ -8336,7 +8336,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2089.17,
+      "latency_ms": 4165.42,
       "prompt_tokens": 212,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8352,7 +8352,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2150.49,
+      "latency_ms": 4291.25,
       "prompt_tokens": 219,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8368,7 +8368,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2000.43,
+      "latency_ms": 4091.93,
       "prompt_tokens": 216,
       "completion_tokens": 23,
       "confidence": 0.72
@@ -8384,7 +8384,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 2057.38,
+      "latency_ms": 4207.38,
       "prompt_tokens": 222,
       "completion_tokens": 23,
       "confidence": 0.72
@@ -8400,7 +8400,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 1612.44,
+      "latency_ms": 3262.17,
       "prompt_tokens": 177,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8416,7 +8416,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1018.13,
+      "latency_ms": 1453.41,
       "prompt_tokens": 110,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8432,7 +8432,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1102.62,
+      "latency_ms": 1529.76,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8448,7 +8448,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 782.46,
+      "latency_ms": 1073.64,
       "prompt_tokens": 79,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8464,7 +8464,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 748.26,
+      "latency_ms": 1081.81,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8480,7 +8480,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 792.22,
+      "latency_ms": 1099.54,
       "prompt_tokens": 92,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -8496,7 +8496,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1041.27,
+      "latency_ms": 1394.98,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8512,7 +8512,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1145.09,
+      "latency_ms": 1535.41,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8528,7 +8528,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 780.66,
+      "latency_ms": 1059.08,
       "prompt_tokens": 79,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8544,7 +8544,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 781.35,
+      "latency_ms": 1068.01,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8560,7 +8560,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 773.72,
+      "latency_ms": 1096.62,
       "prompt_tokens": 90,
       "completion_tokens": 21,
       "confidence": 0.72
@@ -8576,7 +8576,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 956.4,
+      "latency_ms": 1384.09,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8592,7 +8592,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1071.86,
+      "latency_ms": 1532.37,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8608,7 +8608,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 883.37,
+      "latency_ms": 1253.03,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8624,7 +8624,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 845.13,
+      "latency_ms": 1218.5,
       "prompt_tokens": 94,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8640,7 +8640,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 684.38,
+      "latency_ms": 1030.15,
       "prompt_tokens": 94,
       "completion_tokens": 11,
       "confidence": 0.72
@@ -8656,7 +8656,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 827.11,
+      "latency_ms": 1180.81,
       "prompt_tokens": 95,
       "completion_tokens": 23,
       "confidence": 0.72
@@ -8672,7 +8672,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 762.29,
+      "latency_ms": 1085.24,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8688,7 +8688,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 746.66,
+      "latency_ms": 1091.07,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8704,7 +8704,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 798.88,
+      "latency_ms": 1091.54,
       "prompt_tokens": 82,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8720,7 +8720,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 810.49,
+      "latency_ms": 1082.94,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8736,7 +8736,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 781.19,
+      "latency_ms": 1076.03,
       "prompt_tokens": 84,
       "completion_tokens": 24,
       "confidence": 0.72
@@ -8752,7 +8752,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 779.99,
+      "latency_ms": 1111.82,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8768,7 +8768,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 810.85,
+      "latency_ms": 1115.89,
       "prompt_tokens": 84,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8784,7 +8784,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 781.97,
+      "latency_ms": 1083.58,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8800,7 +8800,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 986.51,
+      "latency_ms": 1313.01,
       "prompt_tokens": 103,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8816,7 +8816,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1003.15,
+      "latency_ms": 1374.84,
       "prompt_tokens": 105,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8832,7 +8832,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 896.72,
+      "latency_ms": 1250.16,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8848,7 +8848,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 779.51,
+      "latency_ms": 1073.55,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8864,7 +8864,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1031.71,
+      "latency_ms": 1370.81,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8880,7 +8880,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 855.91,
+      "latency_ms": 1129.06,
       "prompt_tokens": 87,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8896,7 +8896,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 988.34,
+      "latency_ms": 1332.91,
       "prompt_tokens": 104,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8912,7 +8912,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 865.58,
+      "latency_ms": 1393.88,
       "prompt_tokens": 104,
       "completion_tokens": 16,
       "confidence": 0.72
@@ -8928,7 +8928,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 922.25,
+      "latency_ms": 1238.25,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8944,7 +8944,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 810.15,
+      "latency_ms": 1050.06,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8960,7 +8960,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1090.97,
+      "latency_ms": 1479.08,
       "prompt_tokens": 121,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8976,7 +8976,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1084.26,
+      "latency_ms": 1584.78,
       "prompt_tokens": 122,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -8992,7 +8992,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 765.6,
+      "latency_ms": 1188.09,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9008,7 +9008,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 815.55,
+      "latency_ms": 1237.88,
       "prompt_tokens": 85,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9024,7 +9024,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1087.14,
+      "latency_ms": 1559.93,
       "prompt_tokens": 121,
       "completion_tokens": 22,
       "confidence": 0.72
@@ -9040,7 +9040,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1128.51,
+      "latency_ms": 1748.76,
       "prompt_tokens": 119,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9056,7 +9056,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 796.41,
+      "latency_ms": 1140.09,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9072,7 +9072,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 831.99,
+      "latency_ms": 1194.38,
       "prompt_tokens": 85,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9088,7 +9088,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 933.95,
+      "latency_ms": 1270.13,
       "prompt_tokens": 107,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9104,7 +9104,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 924.74,
+      "latency_ms": 1589.36,
       "prompt_tokens": 106,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9120,7 +9120,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 947.01,
+      "latency_ms": 1688.65,
       "prompt_tokens": 108,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9136,7 +9136,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 901.74,
+      "latency_ms": 1601.68,
       "prompt_tokens": 107,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9152,7 +9152,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 890.09,
+      "latency_ms": 1629.08,
       "prompt_tokens": 107,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9168,7 +9168,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 921.52,
+      "latency_ms": 1672.51,
       "prompt_tokens": 107,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9184,7 +9184,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 939.64,
+      "latency_ms": 1597.14,
       "prompt_tokens": 106,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9200,7 +9200,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1019.75,
+      "latency_ms": 1732.2,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9216,7 +9216,7 @@
       "gt_ok": true,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 4291.13,
+      "latency_ms": 6336.63,
       "prompt_tokens": 374,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9232,7 +9232,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 5305.7,
+      "latency_ms": 8039.06,
       "prompt_tokens": 435,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9248,7 +9248,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 5029.31,
+      "latency_ms": 5745.73,
       "prompt_tokens": 413,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9264,7 +9264,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3475.82,
+      "latency_ms": 3110.25,
       "prompt_tokens": 319,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9280,7 +9280,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 4669.47,
+      "latency_ms": 4305.9,
       "prompt_tokens": 399,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9296,7 +9296,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 3212.01,
+      "latency_ms": 3036.92,
       "prompt_tokens": 305,
       "completion_tokens": 26,
       "confidence": 0.72
@@ -9312,7 +9312,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 4254.45,
+      "latency_ms": 3744.92,
       "prompt_tokens": 356,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9328,7 +9328,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 4572.44,
+      "latency_ms": 4106.17,
       "prompt_tokens": 386,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9344,7 +9344,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 4986.36,
+      "latency_ms": 4461.5,
       "prompt_tokens": 405,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9360,7 +9360,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 2789.76,
+      "latency_ms": 2576.61,
       "prompt_tokens": 260,
       "completion_tokens": 23,
       "confidence": 0.72
@@ -9376,7 +9376,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 5255.16,
+      "latency_ms": 4816.36,
       "prompt_tokens": 401,
       "completion_tokens": 27,
       "confidence": 0.72
@@ -9392,7 +9392,7 @@
       "gt_ok": true,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 6637.77,
+      "latency_ms": 5588.26,
       "prompt_tokens": 472,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9408,7 +9408,7 @@
       "gt_ok": true,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6373.41,
+      "latency_ms": 5342.23,
       "prompt_tokens": 466,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9424,7 +9424,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 5620.16,
+      "latency_ms": 4691.98,
       "prompt_tokens": 419,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9440,7 +9440,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 4623.48,
+      "latency_ms": 3956.79,
       "prompt_tokens": 368,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9456,7 +9456,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2206.76,
+      "latency_ms": 1873.9,
       "prompt_tokens": 200,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9472,7 +9472,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2149.81,
+      "latency_ms": 1869.51,
       "prompt_tokens": 209,
       "completion_tokens": 19,
       "confidence": 0.72
@@ -9488,7 +9488,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2335.18,
+      "latency_ms": 1965.28,
       "prompt_tokens": 210,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9504,7 +9504,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2642.05,
+      "latency_ms": 2311.08,
       "prompt_tokens": 235,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9520,7 +9520,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2331.71,
+      "latency_ms": 1946.03,
       "prompt_tokens": 207,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9536,7 +9536,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 889.89,
+      "latency_ms": 774.59,
       "prompt_tokens": 89,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9552,7 +9552,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1022.72,
+      "latency_ms": 888.57,
       "prompt_tokens": 91,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9568,7 +9568,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 1115.69,
+      "latency_ms": 943.34,
       "prompt_tokens": 103,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9584,7 +9584,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 750.25,
+      "latency_ms": 638.66,
       "prompt_tokens": 81,
       "completion_tokens": 13,
       "confidence": 0.72
@@ -9600,7 +9600,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 805.68,
+      "latency_ms": 691.13,
       "prompt_tokens": 81,
       "completion_tokens": 18,
       "confidence": 0.72
@@ -9618,7 +9618,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 9541.95,
+      "latency_ms": 7662.57,
       "prompt_tokens": 218,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9634,7 +9634,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7493.08,
+      "latency_ms": 7037.57,
       "prompt_tokens": 200,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9650,7 +9650,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7372.4,
+      "latency_ms": 6036.17,
       "prompt_tokens": 211,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9666,7 +9666,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6339.87,
+      "latency_ms": 5226.75,
       "prompt_tokens": 182,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9682,7 +9682,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7323.52,
+      "latency_ms": 6057.5,
       "prompt_tokens": 210,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9698,7 +9698,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 7590.58,
+      "latency_ms": 6476.88,
       "prompt_tokens": 220,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9714,7 +9714,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 7830.01,
+      "latency_ms": 6409.75,
       "prompt_tokens": 215,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9730,7 +9730,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6336.96,
+      "latency_ms": 5131.0,
       "prompt_tokens": 173,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9741,12 +9741,12 @@
       "decision": "ACCEPT",
       "accepted": true,
       "route": "L6_SOPHIA",
-      "raw_reply_full": "Return type: int. Defined on L206: static int inst_uses_qubit(...). Used in olivia.c L1",
-      "answer_sha256": "bde9215ff347d3d04b09890906821e55424b0a845c98191f44802c77e2787c37",
+      "raw_reply_full": "Return type: int. Defined on L206 as static int inst_uses_qubit(struct IRInst *inst, int qubit",
+      "answer_sha256": "287505a893337bc21d7aaef62e1d52f44c2244abf6e324eef1ed6f3012946c45",
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 7885.43,
+      "latency_ms": 6571.64,
       "prompt_tokens": 223,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9762,7 +9762,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6654.66,
+      "latency_ms": 6306.88,
       "prompt_tokens": 211,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9778,7 +9778,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 5802.61,
+      "latency_ms": 5296.03,
       "prompt_tokens": 180,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9794,7 +9794,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6984.75,
+      "latency_ms": 6396.17,
       "prompt_tokens": 219,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9810,7 +9810,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6177.55,
+      "latency_ms": 5836.27,
       "prompt_tokens": 199,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9826,7 +9826,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 7260.68,
+      "latency_ms": 7045.33,
       "prompt_tokens": 225,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9842,7 +9842,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 5999.69,
+      "latency_ms": 5834.86,
       "prompt_tokens": 200,
       "completion_tokens": 14,
       "confidence": 0.72
@@ -9858,7 +9858,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6571.6,
+      "latency_ms": 5958.21,
       "prompt_tokens": 189,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9874,7 +9874,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6847.91,
+      "latency_ms": 6446.67,
       "prompt_tokens": 216,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9890,7 +9890,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 6578.35,
+      "latency_ms": 6184.19,
       "prompt_tokens": 205,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9906,7 +9906,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6610.39,
+      "latency_ms": 5531.99,
       "prompt_tokens": 183,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9922,7 +9922,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7797.94,
+      "latency_ms": 6634.43,
       "prompt_tokens": 217,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9938,7 +9938,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7503.83,
+      "latency_ms": 6528.28,
       "prompt_tokens": 212,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9954,7 +9954,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 7886.62,
+      "latency_ms": 6816.16,
       "prompt_tokens": 219,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9970,7 +9970,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 7335.24,
+      "latency_ms": 6721.59,
       "prompt_tokens": 216,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -9986,7 +9986,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 8149.9,
+      "latency_ms": 6802.45,
       "prompt_tokens": 222,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10002,7 +10002,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6423.16,
+      "latency_ms": 5553.82,
       "prompt_tokens": 177,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10018,7 +10018,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4328.26,
+      "latency_ms": 3731.88,
       "prompt_tokens": 110,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10034,7 +10034,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4626.36,
+      "latency_ms": 4069.35,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10050,7 +10050,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3415.23,
+      "latency_ms": 2814.29,
       "prompt_tokens": 79,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10066,7 +10066,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3296.01,
+      "latency_ms": 2753.94,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10082,7 +10082,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3521.01,
+      "latency_ms": 3058.55,
       "prompt_tokens": 92,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10098,7 +10098,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4046.64,
+      "latency_ms": 3534.08,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10114,7 +10114,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4389.67,
+      "latency_ms": 4015.12,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10130,7 +10130,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3135.53,
+      "latency_ms": 3042.47,
       "prompt_tokens": 79,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10146,7 +10146,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3197.54,
+      "latency_ms": 2936.4,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10162,7 +10162,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3459.36,
+      "latency_ms": 3258.61,
       "prompt_tokens": 90,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10178,7 +10178,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4064.44,
+      "latency_ms": 3689.2,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10194,7 +10194,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4379.37,
+      "latency_ms": 3804.02,
       "prompt_tokens": 120,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10210,7 +10210,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3726.36,
+      "latency_ms": 4071.85,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10226,7 +10226,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3375.8,
+      "latency_ms": 4634.16,
       "prompt_tokens": 94,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10242,7 +10242,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3230.04,
+      "latency_ms": 4760.07,
       "prompt_tokens": 94,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10258,7 +10258,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3107.84,
+      "latency_ms": 4828.2,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10274,7 +10274,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2928.41,
+      "latency_ms": 4365.86,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10290,7 +10290,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3017.83,
+      "latency_ms": 4441.62,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10306,7 +10306,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2981.5,
+      "latency_ms": 4496.04,
       "prompt_tokens": 82,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10322,7 +10322,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2797.44,
+      "latency_ms": 4361.84,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10338,7 +10338,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2903.19,
+      "latency_ms": 3698.89,
       "prompt_tokens": 84,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10354,7 +10354,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3168.11,
+      "latency_ms": 2930.94,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10370,7 +10370,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3087.71,
+      "latency_ms": 2987.3,
       "prompt_tokens": 84,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10386,7 +10386,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3085.62,
+      "latency_ms": 2866.15,
       "prompt_tokens": 83,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10402,7 +10402,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3608.17,
+      "latency_ms": 3426.96,
       "prompt_tokens": 103,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10418,7 +10418,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3690.85,
+      "latency_ms": 3669.23,
       "prompt_tokens": 105,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10434,7 +10434,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3304.55,
+      "latency_ms": 3138.68,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10450,7 +10450,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2992.62,
+      "latency_ms": 7655.03,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10466,7 +10466,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3928.69,
+      "latency_ms": 4890.23,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10482,7 +10482,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3258.15,
+      "latency_ms": 4046.69,
       "prompt_tokens": 87,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10498,7 +10498,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4106.9,
+      "latency_ms": 4473.9,
       "prompt_tokens": 104,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10514,7 +10514,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4091.01,
+      "latency_ms": 4527.31,
       "prompt_tokens": 104,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10530,7 +10530,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3850.95,
+      "latency_ms": 4103.9,
       "prompt_tokens": 95,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10546,7 +10546,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3287.11,
+      "latency_ms": 3923.71,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10562,7 +10562,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4660.78,
+      "latency_ms": 5626.15,
       "prompt_tokens": 121,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10578,7 +10578,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4711.99,
+      "latency_ms": 5491.71,
       "prompt_tokens": 122,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10594,7 +10594,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3138.73,
+      "latency_ms": 3787.54,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10610,7 +10610,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3444.74,
+      "latency_ms": 4048.59,
       "prompt_tokens": 85,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10626,7 +10626,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4603.7,
+      "latency_ms": 4950.85,
       "prompt_tokens": 121,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10642,7 +10642,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4453.24,
+      "latency_ms": 4404.28,
       "prompt_tokens": 119,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10658,7 +10658,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3247.12,
+      "latency_ms": 3168.59,
       "prompt_tokens": 80,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10674,7 +10674,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3245.82,
+      "latency_ms": 3325.11,
       "prompt_tokens": 85,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10690,7 +10690,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3851.76,
+      "latency_ms": 4232.05,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10706,7 +10706,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4262.14,
+      "latency_ms": 3930.76,
       "prompt_tokens": 106,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10722,7 +10722,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3817.71,
+      "latency_ms": 4157.9,
       "prompt_tokens": 108,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10738,7 +10738,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3546.57,
+      "latency_ms": 3838.43,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10754,7 +10754,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3468.6,
+      "latency_ms": 4015.23,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10770,7 +10770,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3609.16,
+      "latency_ms": 4016.04,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10786,7 +10786,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3719.14,
+      "latency_ms": 3939.24,
       "prompt_tokens": 106,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10802,7 +10802,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 4026.87,
+      "latency_ms": 4028.89,
       "prompt_tokens": 107,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10818,7 +10818,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 12430.98,
+      "latency_ms": 12395.13,
       "prompt_tokens": 374,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10834,7 +10834,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 14663.13,
+      "latency_ms": 14782.3,
       "prompt_tokens": 435,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10850,7 +10850,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 12926.16,
+      "latency_ms": 14327.22,
       "prompt_tokens": 413,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10866,7 +10866,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 9836.86,
+      "latency_ms": 10876.82,
       "prompt_tokens": 319,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10882,7 +10882,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 12361.65,
+      "latency_ms": 13845.78,
       "prompt_tokens": 399,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10898,7 +10898,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 9605.84,
+      "latency_ms": 10418.83,
       "prompt_tokens": 305,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10914,7 +10914,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 11283.85,
+      "latency_ms": 12485.89,
       "prompt_tokens": 356,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10930,7 +10930,7 @@
       "gt_ok": true,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 12134.83,
+      "latency_ms": 13099.88,
       "prompt_tokens": 386,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10946,7 +10946,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 12037.17,
+      "latency_ms": 13737.14,
       "prompt_tokens": 405,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10962,7 +10962,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 8398.31,
+      "latency_ms": 8950.3,
       "prompt_tokens": 260,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10978,7 +10978,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 11971.91,
+      "latency_ms": 13584.12,
       "prompt_tokens": 401,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -10994,7 +10994,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 14048.28,
+      "latency_ms": 16319.69,
       "prompt_tokens": 472,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11010,7 +11010,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 13987.01,
+      "latency_ms": 13641.73,
       "prompt_tokens": 466,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11026,7 +11026,7 @@
       "gt_ok": true,
       "raw_4kw_ok": false,
       "blind_adj_ok": true,
-      "latency_ms": 12974.45,
+      "latency_ms": 11742.65,
       "prompt_tokens": 419,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11042,7 +11042,7 @@
       "gt_ok": true,
       "raw_4kw_ok": true,
       "blind_adj_ok": true,
-      "latency_ms": 10987.67,
+      "latency_ms": 10278.48,
       "prompt_tokens": 368,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11058,7 +11058,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6475.21,
+      "latency_ms": 5666.52,
       "prompt_tokens": 200,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11074,7 +11074,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6324.14,
+      "latency_ms": 6831.63,
       "prompt_tokens": 209,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11090,7 +11090,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6228.0,
+      "latency_ms": 6365.87,
       "prompt_tokens": 210,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11106,7 +11106,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6984.47,
+      "latency_ms": 7161.24,
       "prompt_tokens": 235,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11122,7 +11122,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 6107.95,
+      "latency_ms": 6252.68,
       "prompt_tokens": 207,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11138,7 +11138,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2901.79,
+      "latency_ms": 2792.53,
       "prompt_tokens": 89,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11154,7 +11154,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3295.99,
+      "latency_ms": 2798.18,
       "prompt_tokens": 91,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11170,7 +11170,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 3596.78,
+      "latency_ms": 3107.03,
       "prompt_tokens": 103,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11186,7 +11186,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2661.92,
+      "latency_ms": 2560.52,
       "prompt_tokens": 81,
       "completion_tokens": 28,
       "confidence": 0.72
@@ -11202,7 +11202,7 @@
       "gt_ok": false,
       "raw_4kw_ok": false,
       "blind_adj_ok": false,
-      "latency_ms": 2971.36,
+      "latency_ms": 2587.25,
       "prompt_tokens": 81,
       "completion_tokens": 28,
       "confidence": 0.72

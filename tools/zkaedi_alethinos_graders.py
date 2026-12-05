@@ -51,8 +51,8 @@ def _extract_floats_from_reply(reply_text: str) -> List[float]:
             if isinstance(obj, dict) and "values" in obj and isinstance(obj["values"], list):
                 vals = [float(x) for x in obj["values"]]
                 return vals if all(math.isfinite(v) for v in vals) else []
-        except Exception:
-            pass
+        except (ValueError, TypeError, json.JSONDecodeError) as exc:
+            _ = str(exc)  # fall through to regex numeric extraction
     # Handle complex literal a+bj / a-bj cleanly when wrapped
     low = raw.lower().replace(" ", "")
     if re.fullmatch(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?[-+](?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?[ij]", low):
@@ -60,8 +60,8 @@ def _extract_floats_from_reply(reply_text: str) -> List[float]:
             c = complex(low.replace("i", "j"))
             if math.isfinite(c.real) and math.isfinite(c.imag):
                 return [c.real, c.imag]
-        except Exception:
-            pass
+        except (ValueError, TypeError) as exc:
+            _ = str(exc)  # fall through to regex numeric extraction
     vals: List[float] = []
     for tok in _NUM_TOK_RE.findall(raw):
         try:

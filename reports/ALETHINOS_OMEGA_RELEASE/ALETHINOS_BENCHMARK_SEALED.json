@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-BENCHMARK",
-  "generated_at": "2026-12-05T21:13:42Z",
+  "generated_at": "2026-12-05T22:04:51Z",
   "count": 1000,
   "paired_100_ids": [
     "xi_0001",
@@ -207,7 +207,7 @@
     "src/zk/zk_stark_engine.c": "1467f96fdd10efbd3bf6f5b952a78b10e5ffe2773460af6f35a08dd4eefb77d3",
     "src/zkaedi_fpx.c": "3596eeb21112ddee327971dbe50f6137babdb4843cc484f5e8040b4a058dcd2a",
     "src/zld.c": "85f70ff362d279d3b32dd359bf306dee58e31e4f9d11b0a4120b9e49d05a2d20",
-    "tools/ALETHINOS_INDEPENDENT_VERIFIER.py": "ea1adddd050dffbfb669cc05f02d3e89fe5878811d7b18aa1fdfd75e7ede7391",
+    "tools/ALETHINOS_INDEPENDENT_VERIFIER.py": "21660a17a92b69217bff9694284c13c3ac6abeb1151e7963c619402f903868ba",
     "tools/ANEXARTESIA_VERIFY.py": "3d54b5d454e4ac30b5199a8594b4e2e95b7b127eacb7f2fd14fbd8e0e02564f1",
     "tools/EPISTEMOKRATOR_INDEPENDENT_VERIFIER.py": "a3c7c8d6214bac35425730b741362d9de8667e61f4a686f6aa9fa9992ca40d7a",
     "tools/PANTOGNOSIS_INDEPENDENT_VERIFIER.py": "36e05e855a2b785fb2a944b8b0319efeeb5ba5a612023c4fbb733c999388063d",
@@ -225,7 +225,7 @@
     "tools/zkaedi_apodosis_kleidokrator.py": "6845425dd02d4251a10d1f1677873315b555d8b9bf0b7911674a2f8862a80557",
     "tools/zkaedi_apodosis_tartarus.py": "a238522a63f5d430439237324ecd97dd36977933f4a2df65f8eab72ce683acd2",
     "tools/zkaedi_aporia6_engine.py": "ea4c8ec5813dafb8fd7a824267c6b3237e479aaa8bf0909d7406049688169d0e",
-    "tools/zkaedi_bundle_packager.py": "cd0b98cc7137fd9a95a7713330ecdae354e227cd285b2100ab3a86c189c8c8a7",
+    "tools/zkaedi_bundle_packager.py": "4c6a50e94db8d94a5352620d686667bb6caccec939bd4044b2bf361259ccb3d4",
     "tools/zkaedi_catalyst_evolution_triton.py": "7d3c68cf1eccfe50b513f597300d99877e4a2d635a275bcf58b6855259e57e24",
     "tools/zkaedi_catalyst_triton_worker.py": "06c2b81974647d59a9697cb9566574876cd093833e5e70445649c33e9b069656",
     "tools/zkaedi_cli.py": "c6d21c63b34d3dcf40a0e397d3e44ee61a7033eb2a74aeabbf5161c2e023c94f",

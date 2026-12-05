@@ -308,15 +308,19 @@ def _verify_wasm_exports_standalone(wasm_path: Path) -> Tuple[bool, str, int]:
         return False, f"wasm_parse_error:{exc}", len(data)
 
     req = (
-        "zcc_c_add_re",
+        "zcc_c_add",
+        "zcc_c_div",
         "zcc_fft_radix2",
         "zcc_lu_solve",
-        "zcc_rk4_step",
-        "zcc_dual_sin",
+        "zcc_mat_mul",
+        "wasm_quad_demo",
+        "wasm_rk4_demo_ptr",
+        "wasm_dual_sin_exp_val",
+        "wasm_dual_sin_exp_deriv",
         "zcc_schrodinger_cayley_step",
-        "zcc_hyper_real",
+        "zcc_hyper_signal_real",
     )
-    if not has_code or not all(r in exports for r in req):
+    if not has_code or len(exports) < 120 or not all(r in exports for r in req):
         return False, f"missing_ariston_wasm_code_or_exports", len(data)
     return True, "ok", len(data)
 

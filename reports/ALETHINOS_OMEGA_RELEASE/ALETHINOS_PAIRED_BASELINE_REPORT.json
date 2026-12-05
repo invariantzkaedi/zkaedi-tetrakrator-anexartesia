@@ -54,11 +54,11 @@
         "risk": 0.75
       }
     ],
-    "gpu_energy_j": 9353.376,
+    "gpu_energy_j": 11263.63,
     "estimated_15w_cpu_j": 0.0,
-    "wall_s": 178.556,
+    "wall_s": 223.346,
     "completion_tokens": 2441,
-    "gpu_j_per_correct_answer": 374.14
+    "gpu_j_per_correct_answer": 450.55
   },
   "B2_STANDALONE_7B_RAG": {
     "model": "B2_STANDALONE_7B_RAG",
@@ -113,11 +113,11 @@
         "risk": 0.77
       }
     ],
-    "gpu_energy_j": 29935.018,
+    "gpu_energy_j": 28898.967,
     "estimated_15w_cpu_j": 0.0,
-    "wall_s": 586.891,
+    "wall_s": 593.262,
     "completion_tokens": 2786,
-    "gpu_j_per_correct_answer": 1301.52
+    "gpu_j_per_correct_answer": 1256.48
   },
   "B3_DETERMINISTIC_LOGOS_ONLY": {
     "model": "B3_DETERMINISTIC_LOGOS_ONLY",
@@ -290,10 +290,10 @@
         "risk": 0.05
       }
     ],
-    "gpu_energy_j": 9277.305,
-    "estimated_15w_cpu_j": 29.227,
-    "wall_s": 191.277,
+    "gpu_energy_j": 9109.801,
+    "estimated_15w_cpu_j": 26.993,
+    "wall_s": 172.55,
     "completion_tokens": 0,
-    "gpu_j_per_correct_answer": 109.14
+    "gpu_j_per_correct_answer": 107.17
   }
 }

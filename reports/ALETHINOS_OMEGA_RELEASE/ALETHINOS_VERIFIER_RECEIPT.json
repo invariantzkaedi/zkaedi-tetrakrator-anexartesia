@@ -1,9 +1,9 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-VERIFIER-RECEIPT",
-  "verified_at": "2026-12-05T22:00:30Z",
+  "verified_at": "2026-12-05T22:42:45Z",
   "ok": true,
-  "pre_ci_mode": false,
-  "hashed_files_checked": 192,
+  "pre_ci_mode": true,
+  "hashed_files_checked": 190,
   "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "openssl_ed25519_ok": null,
   "sphragis_xi_self_test": {
@@ -12,9 +12,9 @@
     "negative_total": 6,
     "all_passed": true
   },
-  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
+  "stage0_freeze_sha256": "a253b59774c744d6c56f41c044de6add61005f8fdc932e2f590e3ef9cdc30c4a",
   "snapshot_files_verified": 169,
-  "merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "merkle_root": "cd9037905fea394bbbb74c0054497cda8cbe03aee3102b9a968dbd38fdc82d1c",
   "merkle_receipts_verified": 1000,
   "merkle_proofs_verified": 1000,
   "raw_ledger_entries_verified": 1000,
@@ -23,7 +23,7 @@
   "relative_paths_only": true,
   "athanasia_7_predecessors_files_verified": 94,
   "ariston_sdk_files_verified": 22,
-  "sha256sums_sha256": "9e241b213ae406318832104a91fc227dca493027561afc763f75134b29e8657b",
+  "sha256sums_sha256": "32e4c237ac427b55b436186929942d0f40f80de05c4dab6983541987e871e203",
   "tamper_mutations": {
     "total_mutations": 8,
     "passed_mutations": 8,

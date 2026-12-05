@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-AUTONOMIA-XI-KERNEL-REGISTRY",
-  "generated_at": "2026-12-05T21:13:16Z",
+  "generated_at": "2026-12-05T22:04:24Z",
   "ariston_sdk_manifest_entries": 22,
   "ariston_sdk_manifest_sha256": "5d6294e001781409aeebbd72dc75a2d15c36db80f2b4f489727c26e3fc0eff64",
   "ariston_wasm_exports": {

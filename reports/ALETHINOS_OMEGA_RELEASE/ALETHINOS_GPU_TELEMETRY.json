@@ -1,52 +1,52 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-GPU-TELEMETRY",
-  "generated_at": "2026-12-05T21:50:02Z",
+  "generated_at": "2026-12-05T22:40:22Z",
   "segments": {
     "B1_standalone_1_5b_100q": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 577,
-      "duration_s": 178.499,
-      "energy_j": 9353.376,
-      "mean_power_w": 52.4,
-      "peak_vram_mib": 3339.0
+      "sample_count": 742,
+      "duration_s": 223.296,
+      "energy_j": 11263.63,
+      "mean_power_w": 50.44,
+      "peak_vram_mib": 4348.0
     },
     "B2_standalone_7b_100q": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 1876,
-      "duration_s": 586.817,
-      "energy_j": 29935.018,
-      "mean_power_w": 51.01,
-      "peak_vram_mib": 7152.0
+      "sample_count": 1870,
+      "duration_s": 593.216,
+      "energy_j": 28898.967,
+      "mean_power_w": 48.72,
+      "peak_vram_mib": 7428.0
     },
     "T7_1_5b_100q": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 1453,
-      "duration_s": 440.471,
-      "energy_j": 22827.602,
-      "mean_power_w": 51.83,
-      "peak_vram_mib": 3628.0
+      "sample_count": 1410,
+      "duration_s": 426.451,
+      "energy_j": 22382.439,
+      "mean_power_w": 52.49,
+      "peak_vram_mib": 3766.0
     },
     "T7_7b_escalations": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 1773,
-      "duration_s": 549.969,
-      "energy_j": 26682.007,
-      "mean_power_w": 48.52,
-      "peak_vram_mib": 7281.0
+      "sample_count": 1634,
+      "duration_s": 494.938,
+      "energy_j": 26402.439,
+      "mean_power_w": 53.34,
+      "peak_vram_mib": 7080.0
     },
     "live_unanswerables_50": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 364,
-      "duration_s": 110.024,
-      "energy_j": 5167.629,
-      "mean_power_w": 46.97,
-      "peak_vram_mib": 3388.0
+      "sample_count": 317,
+      "duration_s": 95.899,
+      "energy_j": 4719.464,
+      "mean_power_w": 49.21,
+      "peak_vram_mib": 3680.0
     }
   },
-  "peak_vram_mib": 7281.0
+  "peak_vram_mib": 7428.0
 }

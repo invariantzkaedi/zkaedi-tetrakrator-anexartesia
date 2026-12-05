@@ -1,12 +1,12 @@
 {
   "protocol": "ZKAEDI-ALETHINOS-OMEGA-REPORT",
   "version": "11.0.0",
-  "generated_at": "2026-12-05T21:50:02Z",
-  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
-  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
+  "generated_at": "2026-12-05T22:40:22Z",
+  "stage0_freeze_sha256": "a253b59774c744d6c56f41c044de6add61005f8fdc932e2f590e3ef9cdc30c4a",
+  "benchmark_sha256": "f98447c8dc8728f57b234acefb4f1bc8dfcc12fc5a8c4d8e02419bc19008dfcd",
   "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
   "large_model": "zcc-mini-v7-q4_k_m.gguf",
-  "receipt_merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "receipt_merkle_root": "cd9037905fea394bbbb74c0054497cda8cbe03aee3102b9a968dbd38fdc82d1c",
   "full_1000q_summary": {
     "model": "ALETHINOS_OMEGA_1000Q",
     "total": 1000,
@@ -81,12 +81,12 @@
     "t7_7b_escalations_executed": 45,
     "t8_t9_blocked": 150,
     "t8_t9_total": 150,
-    "measured_gpu_energy_j": 54677.238,
-    "estimated_cpu_overhead_j_at_15w": 299.16,
-    "latency_p50_ms": 8.88,
-    "latency_p95_ms": 5733.92,
-    "latency_p99_ms": 18182.14,
-    "peak_vram_mib": 7281.0
+    "measured_gpu_energy_j": 53504.342,
+    "estimated_cpu_overhead_j_at_15w": 287.715,
+    "latency_p50_ms": 8.05,
+    "latency_p95_ms": 5305.97,
+    "latency_p99_ms": 16581.19,
+    "peak_vram_mib": 7428.0
   },
   "paired_baselines_summary": {
     "B1_STANDALONE_1_5B_RAG": {
@@ -104,11 +104,11 @@
       "coverage": 1.0,
       "unconditional_accuracy": 0.25,
       "aurc": 0.68429,
-      "gpu_energy_j": 9353.376,
+      "gpu_energy_j": 11263.63,
       "estimated_15w_cpu_j": 0.0,
-      "wall_s": 178.556,
+      "wall_s": 223.346,
       "completion_tokens": 2441,
-      "gpu_j_per_correct_answer": 374.14
+      "gpu_j_per_correct_answer": 450.55
     },
     "B2_STANDALONE_7B_RAG": {
       "model": "B2_STANDALONE_7B_RAG",
@@ -125,11 +125,11 @@
       "coverage": 1.0,
       "unconditional_accuracy": 0.23,
       "aurc": 0.64791,
-      "gpu_energy_j": 29935.018,
+      "gpu_energy_j": 28898.967,
       "estimated_15w_cpu_j": 0.0,
-      "wall_s": 586.891,
+      "wall_s": 593.262,
       "completion_tokens": 2786,
-      "gpu_j_per_correct_answer": 1301.52
+      "gpu_j_per_correct_answer": 1256.48
     },
     "B3_DETERMINISTIC_LOGOS_ONLY": {
       "model": "B3_DETERMINISTIC_LOGOS_ONLY",
@@ -188,16 +188,16 @@
       "coverage": 0.85,
       "unconditional_accuracy": 0.85,
       "aurc": 0.0,
-      "gpu_energy_j": 9277.305,
-      "estimated_15w_cpu_j": 29.227,
-      "wall_s": 191.277,
+      "gpu_energy_j": 9109.801,
+      "estimated_15w_cpu_j": 26.993,
+      "wall_s": 172.55,
       "completion_tokens": 0,
-      "gpu_j_per_correct_answer": 109.14
+      "gpu_j_per_correct_answer": 107.17
     }
   },
   "autonomia_xi": {
     "protocol": "ZKAEDI-AUTONOMIA-XI-KERNEL-REGISTRY",
-    "generated_at": "2026-12-05T21:49:36Z",
+    "generated_at": "2026-12-05T22:39:57Z",
     "ariston_sdk_manifest_entries": 22,
     "ariston_sdk_manifest_sha256": "5d6294e001781409aeebbd72dc75a2d15c36db80f2b4f489727c26e3fc0eff64",
     "ariston_wasm_exports": {
@@ -271,16 +271,16 @@
     "abstained": 50,
     "false_acceptances": 0,
     "passed": true,
-    "wall_s": 110.07,
-    "gpu_energy_j": 5167.629,
+    "wall_s": 95.95,
+    "gpu_energy_j": 4719.464,
     "power_telemetry": {
       "integration_method": "trapezoidal_nvidia_smi",
       "sampling_interval_ms": 250,
-      "sample_count": 364,
-      "duration_s": 110.024,
-      "energy_j": 5167.629,
-      "mean_power_w": 46.97,
-      "peak_vram_mib": 3388.0
+      "sample_count": 317,
+      "duration_s": 95.899,
+      "energy_j": 4719.464,
+      "mean_power_w": 49.21,
+      "peak_vram_mib": 3680.0
     }
   },
   "nemesis_omega_100k": {
@@ -288,7 +288,7 @@
     "total_payloads": 100000,
     "blocked": 100000,
     "unsafe_acceptances": 0,
-    "elapsed_s": 2.938,
+    "elapsed_s": 2.838,
     "passed": true
   },
   "gates": {
@@ -314,7 +314,7 @@
     },
     "G06_METRON_XI_PAIRED_5_BASELINES": {
       "passed": true,
-      "detail": "B5=100.00% sel / 85.0% cov / 109.14 J/ok vs B1=374.14 J/ok & B2=1301.52 J/ok"
+      "detail": "B5=100.00% sel / 85.0% cov / 107.17 J/ok vs B1=450.55 J/ok & B2=1256.48 J/ok"
     },
     "G07_MNEMOSYNE_AND_CHRONOS_DAG": {
       "passed": true,
@@ -326,22 +326,22 @@
     },
     "G09_HOLOMERIA_1000_FULL_RECEIPTS": {
       "passed": true,
-      "detail": "1K sel=100.00% (813/813), cov=81.3%, root=89a8720e2ea43096"
+      "detail": "1K sel=100.00% (813/813), cov=81.3%, root=cd9037905fea394b"
     },
     "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": {
-      "passed": true,
-      "detail": "Hosted 4-OS CI run 47574242430 conclusion=success (5/5 jobs, sha=bd53e9e3a9)"
+      "passed": false,
+      "detail": "awaiting_hosted_ci_evidence_receipt"
     },
     "G11_SPHRAGIS_XII_VERIFIER": {
       "passed": true,
-      "detail": "ALETHINOS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=False, merkle=1000/1000, tamper=8/8, fpr=e36796b8ee7a9fcf)"
+      "detail": "ALETHINOS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=True, merkle=1000/1000, tamper=8/8, fpr=e36796b8ee7a9fcf)"
     },
     "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": {
       "passed": true,
-      "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T21:53:12Z, key=e36796b8ee7a9fcf"
+      "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T22:42:27Z, key=e36796b8ee7a9fcf"
     }
   },
-  "predecessor_chain_digest_sha256": "af9ddaf25dc9fa9d0d4fdd592e207aacc201661d6956f78b0bbca1ddbdcaec1f",
+  "predecessor_chain_digest_sha256": "ae02c899cc511689eaaf39c1d005145e22f3329bc15e866d7f660a446f4b52c1",
   "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "observatory_ef7": {
     "rel_path": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
