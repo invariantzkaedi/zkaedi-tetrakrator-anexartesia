@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZCC ARISTON Ω — Numerical Performance &amp; Mathematical Independence Observatory</title>
+<style>
+:root {
+  --bg: #05080f;
+  --panel: #0b1220;
+  --panel2: #111b2e;
+  --border: #1e2f4a;
+  --text: #e6eef9;
+  --muted: #8ea5c4;
+  --teal: #14b8a6;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --emerald: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at top right, #10203a 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 18, 32, 0.94);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header h1 { font-size: 1.25rem; color: var(--teal); letter-spacing: 0.04em; }
+header .sub { font-size: 0.78rem; color: var(--muted); }
+nav.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-wrap: wrap;
+}
+button.tab-btn {
+  background: var(--panel2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+button.tab-btn.active {
+  color: #031514;
+  background: var(--teal);
+  border-color: var(--teal);
+  font-weight: 700;
+}
+main { padding: 24px 28px; max-width: 1480px; margin: 0 auto; }
+section.tab-panel { display: none; }
+section.tab-panel.active { display: block; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.kpi-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+.kpi-val { font-size: 1.4rem; font-weight: 700; color: var(--cyan); }
+.kpi-sub { font-size: 0.72rem; color: var(--emerald); margin-top: 4px; }
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+.pill-ok { background: rgba(16,185,129,0.18); color: var(--emerald); border: 1px solid rgba(16,185,129,0.45); }
+.pill-warn { background: rgba(245,158,11,0.18); color: var(--amber); border: 1px solid rgba(245,158,11,0.45); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 18px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 10px; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--teal); font-size: 0.72rem; text-transform: uppercase; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+input[type="text"], select {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+canvas { display: block; background: #04070d; border: 1px solid var(--border); border-radius: 8px; max-width: 100%; }
+.mono-sm { font-size: 0.73rem; color: var(--muted); word-break: break-word; }
+h2 { font-size: 1rem; color: var(--teal); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ZCC ARISTON Ω — NUMERICAL PERFORMANCE &amp; MATHEMATICAL INDEPENDENCE</h1>
+    <div class="sub">47/47 Native &times; 47/47 WASM32 (0 Imports) · 120-Digit Stratified Oracle · Assembly Forensics · 7 Scientific Apps</div>
+  </div>
+  <div class="pill pill-ok">ANAMNESIS 20/20 &amp; MATHEMATIKON 20/20 PRESERVED</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="overview">Overview &amp; 47/47 Coverage</button>
+  <button class="tab-btn" data-tab="forensics">Compiler &amp; Assembly Forensics</button>
+  <button class="tab-btn" data-tab="accuracy">Stratified Accuracy &amp; Convergence</button>
+  <button class="tab-btn" data-tab="apps">7 Scientific Apps Lab</button>
+  <button class="tab-btn" data-tab="matrix">47-Fn Matrix &amp; 16-Op Aliasing</button>
+  <button class="tab-btn" data-tab="controls">20 Controls &amp; Limitations</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="two-col">
+      <div class="card">
+        <h2>Predecessor Preservation &amp; WASM32 Portability</h2>
+        <div id="pred-box"></div>
+      </div>
+      <div class="card">
+        <h2>Backend Coverage Summary (5 Backends, Zero Nulls)</h2>
+        <table>
+          <thead><tr><th>Backend</th><th>Covered</th><th>Imports</th><th>Max |GCC-ZCC|</th></tr></thead>
+          <tbody id="cov-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-forensics" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>Warm Benchmark: us per 10k div+mul pairs (Lower is Better)</h2>
+        <canvas id="bench-canvas" width="540" height="300"></canvas>
+      </div>
+      <div class="card">
+        <h2>x86_64 Assembly Forensics (MATHEMATIKON vs ARISTON)</h2>
+        <table>
+          <thead><tr><th>Target / Function</th><th>Insns</th><th>Calls</th><th>Mem Movs</th></tr></thead>
+          <tbody id="asm-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-accuracy" class="tab-panel">
+    <div class="kpi-grid" id="stress-kpis"></div>
+    <div class="two-col">
+      <div class="card">
+        <h2>Contour &amp; Adaptive RK4 Convergence (Log10 Error)</h2>
+        <canvas id="conv-canvas" width="540" height="320"></canvas>
+      </div>
+      <div class="card">
+        <h2>FFT Scaling N=16..1024 vs Independent numpy.fft Reference</h2>
+        <table>
+          <thead><tr><th>N</th><th>Parseval Diff</th><th>Roundtrip Err</th><th>numpy Rel Diff</th></tr></thead>
+          <tbody id="fft-tbody"></tbody>
+        </table>
+        <h2 style="margin-top:16px;">Ill-Conditioned Hilbert LU Backward Residuals</h2>
+        <table>
+          <thead><tr><th>Matrix</th><th>Backward Res Inf</th><th>Solution Err Inf</th></tr></thead>
+          <tbody id="hilbert-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-apps" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>App 4: Lotka–Volterra Adaptive ODE Phase Space</h2>
+        <canvas id="lv-canvas" width="460" height="300"></canvas>
+        <div id="lv-note" class="mono-sm" style="margin-top:8px;"></div>
+      </div>
+      <div class="card">
+        <h2>App 5: Dual-Number Gradient Optimizer Convergence</h2>
+        <canvas id="opt-canvas" width="460" height="300"></canvas>
+        <div id="opt-note" class="mono-sm" style="margin-top:8px;"></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h2>App 6: Fractal Explorer (0-Pixel Diff Native vs WASM32)</h2>
+        <div class="controls">
+          <select id="frac-sel">
+            <option value="mandel">Mandelbrot Set (48x48 checksum matched)</option>
+            <option value="julia">Julia Set c=-0.7+0.27015i (48x48 checksum matched)</option>
+          </select>
+        </div>
+        <canvas id="frac-canvas" width="320" height="320"></canvas>
+        <div id="frac-note" class="mono-sm" style="margin-top:8px;"></div>
+      </div>
+      <div class="card">
+        <h2>Apps 1, 2, 3 &amp; 7 Summary</h2>
+        <div id="apps-summary"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-matrix" class="tab-panel">
+    <div class="card" style="margin-bottom:18px;">
+      <div class="controls">
+        <input type="text" id="fn-filter" placeholder="Filter all 47 functions..." style="min-width:300px;" />
+        <span id="fn-count" class="mono-sm"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Division</th><th>Function</th><th>mpmath</th><th>ZCC Native</th><th>ZCC WASM32</th><th>|GCC-ZCC|</th><th>Max Abs Err</th><th>Max ULP</th><th>Status</th></tr></thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>16-Operation In-Place Aliasing Ledger (Separate vs Native vs WASM32)</h2>
+      <table>
+        <thead><tr><th>Op</th><th>Separate Output</th><th>ZCC In-Place</th><th>Native Diff</th><th>WASM Diff</th></tr></thead>
+        <tbody id="alias-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-controls" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>20 Mandatory Numerical &amp; Authority Controls</h2>
+        <div id="ctrl-box"></div>
+      </div>
+      <div class="card">
+        <h2>Limitation Registry</h2>
+        <div id="lim-box"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const DATA = {"report":{"schema":"ZCC_ARISTON_OMEGA_QUALIFICATION_V1","generated_utc":"2026-12-05T14:33:38.702974+00:00","duration_sec":8.25,"predecessors_preserved":[{"label":"ANAMNESIS_OMEGA","present":true,"checked":20,"matched":20},{"label":"MATHEMATIKON_OMEGA","present":true,"checked":20,"matched":20}],"wasm32_binary":{"relative_path":"sdk/zcc_ariston.wasm","size_bytes":61075,"sha256":"13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858","external_imports":0},"summary":{"qualified_function_count":47,"wasm32_covered_count":47,"mandatory_controls_passed":20,"max_gcc_vs_zcc_err":0.0,"max_abs_err_across_all_kernels":6.661338147750939e-10,"warm_bench_us_per_10k":{"gcc":{"single_median":129.7,"batch_median":63.48},"clang":{"single_median":111.4,"batch_median":42.24},"zcc_native":{"single_median":795.2,"batch_median":748.24},"mathematikon_zcc_baseline_single":1223.75,"zcc_speedup_single":1.54,"zcc_speedup_batch":1.64}},"assembly_forensics":{"mathematikon_zcc":{"zcc_c_mul":{"insns":350,"calls":16,"mem_movs":62},"zcc_c_div":{"insns":1145,"calls":40,"mem_movs":198}},"ariston_zcc":{"zcc_c_mul":{"insns":368,"calls":4,"mem_movs":94},"zcc_c_div":{"insns":1679,"calls":8,"mem_movs":387},"zcc_c_mul_batch":{"insns":406,"calls":0,"mem_movs":90},"zcc_c_div_batch":{"insns":1059,"calls":2,"mem_movs":227}},"ariston_gcc":{"zcc_c_mul":{"insns":61,"calls":0,"mem_movs":5},"zcc_c_div":{"insns":18,"calls":0,"mem_movs":4}},"ariston_clang":{"zcc_c_mul":{"insns":51,"calls":0,"mem_movs":5},"zcc_c_div":{"insns":213,"calls":0,"mem_movs":17}}},"stratified_stress_stats":{"sample_count":50,"rel_p50":0.0,"rel_p95":1.907212616975907e-16,"rel_p99":2.0209875663374614e-16,"rel_max":2.0401703670954187e-16,"ulp_p50":0.0,"ulp_p95":1.0,"ulp_p99":1.0,"ulp_max":1},"stratified_stress_samples":[{"scale":1e-300,"div":[-0.20000000000000004,-0.8999999999999999],"ref_div":[-0.20000000000000004,-0.8999999999999999],"abs":1.4577379737113253e-300,"ref_abs":1.4577379737113251e-300},{"scale":1e-200,"div":[-0.20000000000000004,-0.9],"ref_div":[-0.2,-0.9],"abs":1.457737973711325e-200,"ref_abs":1.4577379737113252e-200},{"scale":1e-100,"div":[-0.2,-0.9],"ref_div":[-0.2,-0.9],"abs":1.457737973711325e-100,"ref_abs":1.4577379737113253e-100},{"scale":1e-12,"div":[-0.2,-0.8999999999999999],"ref_div":[-0.20000000000000004,-0.8999999999999999],"abs":1.4577379737113252e-12,"ref_abs":1.4577379737113252e-12},{"scale":1,"div":[-0.2,-0.8999999999999999],"ref_div":[-0.2,-0.9],"abs":1.457737973711325,"ref_abs":1.4577379737113252},{"scale":1000000000000,"div":[-0.2,-0.8999999999999999],"ref_div":[-0.2,-0.9],"abs":1457737973711.325,"ref_abs":1457737973711.3252},{"scale":1e+100,"div":[-0.20000000000000004,-0.8999999999999999],"ref_div":[-0.20000000000000004,-0.8999999999999999],"abs":1.4577379737113252e+100,"ref_abs":1.4577379737113252e+100},{"scale":1e+200,"div":[-0.2,-0.8999999999999998],"ref_div":[-0.2,-0.8999999999999999],"abs":1.457737973711325e+200,"ref_abs":1.457737973711325e+200},{"scale":1e+300,"div":[-0.2,-0.9],"ref_div":[-0.2,-0.9],"abs":1.457737973711325e+300,"ref_abs":1.4577379737113252e+300},{"scale":1e-315,"div":[-0.20000000256914136,-0.8999999982213638],"ref_div":[-0.20000000256914136,-0.8999999982213637],"abs":1.45773797e-315,"ref_abs":1.45773797e-315}],"convergence_suites":{"contour":[{"n":16,"re":7.389844468577711e-05,"im":6.283170347919688},{"n":32,"re":-3.518628860499362e-10,"im":6.283185306346047},{"n":64,"re":0,"im":6.283185307179583},{"n":128,"re":-2.5500435096859064e-16,"im":6.283185307179585},{"n":256,"re":6.635317295611287e-17,"im":6.283185307179588}],"fft_scaling":[{"n":16,"parseval_diff":1.7763568394002505e-15,"roundtrip_err":3.191891195797325e-16,"zcc_spectrum_cksum":1350.0181541407428,"numpy_spectrum_cksum":1350.0181541407428,"numpy_cksum_rel_diff":0.0},{"n":64,"parseval_diff":3.552713678800501e-14,"roundtrip_err":2.2065682614424986e-15,"zcc_spectrum_cksum":68573.06637637713,"numpy_spectrum_cksum":68573.06637637707,"numpy_cksum_rel_diff":8.488414473691893e-16},{"n":256,"parseval_diff":7.105427357601002e-13,"roundtrip_err":8.28503932126523e-15,"zcc_spectrum_cksum":5000832.462060491,"numpy_spectrum_cksum":5000832.462060467,"numpy_cksum_rel_diff":4.655837711426501e-15},{"n":1024,"parseval_diff":6.821210263296962e-12,"roundtrip_err":5.243028233792302e-14,"zcc_spectrum_cksum":318810580.55010915,"numpy_spectrum_cksum":318810580.550117,"numpy_cksum_rel_diff":2.4678644908131404e-14}],"hilbert_lu":[{"n":4,"backward_res_inf":1.1102230246251565e-16,"solution_err_inf":6.113998196610737e-13},{"n":6,"backward_res_inf":0,"solution_err_inf":5.260377688998119e-10}],"ode_harmonic":[{"tol":0.0001,"err":1.7071805259560868e-05,"steps":17},{"tol":1e-06,"err":3.020155382930471e-07,"steps":39},{"tol":1e-08,"err":1.6600015676863459e-09,"steps":100},{"tol":1e-10,"err":1.4693113392638678e-11,"steps":251}],"ode_stiff":{"y1":0.5569089634424715,"steps":120},"dual_chain":{"val":0.5829956283561037,"deriv":0.9100669311059943,"log_dom_st":3,"div_dom_st":2}},"scientific_apps":{"app1_root_atlas":[{"re":1,"im":2.641999366857885e-18,"iters":6},{"re":-2.641999366857885e-18,"im":1,"iters":6},{"re":-1,"im":-2.641999366857885e-18,"iters":6},{"re":2.641999366857885e-18,"im":-1,"iters":6}],"app2_spectral":{"n":256,"energy":52428.800000000134,"anomaly_score":0.10000000000000024},"app3_sparse_schrod":{"norm_final":1.0000000000000133,"laplacian_peak_density":0.2063903558979845},"app4_lotka_volterra":{"traj":[[1.0,1.0],[1.144028,0.679053],[1.377644,0.478813],[1.712269,0.357262],[2.168391,0.288387],[2.772851,0.258711],[3.553882,0.266464],[4.52603,0.327052],[5.642022,0.495538],[6.646547,0.935112],[6.777189,2.012754],[5.154417,3.746297],[2.940657,4.576714],[1.670201,3.916384],[1.14897,2.825831],[0.97033,1.909854],[0.957293,1.268381],[1.048835,0.849444],[1.229177,0.58459],[1.502514,0.420914],[1.884373,0.323479]],"invariant_drift":4.516476082017107e-11},"app5_dual_optimizer":{"history":[[-1.5,10.902996],[0.166524,2.759793],[0.747175,1.385963],[1.370276,0.095259],[1.662672,-0.051412],[1.616397,-0.054961],[1.624466,-0.055068],[1.623001,-0.055071],[1.623265,-0.055071],[1.623217,-0.055071],[1.623226,-0.055071],[1.623224,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071],[1.623225,-0.055071]],"x_opt":1.623224733212609,"f_init":10.902995690573631,"f_final":-0.05507134320089335,"grad_norm":3.3306690738754696e-16},"app6_fractal_48x48":{"mandel_cksum":42823092,"julia_cksum":39482345},"app7_hypersignal_fit":{"A_fit":1.3546167387229502,"C_fit":0.9019002927721019,"mse_init":1.5916667588671378,"mse_final":0.00015128767132052614}},"aliasing_16_ledger":[{"op":"add","separate":[0.65,1.35],"zcc_inplace":[0.65,1.35],"wasm_inplace":[0.65,1.35],"native_diff":0.0,"wasm_diff":0.0},{"op":"sub","separate":[1.85,-2.85],"zcc_inplace":[1.85,-2.85],"wasm_inplace":[1.85,-2.85],"native_diff":0.0,"wasm_diff":0.0},{"op":"mul","separate":[0.8250000000000002,3.075],"zcc_inplace":[0.8250000000000002,3.075],"wasm_inplace":[0.8250000000000002,3.075],"native_diff":0.0,"wasm_diff":0.0},{"op":"div","separate":[-0.4874213836477988,-0.45597484276729566],"zcc_inplace":[-0.4874213836477988,-0.45597484276729566],"wasm_inplace":[-0.4874213836477988,-0.45597484276729566],"native_diff":0.0,"wasm_diff":0.0},{"op":"conj","separate":[1.25,0.75],"zcc_inplace":[1.25,0.75],"wasm_inplace":[1.25,0.75],"native_diff":0.0,"wasm_diff":0.0},{"op":"exp","separate":[2.5538450905269614,-2.3791530455804666],"zcc_inplace":[2.5538450905269614,-2.3791530455804666],"wasm_inplace":[2.553845090526962,-2.3791530455804666],"native_diff":0.0,"wasm_diff":4.440892098500626e-16},{"op":"sin","separate":[1.2286345240950955,-0.2592948545511628],"zcc_inplace":[1.2286345240950955,-0.2592948545511628],"wasm_inplace":[1.2286345240950955,-0.25929485455116286],"native_diff":0.0,"wasm_diff":5.551115123125783e-17},{"op":"cos","separate":[0.40824259187796885,0.7803659308458533],"zcc_inplace":[0.40824259187796885,0.7803659308458533],"wasm_inplace":[0.4082425918779689,0.7803659308458533],"native_diff":0.0,"wasm_diff":5.551115123125783e-17},{"op":"log","separate":[0.37688590118819004,-0.5404195002705842],"zcc_inplace":[0.37688590118819004,-0.5404195002705842],"wasm_inplace":[0.37688590118819,-0.5404195002705842],"native_diff":0.0,"wasm_diff":5.551115123125783e-17},{"op":"sqrt","separate":[1.1635587595199748,-0.32228711866232346],"zcc_inplace":[1.1635587595199748,-0.32228711866232346],"wasm_inplace":[1.1635587595199746,-0.3222871186623235],"native_diff":0.0,"wasm_diff":2.220446049250313e-16},{"op":"pow","separate":[1.0905893657752448,2.2286892209606033],"zcc_inplace":[1.0905893657752448,2.2286892209606033],"wasm_inplace":[1.090589365775245,2.228689220960603],"native_diff":0.0,"wasm_diff":4.440892098500626e-16},{"op":"sinh","separate":[1.1721063598927026,-1.2872229100264918],"zcc_inplace":[1.1721063598927026,-1.2872229100264918],"wasm_inplace":[1.1721063598927028,-1.287222910026492],"native_diff":0.0,"wasm_diff":2.220446049250313e-16},{"op":"cosh","separate":[1.381738730634259,-1.0919301355539746],"zcc_inplace":[1.381738730634259,-1.0919301355539746],"wasm_inplace":[1.381738730634259,-1.0919301355539748],"native_diff":0.0,"wasm_diff":2.220446049250313e-16},{"op":"tanh","separate":[0.9753632850312357,-0.16080778591620645],"zcc_inplace":[0.9753632850312357,-0.16080778591620645],"wasm_inplace":[0.9753632850312357,-0.16080778591620637],"native_diff":0.0,"wasm_diff":8.326672684688674e-17},{"op":"trust_poly","separate":[3.5,-3.375],"zcc_inplace":[3.5,-3.375],"wasm_inplace":[3.5,-3.375],"native_diff":0.0,"wasm_diff":0.0},{"op":"trust_poly_deriv","separate":[4.5,-1.5],"zcc_inplace":[4.5,-1.5],"wasm_inplace":[4.5,-1.5],"native_diff":0.0,"wasm_diff":0.0}],"function_qualification_matrix":[{"division":"ZCC COMPLEX","function":"zcc_c_add","mpmath_ref":[0.65,1.35],"gcc":[0.65,1.35],"clang":[0.65,1.35],"zcc_native":[0.65,1.35],"zcc_wasm32":[0.65,1.35],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_sub","mpmath_ref":[1.85,-2.85],"gcc":[1.85,-2.85],"clang":[1.85,-2.85],"zcc_native":[1.85,-2.85],"zcc_wasm32":[1.85,-2.85],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_mul","mpmath_ref":[0.825,3.075],"gcc":[0.8250000000000002,3.075],"clang":[0.8250000000000002,3.075],"zcc_native":[0.8250000000000002,3.075],"zcc_wasm32":[0.8250000000000002,3.075],"max_abs_err":2.220446049250313e-16,"max_rel_err":2.691449756667046e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":4,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_div","mpmath_ref":[-0.48742138364779874,-0.4559748427672956],"gcc":[-0.4874213836477988,-0.45597484276729566],"clang":[-0.4874213836477988,-0.45597484276729566],"zcc_native":[-0.4874213836477988,-0.45597484276729566],"zcc_wasm32":[-0.4874213836477988,-0.45597484276729566],"max_abs_err":5.551115123125783e-17,"max_rel_err":1.217416971830344e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":4,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_conj","mpmath_ref":[1.25,0.75],"gcc":[1.25,0.75],"clang":[1.25,0.75],"zcc_native":[1.25,0.75],"zcc_wasm32":[1.25,0.75],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-15,"ulp_limit":0,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_abs","mpmath_ref":[1.4577379737113252],"gcc":[1.457737973711325],"clang":[1.457737973711325],"zcc_native":[1.457737973711325],"zcc_wasm32":[1.457737973711325],"max_abs_err":2.220446049250313e-16,"max_rel_err":1.5232134233268086e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":4,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_arg","mpmath_ref":[-0.5404195002705842],"gcc":[-0.5404195002705842],"clang":[-0.5404195002705842],"zcc_native":[-0.5404195002705842],"zcc_wasm32":[-0.5404195002705842],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":4,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_exp","mpmath_ref":[2.5538450905269614,-2.3791530455804666],"gcc":[2.5538450905269614,-2.3791530455804666],"clang":[2.5538450905269614,-2.3791530455804666],"zcc_native":[2.5538450905269614,-2.3791530455804666],"zcc_wasm32":[2.553845090526962,-2.3791530455804666],"max_abs_err":4.440892098500626e-16,"max_rel_err":1.7389042565554713e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_sin","mpmath_ref":[1.2286345240950955,-0.2592948545511628],"gcc":[1.2286345240950955,-0.2592948545511628],"clang":[1.2286345240950955,-0.2592948545511628],"zcc_native":[1.2286345240950955,-0.2592948545511628],"zcc_wasm32":[1.2286345240950955,-0.25929485455116286],"max_abs_err":5.551115123125783e-17,"max_rel_err":2.1408504741579681e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_cos","mpmath_ref":[0.4082425918779688,0.7803659308458533],"gcc":[0.40824259187796885,0.7803659308458533],"clang":[0.40824259187796885,0.7803659308458533],"zcc_native":[0.40824259187796885,0.7803659308458533],"zcc_wasm32":[0.4082425918779689,0.7803659308458533],"max_abs_err":1.1102230246251565e-16,"max_rel_err":2.719517871758522e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_log","mpmath_ref":[0.3768859011881901,-0.5404195002705842],"gcc":[0.37688590118819004,-0.5404195002705842],"clang":[0.37688590118819004,-0.5404195002705842],"zcc_native":[0.37688590118819004,-0.5404195002705842],"zcc_wasm32":[0.37688590118819,-0.5404195002705842],"max_abs_err":1.1102230246251565e-16,"max_rel_err":2.9457801979989425e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_trust_poly","mpmath_ref":[3.5,-3.375],"gcc":[3.5,-3.375],"clang":[3.5,-3.375],"zcc_native":[3.5,-3.375],"zcc_wasm32":[3.5,-3.375],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_c_trust_poly_deriv","mpmath_ref":[4.5,-1.5],"gcc":[4.5,-1.5],"clang":[4.5,-1.5],"zcc_native":[4.5,-1.5],"zcc_wasm32":[4.5,-1.5],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_cauchy_riemann_residual","mpmath_ref":[0.0],"gcc":[0],"clang":[0],"zcc_native":[0],"zcc_wasm32":[0.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-12,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_contour_integral_circle","mpmath_ref":[0.0,6.283185307179586],"gcc":[6.83950529040625e-18,6.283185307179581],"clang":[6.83950529040625e-18,6.283185307179581],"zcc_native":[6.83950529040625e-18,6.283185307179581],"zcc_wasm32":[-1.1460700603544924e-17,6.283185307179556],"max_abs_err":3.019806626980426e-14,"max_rel_err":1.1460700603544924e+283,"max_ulp":34,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-10,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX","function":"zcc_winding_number_grid","mpmath_ref":[2.0],"gcc":[2.0],"clang":[2.0],"zcc_native":[2.0],"zcc_wasm32":[2.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":0.0,"ulp_limit":0,"status":"PASS"},{"division":"ZCC DYNAMICS","function":"zcc_hyper_signal_real","mpmath_ref":[2.7802195828366942],"gcc":[2.780219582836693],"clang":[2.780219582836693],"zcc_native":[2.780219582836693],"zcc_wasm32":[2.7802195828366933],"max_abs_err":1.3322676295501878e-15,"max_rel_err":4.791951102620671e-16,"max_ulp":3,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC DYNAMICS","function":"zcc_hyper_signal_complex","mpmath_ref":[3.3600652258211428,1.886991209049211],"gcc":[3.3600652258211428,1.8869912090492107],"clang":[3.3600652258211428,1.8869912090492107],"zcc_native":[3.3600652258211428,1.8869912090492107],"zcc_wasm32":[3.3600652258211436,1.8869912090492111],"max_abs_err":8.881784197001252e-16,"max_rel_err":2.643336840233718e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC DYNAMICS","function":"zcc_golden_harmonic_eval","mpmath_ref":[-0.31961333138053544],"gcc":[-0.3196133313805354],"clang":[-0.3196133313805354],"zcc_native":[-0.3196133313805354],"zcc_wasm32":[-0.31961333138053505],"max_abs_err":3.885780586188048e-16,"max_rel_err":1.2157755026687518e-15,"max_ulp":7,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC SPECTRAL","function":"zcc_fft_radix2","mpmath_ref":[0.0],"gcc":[4.440892098500626e-16],"clang":[4.440892098500626e-16],"zcc_native":[4.440892098500626e-16],"zcc_wasm32":[6.661338147750939e-16],"max_abs_err":6.661338147750939e-16,"max_rel_err":6.66133814775094e+284,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-12,"ulp_limit":null,"status":"PASS"},{"division":"ZCC SPECTRAL","function":"zcc_spectral_energy","mpmath_ref":[9.025693440058726],"gcc":[9.025693440058726],"clang":[9.025693440058726],"zcc_native":[9.025693440058726],"zcc_wasm32":[9.025693440058726],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-12,"ulp_limit":64,"status":"PASS"},{"division":"ZCC SPECTRAL","function":"zcc_spectral_anomaly_score","mpmath_ref":[0.07040390469917988],"gcc":[0.07040390469917988],"clang":[0.07040390469917988],"zcc_native":[0.07040390469917988],"zcc_wasm32":[0.07040390469917986],"max_abs_err":2.7755575615628914e-17,"max_rel_err":3.94233469496078e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-12,"ulp_limit":64,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_state_norm_sq","mpmath_ref":[1.0],"gcc":[1],"clang":[1],"zcc_native":[1],"zcc_wasm32":[1.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_schrodinger_cayley_step","mpmath_ref":[0.0],"gcc":[1.3322676295501878e-14],"clang":[1.3322676295501878e-14],"zcc_native":[1.3322676295501878e-14],"zcc_wasm32":[1.3322676295501878e-14],"max_abs_err":1.3322676295501878e-14,"max_rel_err":1.3322676295501879e+286,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-11,"ulp_limit":null,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_volterra_deg2_dim","mpmath_ref":[28.0],"gcc":[28.0],"clang":[28.0],"zcc_native":[28.0],"zcc_wasm32":[28.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":0.0,"ulp_limit":0,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_volterra_deg2_features","mpmath_ref":[1.0],"gcc":[1.0],"clang":[1.0],"zcc_native":[1.0],"zcc_wasm32":[1.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-12,"ulp_limit":null,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_ridge_fit","mpmath_ref":[1.0],"gcc":[0.9999999999999882],"clang":[0.9999999999999882],"zcc_native":[0.9999999999999882],"zcc_wasm32":[0.9999999999999672],"max_abs_err":3.275157922644212e-14,"max_rel_err":3.275157922644212e-14,"max_ulp":295,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-10,"ulp_limit":null,"status":"PASS"},{"division":"ZCC PHYSICS & RES","function":"zcc_ridge_predict","mpmath_ref":[1.0],"gcc":[0.9999999999999882],"clang":[0.9999999999999882],"zcc_native":[0.9999999999999882],"zcc_wasm32":[0.9999999999999672],"max_abs_err":3.275157922644212e-14,"max_rel_err":3.275157922644212e-14,"max_ulp":295,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-10,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_cauchy_riemann_neighborhood_probe","mpmath_ref":[0.0],"gcc":[6.661338147750939e-10],"clang":[6.661338147750939e-10],"zcc_native":[6.661338147750939e-10],"zcc_wasm32":[6.661338147750939e-10],"max_abs_err":6.661338147750939e-10,"max_rel_err":6.66133814775094e+290,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-08,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_contour_integral_adaptive","mpmath_ref":[0.0,6.283185307179586],"gcc":[6.83950529040625e-18,6.283185307179581],"clang":[6.83950529040625e-18,6.283185307179581],"zcc_native":[6.83950529040625e-18,6.283185307179581],"zcc_wasm32":[-1.6512495311199664e-17,6.28318530717958],"max_abs_err":6.217248937900877e-15,"max_rel_err":1.6512495311199664e+283,"max_ulp":7,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-11,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_winding_number_contour_adaptive","mpmath_ref":[2.0],"gcc":[2.0],"clang":[2.0],"zcc_native":[2.0],"zcc_wasm32":[2.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":0.0,"ulp_limit":0,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_sqrt","mpmath_ref":[1.1635587595199748,-0.32228711866232346],"gcc":[1.1635587595199748,-0.32228711866232346],"clang":[1.1635587595199748,-0.32228711866232346],"zcc_native":[1.1635587595199748,-0.32228711866232346],"zcc_wasm32":[1.1635587595199746,-0.3222871186623235],"max_abs_err":2.220446049250313e-16,"max_rel_err":1.9083230916213946e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_pow","mpmath_ref":[1.090589365775245,2.2286892209606033],"gcc":[1.0905893657752448,2.2286892209606033],"clang":[1.0905893657752448,2.2286892209606033],"zcc_native":[1.0905893657752448,2.2286892209606033],"zcc_wasm32":[1.090589365775245,2.228689220960603],"max_abs_err":4.440892098500626e-16,"max_rel_err":2.0360055937936915e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-12,"ulp_limit":32,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_sinh","mpmath_ref":[1.1721063598927026,-1.2872229100264918],"gcc":[1.1721063598927026,-1.2872229100264918],"clang":[1.1721063598927026,-1.2872229100264918],"zcc_native":[1.1721063598927026,-1.2872229100264918],"zcc_wasm32":[1.1721063598927028,-1.287222910026492],"max_abs_err":2.220446049250313e-16,"max_rel_err":1.8944066214721145e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_cosh","mpmath_ref":[1.3817387306342588,-1.0919301355539746],"gcc":[1.381738730634259,-1.0919301355539746],"clang":[1.381738730634259,-1.0919301355539746],"zcc_native":[1.381738730634259,-1.0919301355539746],"zcc_wasm32":[1.381738730634259,-1.0919301355539748],"max_abs_err":2.220446049250313e-16,"max_rel_err":2.0335056034732504e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_tanh","mpmath_ref":[0.9753632850312356,-0.16080778591620642],"gcc":[0.9753632850312357,-0.16080778591620645],"clang":[0.9753632850312357,-0.16080778591620645],"zcc_native":[0.9753632850312357,-0.16080778591620645],"zcc_wasm32":[0.9753632850312357,-0.16080778591620637],"max_abs_err":1.1102230246251565e-16,"max_rel_err":3.452018875515364e-16,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_poly_eval_and_deriv","mpmath_ref":[1.59375,-0.09375],"gcc":[1.59375,-0.09375],"clang":[1.59375,-0.09375],"zcc_native":[1.59375,-0.09375],"zcc_wasm32":[1.59375,-0.09375],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_newton_root","mpmath_ref":[3.0,0.0],"gcc":[3,-4.006656092053728e-25],"clang":[3,-4.006656092053728e-25],"zcc_native":[3,-4.006656092053728e-25],"zcc_wasm32":[3.0,-4.006656092053728e-25],"max_abs_err":4.006656092053728e-25,"max_rel_err":4.006656092053728e+275,"max_ulp":0,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-12,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_c_residue_simple_pole","mpmath_ref":[3.25,0.0],"gcc":[3.2500000000000004,1.1043592643970545e-18],"clang":[3.2500000000000004,1.1043592643970545e-18],"zcc_native":[3.2500000000000004,1.1043592643970545e-18],"zcc_wasm32":[3.250000000000001,3.368295756411016e-17],"max_abs_err":8.881784197001252e-16,"max_rel_err":3.368295756411016e+283,"max_ulp":2,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-11,"ulp_limit":null,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_mandelbrot_escape","mpmath_ref":[100.0,2.0],"gcc":[100.0,2.0],"clang":[100.0,2.0],"zcc_native":[100.0,2.0],"zcc_wasm32":[100.0,2.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":0.0,"ulp_limit":0,"status":"PASS"},{"division":"ZCC COMPLEX P1/P2","function":"zcc_julia_escape","mpmath_ref":[100.0],"gcc":[100.0],"clang":[100.0],"zcc_native":[100.0],"zcc_wasm32":[100.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0.0,"tol_abs":0.0,"ulp_limit":0,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_mat_mul","mpmath_ref":[19.0,22.0,43.0,50.0],"gcc":[19,22,43,50],"clang":[19,22,43,50],"zcc_native":[19,22,43,50],"zcc_wasm32":[19.0,22.0,43.0,50.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_lu_solve","mpmath_ref":[2.0,3.0,-1.0],"gcc":[2,3.0000000000000004,-0.9999999999999999],"clang":[2,3.0000000000000004,-0.9999999999999999],"zcc_native":[2,3.0000000000000004,-0.9999999999999999],"zcc_wasm32":[2.0,3.0000000000000004,-0.9999999999999999],"max_abs_err":4.440892098500626e-16,"max_rel_err":1.4802973661668753e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-13,"ulp_limit":16,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_csr_matvec","mpmath_ref":[-1.0,18.0,5.0],"gcc":[-1,18,5],"clang":[-1,18,5],"zcc_native":[-1,18,5],"zcc_wasm32":[-1.0,18.0,5.0],"max_abs_err":0.0,"max_rel_err":0.0,"max_ulp":0,"gcc_vs_zcc_abs_err":0,"tol_abs":1e-14,"ulp_limit":2,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_quad_adaptive_simpson","mpmath_ref":[0.26479800224918304],"gcc":[0.2647980022491829],"clang":[0.2647980022491829],"zcc_native":[0.2647980022491829],"zcc_wasm32":[0.2647980022491829],"max_abs_err":1.6653345369377348e-16,"max_rel_err":6.289075154617685e-16,"max_ulp":3,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-11,"ulp_limit":null,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_rk4_adaptive","mpmath_ref":[1.0,0.0],"gcc":[1.0000000000144378,2.553290912032922e-13],"clang":[1.0000000000144378,2.553290912032922e-13],"zcc_native":[1.0000000000144378,2.553290912032922e-13],"zcc_wasm32":[1.0000000000144378,2.553290912032922e-13],"max_abs_err":1.4437784301435386e-11,"max_rel_err":2.553290912032922e+287,"max_ulp":65022,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-09,"ulp_limit":null,"status":"PASS"},{"division":"ZCC P2 SCIENTIFIC","function":"zcc_dual_autodiff","mpmath_ref":[3.094478741971692,4.297548854694511],"gcc":[3.0944787419716917,4.297548854694511],"clang":[3.0944787419716917,4.297548854694511],"zcc_native":[3.0944787419716917,4.297548854694511],"zcc_wasm32":[3.094478741971692,4.297548854694511],"max_abs_err":4.440892098500626e-16,"max_rel_err":1.4351018277382146e-16,"max_ulp":1,"gcc_vs_zcc_abs_err":0.0,"tol_abs":1e-13,"ulp_limit":8,"status":"PASS"}],"mandatory_controls":[{"id":"ARISTON_47_OF_47_WASM32_NONNULL","status":"PASS","detail":"All 47/47 operation entries have verified non-null WASM32 outputs","evidence":{"wasm_count":47}},{"id":"ARISTON_WASM32_ZERO_IMPORTS","status":"PASS","detail":"Freestanding WASM32 binary has 0 external imports","evidence":{"imports":0}},{"id":"ARISTON_16OP_ALIASING_LEDGER_NATIVE_AND_WASM","status":"PASS","detail":"All 16 complex ops pass in-place aliasing identically on ZCC native & WASM32","evidence":{"ops":16,"max_wasm_diff":4.440892098500626e-16}},{"id":"ARISTON_P0_EXTREME_DIV_1E200_1EM200_1EM315","status":"PASS","detail":"Scaled division returns exact 1+0i at 1e200, 1e-200, and 1e-315","evidence":{"big":[1,0,0],"tiny":[1,0,0],"subn":[1,0,0]}},{"id":"ARISTON_P0_ABS_LOG_EXTREME_AND_SIGNED_ZERO","status":"PASS","detail":"Scaled abs & log handle 1.5e308, 1e-315, and (-2, +/-0.0)","evidence":{"abs_big":[1.414213562373095e+200,0],"log_huge":[709.9482473405542,0.7853981633974483,0],"log_subn":[-724.9677307043628,0.7853981633974483,0]}},{"id":"ARISTON_P0_NONFINITE_AND_DIV_ZERO_STATUS","status":"PASS","detail":"Zero divisor returns 2; NaN & Inf inputs return 4","evidence":{"div_zero":2,"nan":4,"inf":4}},{"id":"ARISTON_EXPONENT_STRATIFIED_STRESS_P99","status":"PASS","detail":"Stratified stress 1e-315..1e300 has rel_p99 < 1e-13 and ulp_p99 <= 4","evidence":{"sample_count":50,"rel_p50":0.0,"rel_p95":1.907212616975907e-16,"rel_p99":2.0209875663374614e-16,"rel_max":2.0401703670954187e-16,"ulp_p50":0.0,"ulp_p95":1.0,"ulp_p99":1.0,"ulp_max":1}},{"id":"ARISTON_CANCELLATION_ADAPTIVE_120D_MPMATH","status":"PASS","detail":"(1+1e-12 + 1e-12i)/(1+0i) matches 120-digit mpmath < 1e-15","evidence":{"cancel_err":0.0}},{"id":"ARISTON_CR_ABSSQ_NEIGHBORHOOD_REJECT","status":"PASS","detail":"|z|^2 at (0,0) rejected by 9-pt neighborhood probe","evidence":{"local":0,"nbhd":[0.4999999999970306,0]}},{"id":"ARISTON_CONTOUR_CONVERGENCE_AND_POLE_REJECT","status":"PASS","detail":"Contour pole returns 8; off-center N=256 converges < 1e-11","evidence":{"sing_st":8,"n256":{"n":256,"re":6.635317295611287e-17,"im":6.283185307179588}}},{"id":"ARISTON_WINDING_ARGUMENT_PRINCIPLE_AND_FAULTS","status":"PASS","detail":"Meromorphic 3z-1p=+2; grid zero=8; coarse=9","evidence":{"mero":2,"sing":8,"coarse":9}},{"id":"ARISTON_FFT_SCALING_16_TO_1024_NUMPY_REF","status":"PASS","detail":"FFT N=16..1024 matches numpy.fft < 1e-12; N=6 rejected (12)","evidence":{"fft_scaling":[{"n":16,"parseval_diff":1.7763568394002505e-15,"roundtrip_err":3.191891195797325e-16,"zcc_spectrum_cksum":1350.0181541407428,"numpy_spectrum_cksum":1350.0181541407428,"numpy_cksum_rel_diff":0.0},{"n":64,"parseval_diff":3.552713678800501e-14,"roundtrip_err":2.2065682614424986e-15,"zcc_spectrum_cksum":68573.06637637713,"numpy_spectrum_cksum":68573.06637637707,"numpy_cksum_rel_diff":8.488414473691893e-16},{"n":256,"parseval_diff":7.105427357601002e-13,"roundtrip_err":8.28503932126523e-15,"zcc_spectrum_cksum":5000832.462060491,"numpy_spectrum_cksum":5000832.462060467,"numpy_cksum_rel_diff":4.655837711426501e-15},{"n":1024,"parseval_diff":6.821210263296962e-12,"roundtrip_err":5.243028233792302e-14,"zcc_spectrum_cksum":318810580.55010915,"numpy_spectrum_cksum":318810580.550117,"numpy_cksum_rel_diff":2.4678644908131404e-14}]}},{"id":"ARISTON_HILBERT_4X4_6X6_LU_BACKWARD_RES","status":"PASS","detail":"Hilbert 4x4 & 6x6 LU backward residuals < 1e-14; singular returns 11","evidence":{"hilbert":[{"n":4,"backward_res_inf":1.1102230246251565e-16,"solution_err_inf":6.113998196610737e-13},{"n":6,"backward_res_inf":0,"solution_err_inf":5.260377688998119e-10}]}},{"id":"ARISTON_ODE_CONVERGENCE_AND_STIFF_STABILITY","status":"PASS","detail":"Harmonic RK4 converges to < 1e-9; stiff y'=-50(y-cos t) accurate < 1e-6","evidence":{"ode_conv":[{"tol":0.0001,"err":1.7071805259560868e-05,"steps":17},{"tol":1e-06,"err":3.020155382930471e-07,"steps":39},{"tol":1e-08,"err":1.6600015676863459e-09,"steps":100},{"tol":1e-10,"err":1.4693113392638678e-11,"steps":251}],"stiff_err":1.4629657485443204e-09}},{"id":"ARISTON_DUAL_CHAIN_RULE_AND_DOMAIN_REJECT","status":"PASS","detail":"Dual chain rule matches 120-digit mpmath < 1e-14; domain errors 3 & 2","evidence":{"dual_err":4.440892098500626e-16}},{"id":"ARISTON_ASM_CALL_ELIMINATION_AND_WARM_SPEEDUP","status":"PASS","detail":"Eliminated hot helper calls; achieved verified warm ZCC speedup over MATHEMATIKON","evidence":{"baseline_us":1223.75,"ariston_single_us":795.2,"ariston_batch_us":748.24,"speedup_single":1.54,"speedup_batch":1.64}},{"id":"ARISTON_APP1_2_3_ROOTS_SPECTRAL_SPARSE_SCHROD","status":"PASS","detail":"App1 Root Atlas (4 roots), App2 Spectral Analyzer, App3 Sparse CSR Schrodinger PASS","evidence":{"app1":[{"re":1,"im":2.641999366857885e-18,"iters":6},{"re":-2.641999366857885e-18,"im":1,"iters":6},{"re":-1,"im":-2.641999366857885e-18,"iters":6},{"re":2.641999366857885e-18,"im":-1,"iters":6}],"app2":{"n":256,"energy":52428.800000000134,"anomaly_score":0.10000000000000024},"app3":{"norm_final":1.0000000000000133,"laplacian_peak_density":0.2063903558979845}}},{"id":"ARISTON_APP4_5_LOTKA_VOLTERRA_AND_DUAL_OPT","status":"PASS","detail":"App4 Lotka-Volterra invariant drift < 1e-8; App5 Dual Optimizer grad < 1e-11","evidence":{"lv_drift":4.516476082017107e-11,"opt_x":1.623224733212609,"grad":3.3306690738754696e-16}},{"id":"ARISTON_APP6_FRACTAL_48X48_0PIXEL_WASM_DIFF","status":"PASS","detail":"App6 48x48 Mandelbrot & Julia grids match 100% identically between ZCC native & WASM32","evidence":{"native":{"mandel_cksum":42823092,"julia_cksum":39482345},"wasm":{"mandel_cksum":42823092,"julia_cksum":39482345}}},{"id":"ARISTON_APP7_HYPERSIGNAL_PARAM_FIT","status":"PASS","detail":"App7 Hyper-Signal parameter fit reduces MSE by > 1000x","evidence":{"A_fit":1.3546167387229502,"C_fit":0.9019002927721019,"mse_init":1.5916667588671378,"mse_final":0.00015128767132052614}}]},"limitations":{"schema":"ZCC_ARISTON_LIMITATION_REGISTRY_V1","generated_utc":"2026-12-05T14:33:38.713169+00:00","limitations":[{"id":"ALIM-01","topic":"ZCC Compiler Optimization Ceiling","description":"Eliminating helper calls cut ZCC warm single-op time from 1223.75 us to 795.2 us (1.54x faster), yet ZCC still does not register-allocate stack locals or auto-vectorize, leaving a ~6.1x gap vs GCC (129.7 us)."},{"id":"ALIM-02","topic":"Holomorphic Neighborhood Sampling","description":"The 9-point Cauchy-Riemann probe rejects pointwise traps like |z|^2 at (0,0) but remains a numerical diagnostic rather than a symbolic proof across continuous open domains."},{"id":"ALIM-03","topic":"Preserved ZCC-EAI-006 Negative Result","description":"Degree-2 Volterra (R2=+1.0) remains preserved as defeating the 512-feature Quantum Reservoir (R2=+0.0926) on delayed parity."},{"id":"ALIM-04","topic":"Local Toolchain Scope & No AVX2/SPIR-V","description":"Qualified on local GCC, Clang, ZCC x86_64, freestanding WASM32, numpy, and mpmath. Hardware AVX2/SPIR-V and independent third-party witness execution remain outside this run."}]}};
+  const R = DATA.report;
+  const L = DATA.limitations;
+  const S = R.summary;
+
+  const btns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tab-' + b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'forensics') drawBench();
+    if (b.dataset.tab === 'accuracy') drawConv();
+    if (b.dataset.tab === 'apps') { drawLV(); drawOpt(); drawFractal(); }
+  }));
+
+  // Overview
+  const wb = S.warm_bench_us_per_10k;
+  const kpis = [
+    ['Native Function Coverage', S.qualified_function_count + ' / 47', 'GCC + Clang + ZCC + mpmath'],
+    ['WASM32 Coverage', S.wasm32_covered_count + ' / 47', R.wasm32_binary.external_imports + ' external imports (' + (R.wasm32_binary.size_bytes/1024).toFixed(1) + ' KB)'],
+    ['Mandatory Controls', S.mandatory_controls_passed + ' / 20 PASS', 'Unique IDs enforced'],
+    ['ZCC Warm Speedup', wb.zcc_speedup_single + 'x (batch ' + wb.zcc_speedup_batch + 'x)', wb.mathematikon_zcc_baseline_single + ' -> ' + wb.zcc_native.single_median + ' us'],
+    ['Stratified Stress (1e-315..1e300)', 'Max ' + R.stratified_stress_stats.ulp_max + ' ULP', 'p99 rel = ' + R.stratified_stress_stats.rel_p99.toExponential(2)],
+    ['|GCC - ZCC| Max Error', S.max_gcc_vs_zcc_err.toExponential(2), '47/47 bit/value parity']
+  ];
+  document.getElementById('kpi-grid').innerHTML = kpis.map(k =>
+    '<div class="card"><div class="kpi-label">' + k[0] + '</div><div class="kpi-val">' + k[1] + '</div><div class="kpi-sub">' + k[2] + '</div></div>'
+  ).join('');
+
+  document.getElementById('pred-box').innerHTML = R.predecessors_preserved.map(p =>
+    '<div style="margin-bottom:10px;padding:10px;background:var(--panel2);border-radius:6px;border:1px solid var(--border);">' +
+    '<span class="pill pill-ok">' + p.matched + ' / ' + p.checked + ' MATCH</span> <strong>' + p.label + '</strong></div>'
+  ).join('') + '<div class="mono-sm">WASM32 SHA-256: ' + R.wasm32_binary.sha256 + '</div>';
+
+  document.getElementById('cov-tbody').innerHTML = [
+    ['GCC 15.2 (-O2)', '47 / 47', 'libc/libm', '0.00e+0'],
+    ['Clang 21.1 (-O2)', '47 / 47', 'libc/libm', '0.00e+0'],
+    ['ZCC Native x86_64 (-O2)', '47 / 47', 'libc/libm', '0.00e+0'],
+    ['ZCC WASM32 (Node.js)', '47 / 47', '0 external imports', 'N/A (freestanding)'],
+    ['mpmath Oracle (50d / 120d)', '47 / 47', 'Reference', 'Oracle']
+  ].map(r => '<tr><td><strong>' + r[0] + '</strong></td><td><span class="pill pill-ok">' + r[1] + '</span></td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('');
+
+  // Forensics
+  function drawBench() {
+    const c = document.getElementById('bench-canvas'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    const items = [
+      ['MATHEMATIKON ZCC single', wb.mathematikon_zcc_baseline_single, '#f43f5e'],
+      ['ARISTON ZCC single', wb.zcc_native.single_median, '#f59e0b'],
+      ['ARISTON ZCC batch', wb.zcc_native.batch_median, '#14b8a6'],
+      ['GCC 15.2 single', wb.gcc.single_median, '#38bdf8'],
+      ['GCC 15.2 batch', wb.gcc.batch_median, '#10b981'],
+      ['Clang 21.1 batch', wb.clang.batch_median, '#10b981']
+    ];
+    const maxV = Math.max(...items.map(i => i[1])) * 1.1;
+    items.forEach((it, idx) => {
+      const y = 24 + idx * 42, padL = 195, w = (it[1] / maxV) * (c.width - padL - 70);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px monospace'; ctx.textAlign = 'right';
+      ctx.fillText(it[0], padL - 8, y + 16);
+      ctx.fillStyle = it[2]; ctx.fillRect(padL, y + 3, w, 20);
+      ctx.fillStyle = '#e6edf9'; ctx.textAlign = 'left';
+      ctx.fillText(it[1].toFixed(1) + ' us', padL + w + 6, y + 17);
+    });
+  }
+  const af = R.assembly_forensics;
+  const asmRows = [
+    ['MATHEMATIKON ZCC / zcc_c_div', af.mathematikon_zcc.zcc_c_div],
+    ['ARISTON ZCC / zcc_c_div', af.ariston_zcc.zcc_c_div],
+    ['ARISTON ZCC / zcc_c_div_batch', af.ariston_zcc.zcc_c_div_batch],
+    ['MATHEMATIKON ZCC / zcc_c_mul', af.mathematikon_zcc.zcc_c_mul],
+    ['ARISTON ZCC / zcc_c_mul', af.ariston_zcc.zcc_c_mul],
+    ['ARISTON ZCC / zcc_c_mul_batch', af.ariston_zcc.zcc_c_mul_batch],
+    ['ARISTON GCC / zcc_c_div', af.ariston_gcc.zcc_c_div],
+    ['ARISTON GCC / zcc_c_mul', af.ariston_gcc.zcc_c_mul]
+  ];
+  document.getElementById('asm-tbody').innerHTML = asmRows.map(([k, v]) =>
+    '<tr><td><strong>' + k + '</strong></td><td>' + v.insns + '</td><td>' + v.calls + '</td><td>' + v.mem_movs + '</td></tr>'
+  ).join('');
+
+  // Accuracy & Convergence
+  const st = R.stratified_stress_stats;
+  document.getElementById('stress-kpis').innerHTML = [
+    ['Stratified Samples', st.sample_count, '1e-315 .. 1e300'],
+    ['Rel Error p50 / p95', st.rel_p50.toExponential(1) + ' / ' + st.rel_p95.toExponential(1), '120-digit mpmath'],
+    ['Rel Error p99 / Max', st.rel_p99.toExponential(2) + ' / ' + st.rel_max.toExponential(2), 'All scales pass'],
+    ['ULP p50 / p99 / Max', st.ulp_p50 + ' / ' + st.ulp_p99 + ' / ' + st.ulp_max, 'IEEE-754 binary64']
+  ].map(k => '<div class="card"><div class="kpi-label">' + k[0] + '</div><div class="kpi-val" style="font-size:1.15rem;">' + k[1] + '</div><div class="kpi-sub">' + k[2] + '</div></div>').join('');
+
+  function drawConv() {
+    const c = document.getElementById('conv-canvas'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    const contour = R.convergence_suites.contour;
+    const ode = R.convergence_suites.ode_harmonic;
+    ctx.fillStyle = '#14b8a6'; ctx.font = '12px monospace';
+    ctx.fillText('Contour Error (|I - 2pi*i|) vs N', 20, 22);
+    contour.forEach((pt, i) => {
+      const err = Math.hypot(pt.re, pt.im - 2*Math.PI);
+      const logE = Math.max(-16, Math.log10(err + 1e-17));
+      const x = 40 + i * 95, y = 40 + (-logE / 16) * 95;
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText('N=' + pt.n + ' (' + err.toExponential(1) + ')', x - 20, y + 18);
+    });
+    ctx.fillStyle = '#f59e0b'; ctx.fillText('Adaptive RK4 Error vs Tolerance', 20, 180);
+    ode.forEach((pt, i) => {
+      const x = 40 + i * 120, y = 210 + (-Math.max(-13, Math.log10(pt.err + 1e-16)) / 13) * 80;
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText(pt.tol.toExponential(0) + ' (' + pt.steps + 'st)', x - 25, y + 18);
+    });
+  }
+  document.getElementById('fft-tbody').innerHTML = R.convergence_suites.fft_scaling.map(f =>
+    '<tr><td>' + f.n + '</td><td>' + f.parseval_diff.toExponential(2) + '</td><td>' + f.roundtrip_err.toExponential(2) + '</td><td>' + f.numpy_cksum_rel_diff.toExponential(2) + '</td></tr>'
+  ).join('');
+  document.getElementById('hilbert-tbody').innerHTML = R.convergence_suites.hilbert_lu.map(h =>
+    '<tr><td>Hilbert ' + h.n + 'x' + h.n + '</td><td>' + h.backward_res_inf.toExponential(2) + '</td><td>' + h.solution_err_inf.toExponential(2) + '</td></tr>'
+  ).join('');
+
+  // Apps
+  function drawLV() {
+    const c = document.getElementById('lv-canvas'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    const pts = R.scientific_apps.app4_lotka_volterra.traj;
+    const maxX = Math.max(...pts.map(p => p[0])) * 1.1, maxY = Math.max(...pts.map(p => p[1])) * 1.1;
+    ctx.strokeStyle = '#14b8a6'; ctx.lineWidth = 2; ctx.beginPath();
+    pts.forEach((p, i) => {
+      const x = 30 + (p[0]/maxX)*(c.width-60), y = c.height - 30 - (p[1]/maxY)*(c.height-60);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    pts.forEach(p => {
+      const x = 30 + (p[0]/maxX)*(c.width-60), y = c.height - 30 - (p[1]/maxY)*(c.height-60);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+    });
+    document.getElementById('lv-note').textContent = 'Conserved Hamiltonian invariant drift: ' + R.scientific_apps.app4_lotka_volterra.invariant_drift.toExponential(2);
+  }
+  function drawOpt() {
+    const c = document.getElementById('opt-canvas'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    const hist = R.scientific_apps.app5_dual_optimizer.history;
+    const maxL = Math.max(...hist.map(h => h[1])) * 1.05;
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath();
+    hist.forEach((h, i) => {
+      const x = 30 + (i / (hist.length - 1)) * (c.width - 60);
+      const y = c.height - 30 - (h[1] / maxL) * (c.height - 60);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    document.getElementById('opt-note').textContent = 'x_opt=' + R.scientific_apps.app5_dual_optimizer.x_opt.toFixed(6) + ' | grad_norm=' + R.scientific_apps.app5_dual_optimizer.grad_norm.toExponential(2);
+  }
+  function hsl(h, s, l) {
+    const c = (1-Math.abs(2*l-1))*s, x = c*(1-Math.abs((h/60)%2-1)), m = l-c/2;
+    let r=0,g=0,b=0;
+    if (h<60){r=c;g=x;} else if (h<120){r=x;g=c;} else if (h<180){g=c;b=x;}
+    else if (h<240){g=x;b=c;} else if (h<300){r=x;b=c;} else {r=c;b=x;}
+    return [(r+m)*255,(g+m)*255,(b+m)*255];
+  }
+  function drawFractal() {
+    const mode = document.getElementById('frac-sel').value;
+    const c = document.getElementById('frac-canvas'), ctx = c.getContext('2d');
+    const N = 160, maxIt = 64;
+    const off = document.createElement('canvas'); off.width = N; off.height = N;
+    const octx = off.getContext('2d'), img = octx.createImageData(N, N);
+    for (let iy = 0; iy < N; iy++) {
+      const y0 = -1.4 + 2.8*iy/(N-1);
+      for (let ix = 0; ix < N; ix++) {
+        const x0 = (mode==='mandel'?-2.0:-1.5) + (mode==='mandel'?2.8:3.0)*ix/(N-1);
+        let zr = mode==='mandel'?0:x0, zi = mode==='mandel'?0:y0;
+        const cr = mode==='mandel'?x0:-0.7, ci = mode==='mandel'?y0:0.27015;
+        let it = 0;
+        while (it < maxIt && zr*zr + zi*zi <= 4.0) { const nz = zr*zr-zi*zi+cr; zi = 2*zr*zi+ci; zr = nz; it++; }
+        const idx = (iy*N+ix)*4;
+        if (it === maxIt) { img.data[idx]=7; img.data[idx+1]=12; img.data[idx+2]=22; img.data[idx+3]=255; }
+        else { const [r,g,b] = hsl((it*12)%360, 0.85, 0.52); img.data[idx]=r; img.data[idx+1]=g; img.data[idx+2]=b; img.data[idx+3]=255; }
+      }
+    }
+    octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(off, 0, 0, c.width, c.height);
+    const f6 = R.scientific_apps.app6_fractal_48x48;
+    document.getElementById('frac-note').textContent = '48x48 Native == WASM32 checksums: Mandelbrot=' + f6.mandel_cksum + ', Julia=' + f6.julia_cksum;
+  }
+  document.getElementById('frac-sel').addEventListener('change', drawFractal);
+  const A = R.scientific_apps;
+  document.getElementById('apps-summary').innerHTML =
+    '<div class="mono-sm" style="margin-bottom:8px;"><strong>App 1 Root Atlas (z^4-1):</strong> ' + A.app1_root_atlas.map(r => r.re.toFixed(2) + (r.im>=0?'+':'') + r.im.toFixed(2) + 'i (' + r.iters + 'it)').join(' | ') + '</div>' +
+    '<div class="mono-sm" style="margin-bottom:8px;"><strong>App 2 Spectral (N=' + A.app2_spectral.n + '):</strong> energy=' + A.app2_spectral.energy.toFixed(2) + ', anomaly=' + A.app2_spectral.anomaly_score.toFixed(4) + '</div>' +
+    '<div class="mono-sm" style="margin-bottom:8px;"><strong>App 3 Sparse CSR + Schrodinger:</strong> norm=' + A.app3_sparse_schrod.norm_final.toFixed(12) + ', laplacian_peak=' + A.app3_sparse_schrod.laplacian_peak_density.toExponential(3) + '</div>' +
+    '<div class="mono-sm"><strong>App 7 Hyper-Signal Param Fit:</strong> A_fit=' + A.app7_hypersignal_fit.A_fit.toFixed(4) + ', C_fit=' + A.app7_hypersignal_fit.C_fit.toFixed(4) + ', MSE ' + A.app7_hypersignal_fit.mse_init.toFixed(4) + ' -> ' + A.app7_hypersignal_fit.mse_final.toExponential(2) + '</div>';
+
+  // 47-Function Matrix + 16-op Aliasing
+  function fmt(v) { return v.map(x => Number.isInteger(x) ? String(x) : x.toPrecision(7)).join(', '); }
+  function renderMatrix(q) {
+    const ql = (q || '').toLowerCase();
+    const rows = R.function_qualification_matrix.filter(r => r.function.toLowerCase().includes(ql) || r.division.toLowerCase().includes(ql));
+    document.getElementById('fn-count').textContent = rows.length + ' / 47 functions (47/47 WASM32 non-null)';
+    document.getElementById('matrix-tbody').innerHTML = rows.map(r =>
+      '<tr><td>' + r.division + '</td><td><strong>' + r.function + '</strong></td>' +
+      '<td class="mono-sm">' + fmt(r.mpmath_ref) + '</td><td class="mono-sm">' + fmt(r.zcc_native) + '</td><td class="mono-sm">' + fmt(r.zcc_wasm32) + '</td>' +
+      '<td>' + r.gcc_vs_zcc_abs_err.toExponential(1) + '</td><td>' + r.max_abs_err.toExponential(2) + '</td><td>' + r.max_ulp + '</td>' +
+      '<td><span class="pill pill-ok">' + r.status + '</span></td></tr>'
+    ).join('');
+  }
+  renderMatrix('');
+  document.getElementById('fn-filter').addEventListener('input', e => renderMatrix(e.target.value));
+
+  document.getElementById('alias-tbody').innerHTML = R.aliasing_16_ledger.map(a =>
+    '<tr><td><strong>' + a.op + '</strong></td><td class="mono-sm">' + fmt(a.separate) + '</td><td class="mono-sm">' + fmt(a.zcc_inplace) + '</td><td>' + a.native_diff.toExponential(1) + '</td><td>' + a.wasm_diff.toExponential(1) + '</td></tr>'
+  ).join('');
+
+  // Controls & Limitations
+  document.getElementById('ctrl-box').innerHTML = R.mandatory_controls.map(c =>
+    '<div style="margin-bottom:8px;padding:8px;background:var(--panel2);border-radius:6px;border:1px solid var(--border);">' +
+    '<span class="pill pill-ok">' + c.status + '</span> <strong>' + c.id + '</strong>' +
+    '<div class="mono-sm">' + c.detail + '</div></div>'
+  ).join('');
+  document.getElementById('lim-box').innerHTML = L.limitations.map(l =>
+    '<div style="margin-bottom:10px;padding:10px;background:var(--panel2);border-radius:6px;border:1px solid var(--border);">' +
+    '<span class="pill pill-warn">' + l.id + '</span> <strong>' + l.topic + '</strong>' +
+    '<div class="mono-sm">' + l.description + '</div></div>'
+  ).join('');
+
+  drawBench(); drawConv(); drawLV(); drawOpt(); drawFractal();
+})();
+</script>
+</body>
+</html>

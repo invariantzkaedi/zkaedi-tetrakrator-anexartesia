@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-EPISTEMOKRATOR-V8-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-05T08:46:18Z",
+  "generated_at": "2026-12-05T08:47:48Z",
   "stage0_v7_2_freeze_sha256": "fb348026b4954a40ea3689574414f511b4bbf6547bee96c65a3ecde025a1db61",
   "stage0_v7_2_sha256sums_sha256": "39a1b83ae0512898ee4e8ad4e809b81f0c675b98c7f0280358a780fbf0266b2c",
   "predecessors": {
@@ -26,5 +26,5 @@
       "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1"
     }
   },
-  "chain_digest_sha256": "b9bb4228812f3db1b7b1a30af6c99a111dff46ddc4a593d41cee4949b3ab0ee6"
+  "chain_digest_sha256": "b8f436ab68d679768160c6cb1835bac71a5783b95bbdc11f2d3d01a9a22b9eb5"
 }

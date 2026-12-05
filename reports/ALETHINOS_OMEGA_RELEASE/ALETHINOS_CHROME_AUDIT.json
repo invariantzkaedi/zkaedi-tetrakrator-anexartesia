@@ -1,0 +1,19 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-CHROME-AUDIT",
+  "audited_at": "2026-12-05T21:53:12Z",
+  "observatory_rel": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
+  "ef7_compliant": true,
+  "external_cdn_requests": 0,
+  "console_error_count": 0,
+  "page_error_count": 0,
+  "failed_network_requests": 0,
+  "webcrypto_merkle_verified": 1000,
+  "webcrypto_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "interactive_tabs_verified": {
+    "L3_ARISTON_rows": 200,
+    "L4_PHYSIKON_rows": 75,
+    "L7_APORIA_rows": 187,
+    "search_xi_0001_rows": 1,
+    "rerun_webcrypto_passed": true
+  }
+}

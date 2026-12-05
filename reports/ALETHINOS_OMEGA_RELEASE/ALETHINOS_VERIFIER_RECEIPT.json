@@ -1,0 +1,74 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-VERIFIER-RECEIPT",
+  "verified_at": "2026-12-05T21:54:18Z",
+  "ok": true,
+  "pre_ci_mode": true,
+  "hashed_files_checked": 190,
+  "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "openssl_ed25519_ok": null,
+  "sphragis_xi_self_test": {
+    "positive_rfc8032_passed": 2,
+    "negative_degenerate_rejected": 6,
+    "negative_total": 6,
+    "all_passed": true
+  },
+  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
+  "snapshot_files_verified": 169,
+  "merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "merkle_receipts_verified": 1000,
+  "merkle_proofs_verified": 1000,
+  "raw_ledger_entries_verified": 1000,
+  "wasm_bytes": 61075,
+  "wasm_section7_verified": true,
+  "relative_paths_only": true,
+  "athanasia_7_predecessors_files_verified": 94,
+  "ariston_sdk_files_verified": 22,
+  "sha256sums_sha256": "f6c96e62770cc56c7f1cee12510d55c9dff4af2c8d6789e84b810c0b169839ca",
+  "tamper_mutations": {
+    "total_mutations": 8,
+    "passed_mutations": 8,
+    "all_caught": true,
+    "details": [
+      {
+        "mutation": "unauthorized_external_key_fpr",
+        "caught": true,
+        "error": "untrusted_signing_authority:e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112!=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "mutation": "truncated_1_of_1000_receipts",
+        "caught": true,
+        "error": "cardinality_mismatch:bm=1000,decl=1000,rec=1,proofs=1000"
+      },
+      {
+        "mutation": "raw_ledger_reply_tamper",
+        "caught": true,
+        "error": "raw_ledger_answer_sha256_mismatch_at_0"
+      },
+      {
+        "mutation": "8byte_stub_wasm_no_exports",
+        "caught": true,
+        "error": "invalid_wasm_header_or_stub"
+      },
+      {
+        "mutation": "ed25519_identity_point_rejected",
+        "caught": true,
+        "error": "rejected_identity_point"
+      },
+      {
+        "mutation": "report_gate_tamper",
+        "caught": true,
+        "error": "gate_not_passed:G05_PROSPECTIVE_ORTHOTES_SEMANTIC"
+      },
+      {
+        "mutation": "abs_path_leak_caught",
+        "caught": true,
+        "error": "caught_leaks:1"
+      },
+      {
+        "mutation": "athanasia_missing_predecessor_caught",
+        "caught": true,
+        "error": "athanasia_missing_predecessor_dir:APODOSIS_RELEASE"
+      }
+    ]
+  }
+}

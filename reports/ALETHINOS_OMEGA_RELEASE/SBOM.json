@@ -1,0 +1,51 @@
+{
+  "spdx_version": "SPDX-2.3-MINIMAL",
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-SBOM",
+  "generated_at": "2026-12-05T21:54:39Z",
+  "python_version": "3.15.2",
+  "external_python_dependencies": [],
+  "external_cdn_dependencies": [],
+  "pinned_release_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "pinned_release_key_id": "d2157ee73ce960ea",
+  "model_and_runtime_artifacts": {
+    "small_model_name": "zkaedi-prime-dpo-q4_k_m.gguf",
+    "large_model_name": "zcc-mini-v7-q4_k_m.gguf",
+    "small_model_sha256": "f7cc9b0b2acbe1902e4e72fdaddef4f3dfd58d2acd875bcaff32798431a465a8",
+    "large_model_sha256": "48d266466f3d2957416bf70c102e0c581413db79fe61f55de2a3a692d893fceb",
+    "small_adapter_sha256": "f2e88eba5a9ab41aca28a9fdf20f1ab67a9939341a1ba7d32fbe222ca98ac557",
+    "studio_binary_sha256": "1cc56dd948680b3ced0c6e978b21946021aab2b8e1b5bb4ceaf1c961ab0ceaad"
+  },
+  "ariston_wasm_rel": "reports/ALETHINOS_OMEGA_RELEASE/zcc_ariston.wasm",
+  "ariston_wasm_sha256": "13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858",
+  "zcc_alethinos_math_cli_c_rel": "src/alethinos/zcc_alethinos_math_cli.c",
+  "zcc_alethinos_math_cli_c_sha256": "21a9b017a75c472495c6eddc4237a17fc233a887c740a85dda227562ec69956a",
+  "hamiltonian_c_rel": "src/hamiltonian.c",
+  "hamiltonian_c_sha256": "d682b05d38f74b6501f6d47b2e344bd67cb96c9f07cf805067ecd52f4c913f2b",
+  "benchmark_count": 1000,
+  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
+  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
+  "receipt_merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  },
+  "core_modules": [
+    "src/alethinos/zcc_alethinos_math_cli.c",
+    "src/alethinos/ariston_sdk/sdk/zcc_ariston.wasm",
+    "src/hamiltonian.c",
+    "include/zkaedi_hamiltonian.h",
+    "tools/zkaedi_hamiltonian_ref.py",
+    "tools/zkaedi_quantum_stabilizer.py",
+    "tools/zkaedi_alethinos_autonomia.py",
+    "tools/zkaedi_alethinos_graders.py",
+    "tools/zkaedi_alethinos_engine.py",
+    "tools/zkaedi_alethinos_stage0.py",
+    "tools/zkaedi_alethinos_championship.py",
+    "tools/zkaedi_alethinos_observatory.py",
+    "tools/zkaedi_alethinos_seal.py",
+    "tools/zkaedi_alethinos_export.py",
+    "tools/ALETHINOS_INDEPENDENT_VERIFIER.py"
+  ]
+}

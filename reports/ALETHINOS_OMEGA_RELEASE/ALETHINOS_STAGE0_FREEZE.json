@@ -1,0 +1,102 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-STAGE0-FREEZE",
+  "generated_at": "2026-12-05T21:13:46Z",
+  "predecessors": {
+    "apodosis_v11_0_0": {
+      "name": "APODOSIS_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 29,
+      "missing_files": 0,
+      "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452",
+      "sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_0": {
+      "name": "PHILOPONOS_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 16,
+      "missing_files": 0,
+      "sha256sums_sha256": "20ed167a7713c429a24fb4bbceca322f2dcedb8cda12e112631ba1f4229bd35d",
+      "sig_sha256": "a79a3ebd26b38bc390ef29dd8d066684e8b71adb094981c6f4741a11357f24af",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_1": {
+      "name": "PHILOPONOS_V7_1_PATCH",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 2,
+      "missing_files": 0,
+      "sha256sums_sha256": "d7918247a197c5bf8a04c89e1ad0d4e3efa109a36d94b88b3440a888b0bf2b50",
+      "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_2": {
+      "name": "PHILOPONOS_V7_2_STAGE0",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 3,
+      "missing_files": 0,
+      "sha256sums_sha256": "39a1b83ae0512898ee4e8ad4e809b81f0c675b98c7f0280358a780fbf0266b2c",
+      "sig_sha256": "0c0d5280716ab2e6fb75a7fe06789ba803e328d667f035abaed3a9a5ba5ea3aa",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "epistemokrator_v8_0": {
+      "name": "EPISTEMOKRATOR_V8_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 13,
+      "missing_files": 0,
+      "sha256sums_sha256": "6ab3e8cb1ab45355b23148f4cfebdb6c66646ce999f57a463120429311cfe291",
+      "sig_sha256": "9e0ecfc817bc7ab62cface074d844bb499e4e18d53dd5b58ae79b2ffbe60592a",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "ultrainstinct_v9_0": {
+      "name": "ULTRAINSTINCT_OMEGA_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 14,
+      "missing_files": 0,
+      "sha256sums_sha256": "97eddcb78b1c81f4cbb29225db0bfb9a8cde93c51559ef710fd817ecc39255d4",
+      "sig_sha256": "0aaec13e5751aebfac3af11590c9a0823ab5e6ee665afafa1fd0f3b9e37887dd",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "pantognosis_v10_0": {
+      "name": "PANTOGNOSIS_OMEGA_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 17,
+      "missing_files": 0,
+      "sha256sums_sha256": "fc99518b8c22a04e1affa7ad2a56b102fde902a6e7e5ccea228494335e013ada",
+      "sig_sha256": "e29b27e8cbe009e69f82793e28bc84b785cfb1d51d78a1f80cb6d2542bc64b1a",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    }
+  },
+  "ariston_sdk_manifest_entries": 22,
+  "ariston_sdk_manifest_sha256": "5d6294e001781409aeebbd72dc75a2d15c36db80f2b4f489727c26e3fc0eff64",
+  "frozen_code_digests": {
+    "src/alethinos/zcc_alethinos_math_cli.c": "21a9b017a75c472495c6eddc4237a17fc233a887c740a85dda227562ec69956a",
+    "src/alethinos/ariston_sdk/sdk/zcc_ariston.wasm": "13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858",
+    "src/hamiltonian.c": "d682b05d38f74b6501f6d47b2e344bd67cb96c9f07cf805067ecd52f4c913f2b",
+    "tools/zkaedi_hamiltonian_ref.py": "a7f34fc466021b9f4dd22738b852a7083aba0b9a7f1042efaba5960630817e4e",
+    "tools/zkaedi_quantum_stabilizer.py": "bdbda1d38610a2795a853a7f1f2d074dc687f770f52b1c43d3cd5d89d9bf049f",
+    "tools/zkaedi_alethinos_autonomia.py": "2be3ecff907b4996d423528ef549d52946a49b723bbc9d22d51904ee173de8ba",
+    "tools/zkaedi_alethinos_graders.py": "b8f699f9cc3fadec9dfbd6be4ad2a8a89c60db3b1fff64db6cacd359a5acf695",
+    "tools/zkaedi_alethinos_engine.py": "6e17d74f551f55f1c26f1105ac35d9fab470b8d7a8df3eefde21280f48e85a9c",
+    "tools/zkaedi_alethinos_championship.py": "c4b52ae2284168bbb9418741cb3c2df2aca4955a989742a099888c6f40eb5b7b"
+  },
+  "model_and_studio_digests": {
+    "small_model_name": "zkaedi-prime-dpo-q4_k_m.gguf",
+    "large_model_name": "zcc-mini-v7-q4_k_m.gguf",
+    "small_model_sha256": "f7cc9b0b2acbe1902e4e72fdaddef4f3dfd58d2acd875bcaff32798431a465a8",
+    "large_model_sha256": "48d266466f3d2957416bf70c102e0c581413db79fe61f55de2a3a692d893fceb",
+    "small_adapter_sha256": "f2e88eba5a9ab41aca28a9fdf20f1ab67a9939341a1ba7d32fbe222ca98ac557",
+    "studio_binary_sha256": "1cc56dd948680b3ced0c6e978b21946021aab2b8e1b5bb4ceaf1c961ab0ceaad"
+  },
+  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
+  "snapshot_file_count": 169,
+  "autonomia_xi_53_passed": true,
+  "nemesis_xi_13_passed": true,
+  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85"
+}

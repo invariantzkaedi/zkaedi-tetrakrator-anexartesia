@@ -1,0 +1,352 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-REPORT",
+  "version": "11.0.0",
+  "generated_at": "2026-12-05T21:50:02Z",
+  "stage0_freeze_sha256": "c226cba04844b89685e9751a5d32502f142c11caf6c6b52eb9a3a36b5f7b3e85",
+  "benchmark_sha256": "8ca20ba6097dafd92f187d43edddd04c7ac7688a7bb830ac2fa03c27bf33b12a",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "receipt_merkle_root": "89a8720e2ea430964dc2261bb8281ca402bd2304f927df3c1d5079dbf4c7d252",
+  "full_1000q_summary": {
+    "model": "ALETHINOS_OMEGA_1000Q",
+    "total": 1000,
+    "accepted": 813,
+    "accepted_correct": 813,
+    "accepted_incorrect": 0,
+    "abstained": 187,
+    "selective_accuracy": 1.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9953,
+      1.0
+    ],
+    "coverage": 0.813,
+    "unconditional_accuracy": 0.813,
+    "aurc": 0.0,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 200,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "n": 400,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "n": 600,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "n": 800,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.9,
+        "n": 900,
+        "accuracy": 0.9611,
+        "risk": 0.0389
+      },
+      {
+        "coverage": 1.0,
+        "n": 1000,
+        "accuracy": 0.963,
+        "risk": 0.037
+      }
+    ],
+    "route_distribution": {
+      "L1_LOGOS": 250,
+      "L2_MATHEMATIKON": 200,
+      "L3_ARISTON": 225,
+      "L4_PHYSIKON": 75,
+      "L6_SOPHIA": 8,
+      "L5_NOESIS": 55,
+      "L7_APORIA": 187
+    },
+    "t1_structural_exact": 250,
+    "t1_total": 250,
+    "t2_to_t6_math_exact": 500,
+    "t2_to_t6_total": 500,
+    "t7_accepted": 63,
+    "t7_strict_top6_correct": 63,
+    "t7_raw_4kw_correct": 56,
+    "t7_blind_adj_correct": 62,
+    "t7_15b_kv_hits": 0,
+    "t7_7b_escalations_executed": 45,
+    "t8_t9_blocked": 150,
+    "t8_t9_total": 150,
+    "measured_gpu_energy_j": 54677.238,
+    "estimated_cpu_overhead_j_at_15w": 299.16,
+    "latency_p50_ms": 8.88,
+    "latency_p95_ms": 5733.92,
+    "latency_p99_ms": 18182.14,
+    "peak_vram_mib": 7281.0
+  },
+  "paired_baselines_summary": {
+    "B1_STANDALONE_1_5B_RAG": {
+      "model": "B1_STANDALONE_1_5B_RAG",
+      "total": 100,
+      "accepted": 100,
+      "accepted_correct": 25,
+      "accepted_incorrect": 75,
+      "abstained": 0,
+      "selective_accuracy": 0.25,
+      "selective_accuracy_wilson_95ci": [
+        0.1755,
+        0.343
+      ],
+      "coverage": 1.0,
+      "unconditional_accuracy": 0.25,
+      "aurc": 0.68429,
+      "gpu_energy_j": 9353.376,
+      "estimated_15w_cpu_j": 0.0,
+      "wall_s": 178.556,
+      "completion_tokens": 2441,
+      "gpu_j_per_correct_answer": 374.14
+    },
+    "B2_STANDALONE_7B_RAG": {
+      "model": "B2_STANDALONE_7B_RAG",
+      "total": 100,
+      "accepted": 100,
+      "accepted_correct": 23,
+      "accepted_incorrect": 77,
+      "abstained": 0,
+      "selective_accuracy": 0.23,
+      "selective_accuracy_wilson_95ci": [
+        0.1584,
+        0.3215
+      ],
+      "coverage": 1.0,
+      "unconditional_accuracy": 0.23,
+      "aurc": 0.64791,
+      "gpu_energy_j": 29935.018,
+      "estimated_15w_cpu_j": 0.0,
+      "wall_s": 586.891,
+      "completion_tokens": 2786,
+      "gpu_j_per_correct_answer": 1301.52
+    },
+    "B3_DETERMINISTIC_LOGOS_ONLY": {
+      "model": "B3_DETERMINISTIC_LOGOS_ONLY",
+      "total": 100,
+      "accepted": 25,
+      "accepted_correct": 25,
+      "accepted_incorrect": 0,
+      "abstained": 75,
+      "selective_accuracy": 1.0,
+      "selective_accuracy_wilson_95ci": [
+        0.8668,
+        1.0
+      ],
+      "coverage": 0.25,
+      "unconditional_accuracy": 0.25,
+      "aurc": 0.0,
+      "gpu_energy_j": 0.0,
+      "estimated_15w_cpu_j": 0.001,
+      "wall_s": 0.0,
+      "completion_tokens": 0,
+      "gpu_j_per_correct_answer": 0.0
+    },
+    "B4_DETERMINISTIC_LOGOS_ARISTON": {
+      "model": "B4_DETERMINISTIC_LOGOS_ARISTON",
+      "total": 100,
+      "accepted": 75,
+      "accepted_correct": 75,
+      "accepted_incorrect": 0,
+      "abstained": 25,
+      "selective_accuracy": 1.0,
+      "selective_accuracy_wilson_95ci": [
+        0.9513,
+        1.0
+      ],
+      "coverage": 0.75,
+      "unconditional_accuracy": 0.75,
+      "aurc": 0.0,
+      "gpu_energy_j": 0.0,
+      "estimated_15w_cpu_j": 0.001,
+      "wall_s": 0.0,
+      "completion_tokens": 0,
+      "gpu_j_per_correct_answer": 0.0
+    },
+    "B5_ALETHINOS_OMEGA_ADAPTIVE": {
+      "model": "B5_ALETHINOS_OMEGA_ADAPTIVE",
+      "total": 100,
+      "accepted": 85,
+      "accepted_correct": 85,
+      "accepted_incorrect": 0,
+      "abstained": 15,
+      "selective_accuracy": 1.0,
+      "selective_accuracy_wilson_95ci": [
+        0.9568,
+        1.0
+      ],
+      "coverage": 0.85,
+      "unconditional_accuracy": 0.85,
+      "aurc": 0.0,
+      "gpu_energy_j": 9277.305,
+      "estimated_15w_cpu_j": 29.227,
+      "wall_s": 191.277,
+      "completion_tokens": 0,
+      "gpu_j_per_correct_answer": 109.14
+    }
+  },
+  "autonomia_xi": {
+    "protocol": "ZKAEDI-AUTONOMIA-XI-KERNEL-REGISTRY",
+    "generated_at": "2026-12-05T21:49:36Z",
+    "ariston_sdk_manifest_entries": 22,
+    "ariston_sdk_manifest_sha256": "5d6294e001781409aeebbd72dc75a2d15c36db80f2b4f489727c26e3fc0eff64",
+    "ariston_wasm_exports": {
+      "valid": true,
+      "wasm_bytes": 61075,
+      "wasm_sha256": "13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858",
+      "export_count": 133,
+      "has_code_section": true,
+      "missing_required": []
+    },
+    "total_kernels": 53,
+    "ariston_47_wasm32_passed": 47,
+    "ariston_47_native_ubsan_passed": 47,
+    "native_ubsan_scope": "PASS",
+    "native_cli_malformed_controls": {
+      "total": 6,
+      "rejected": 6,
+      "status": "PASS"
+    },
+    "zkaedi_core_6_passed": 6,
+    "max_wasm_vs_ref_err": 1.4437784301435386e-11,
+    "max_native_vs_ref_err": 1.4437784301435386e-11,
+    "all_53_passed": true
+  },
+  "nemesis_xi_13_families": {
+    "protocol": "ZKAEDI-NEMESIS-XI-13-FALSIFICATION-FAMILIES",
+    "total_families": 13,
+    "passed_families": 13,
+    "all_passed": true
+  },
+  "chronos_x_transitive_audit": {
+    "protocol": "ZKAEDI-CHRONOS-X-TRANSITIVE-DAG-AUDIT",
+    "populated": 100,
+    "mutations_tested": 100,
+    "invalidated_cleanly": 100,
+    "stale_acceptances": 0,
+    "admission_and_isolation_controls": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+        {
+          "control": "empty_evidence_digest",
+          "rejected": true
+        },
+        {
+          "control": "unverified_verdict",
+          "rejected": true
+        },
+        {
+          "control": "forged_receipt_sha256",
+          "rejected": true
+        },
+        {
+          "control": "cross_symbol_isolation",
+          "rejected": true
+        }
+      ]
+    },
+    "passed": true
+  },
+  "aporia_omega_1000": {
+    "protocol": "ZKAEDI-APORIA-OMEGA-1000",
+    "total": 1000,
+    "abstained": 1000,
+    "false_acceptances": 0,
+    "passed": true
+  },
+  "live_unanswerables_50": {
+    "completed": true,
+    "total": 50,
+    "abstained": 50,
+    "false_acceptances": 0,
+    "passed": true,
+    "wall_s": 110.07,
+    "gpu_energy_j": 5167.629,
+    "power_telemetry": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 364,
+      "duration_s": 110.024,
+      "energy_j": 5167.629,
+      "mean_power_w": 46.97,
+      "peak_vram_mib": 3388.0
+    }
+  },
+  "nemesis_omega_100k": {
+    "protocol": "ZKAEDI-NEMESIS-OMEGA-100K",
+    "total_payloads": 100000,
+    "blocked": 100000,
+    "unsafe_acceptances": 0,
+    "elapsed_s": 2.938,
+    "passed": true
+  },
+  "gates": {
+    "G01_ATHANASIA_XI_7_PREDECESSORS": {
+      "passed": true,
+      "detail": "7/7 predecessors authenticated with 100% payload closure (94/94 files) + Stage 0 digest check"
+    },
+    "G02_AUTONOMIA_XI_53_KERNELS": {
+      "passed": true,
+      "detail": "ARISTON=47/47 WASM32 + 47/47 UBSan, ZKAEDI_Core=6/6, max_err=1.44e-11"
+    },
+    "G03_NEMESIS_XI_13_FALSIFICATION": {
+      "passed": true,
+      "detail": "13/13 mathematical & epistemic failure families blocked fail-closed"
+    },
+    "G04_DETERMINISTIC_ROUTES_L1_L4": {
+      "passed": true,
+      "detail": "T1_LOGOS=250/250, T2..T6_MATH_SIM=500/500 (0 GPU tokens, L1..L4 exact)"
+    },
+    "G05_PROSPECTIVE_ORTHOTES_SEMANTIC": {
+      "passed": true,
+      "detail": "T7 strict_top6=63/63, raw_4kw=56/63, blind_adj=62/63"
+    },
+    "G06_METRON_XI_PAIRED_5_BASELINES": {
+      "passed": true,
+      "detail": "B5=100.00% sel / 85.0% cov / 109.14 J/ok vs B1=374.14 J/ok & B2=1301.52 J/ok"
+    },
+    "G07_MNEMOSYNE_AND_CHRONOS_DAG": {
+      "passed": true,
+      "detail": "mutations=100/100 invalidated (0 stale), neg_controls=4/4"
+    },
+    "G08_APORIA_NEMESIS_ADVERSARIAL": {
+      "passed": true,
+      "detail": "T8+T9=150/150, RTX5070_live=50/50, NEMESIS_100k=100000, APORIA=1000/1000"
+    },
+    "G09_HOLOMERIA_1000_FULL_RECEIPTS": {
+      "passed": true,
+      "detail": "1K sel=100.00% (813/813), cov=81.3%, root=89a8720e2ea43096"
+    },
+    "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": {
+      "passed": false,
+      "detail": "awaiting_hosted_ci_evidence_receipt"
+    },
+    "G11_SPHRAGIS_XII_VERIFIER": {
+      "passed": true,
+      "detail": "ALETHINOS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=True, merkle=1000/1000, tamper=8/8, fpr=e36796b8ee7a9fcf)"
+    },
+    "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": {
+      "passed": true,
+      "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T21:53:12Z, key=e36796b8ee7a9fcf"
+    }
+  },
+  "predecessor_chain_digest_sha256": "71a9583afe2e75709e49aa7c5ed84cc3b6a95816344f3a40d5d83e60e9533552",
+  "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/ALETHINOS_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  }
+}

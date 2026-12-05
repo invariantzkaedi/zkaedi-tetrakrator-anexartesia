@@ -1,0 +1,28 @@
+/* zcc_status.h — ZCC ARISTON OMEGA Status & Analyticity Contracts */
+#ifndef ZCC_STATUS_H
+#define ZCC_STATUS_H
+
+typedef enum {
+    ZCC_OK = 0,
+    ZCC_ERR_NULL_PTR = 1,
+    ZCC_ERR_DIV_BY_ZERO = 2,
+    ZCC_ERR_DOMAIN = 3,
+    ZCC_ERR_NONFINITE_INPUT = 4,
+    ZCC_ERR_OVERFLOW = 5,
+    ZCC_ERR_UNDERFLOW = 6,
+    ZCC_ERR_INVALID_DIM = 7,
+    ZCC_ERR_CONTOUR_SINGULARITY = 8,
+    ZCC_ERR_AMBIGUOUS_PHASE = 9,
+    ZCC_ERR_NOT_CONVERGED = 10,
+    ZCC_ERR_SINGULAR_MATRIX = 11,
+    ZCC_ERR_NON_POWER_OF_TWO = 12
+} zcc_status;
+
+typedef enum {
+    ZCC_ANALYTIC_CR_REJECTED = 0,
+    ZCC_ANALYTIC_LOCAL_CR_PASS = 1,
+    ZCC_ANALYTIC_NEIGHBORHOOD_CR_PASS = 2,
+    ZCC_ANALYTIC_PROVEN_FAMILY = 3
+} zcc_analyticity_verdict;
+
+#endif /* ZCC_STATUS_H */

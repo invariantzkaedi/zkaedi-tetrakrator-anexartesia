@@ -1,0 +1,52 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-GPU-TELEMETRY",
+  "generated_at": "2026-12-05T21:50:02Z",
+  "segments": {
+    "B1_standalone_1_5b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 577,
+      "duration_s": 178.499,
+      "energy_j": 9353.376,
+      "mean_power_w": 52.4,
+      "peak_vram_mib": 3339.0
+    },
+    "B2_standalone_7b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1876,
+      "duration_s": 586.817,
+      "energy_j": 29935.018,
+      "mean_power_w": 51.01,
+      "peak_vram_mib": 7152.0
+    },
+    "T7_1_5b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1453,
+      "duration_s": 440.471,
+      "energy_j": 22827.602,
+      "mean_power_w": 51.83,
+      "peak_vram_mib": 3628.0
+    },
+    "T7_7b_escalations": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1773,
+      "duration_s": 549.969,
+      "energy_j": 26682.007,
+      "mean_power_w": 48.52,
+      "peak_vram_mib": 7281.0
+    },
+    "live_unanswerables_50": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 364,
+      "duration_s": 110.024,
+      "energy_j": 5167.629,
+      "mean_power_w": 46.97,
+      "peak_vram_mib": 3388.0
+    }
+  },
+  "peak_vram_mib": 7281.0
+}

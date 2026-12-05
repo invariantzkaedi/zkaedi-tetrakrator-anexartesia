@@ -1,0 +1,26 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-LIMITATIONS",
+  "generated_at": "2026-12-05T21:50:02Z",
+  "limitations": [
+    {
+      "id": "LIM-XI-01",
+      "category": "model_scale",
+      "detail": "Semantic Track T7 dual grading yields 63/63 strict-top6, 56/63 raw-4kw, 62/63 blind-adjudicator."
+    },
+    {
+      "id": "LIM-XI-02",
+      "category": "zcc_ariston_c_compiler",
+      "detail": "ARISTON C kernels execute deterministically across WASM32 and GCC UBSan (<= 1.44e-11 err); ZCC x86_64 codegen retains a ~6.1x scalar loop gap vs GCC."
+    },
+    {
+      "id": "LIM-XI-03",
+      "category": "whole_system_power",
+      "detail": "GPU Joules are measured via Trapezoidal NVML sampling at 250ms; CPU overhead for deterministic AST/WASM execution is explicitly labeled as an estimated 15W nominal model."
+    }
+  ],
+  "failed_or_pending_gates": [
+    "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE",
+    "G11_SPHRAGIS_XII_VERIFIER",
+    "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE"
+  ]
+}

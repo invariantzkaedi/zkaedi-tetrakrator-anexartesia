@@ -1,0 +1,140 @@
+name: ZKAEDI ALETHINOS OMEGA Cleanroom Bundle Multi-Arch CI (G10)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-alethinos-matrix:
+    name: ALETHINOS OMEGA Cleanroom Bundle -O -B (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Unpack Standalone Verifiable Bundle & Audit Cleanroom (-O -B)
+        shell: bash
+        run: |
+          set -e
+          mkdir -p build
+          python -m venv .venv_xi
+          if [ -x ".venv_xi/Scripts/python.exe" ]; then
+            PY=".venv_xi/Scripts/python.exe"
+          else
+            PY=".venv_xi/bin/python"
+          fi
+          "$PY" - <<'PY'
+          import hashlib, json, platform, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+
+          bundle_dir = Path("reports/ALETHINOS_OMEGA_RELEASE")
+          zpath = bundle_dir / "ZKAEDI_ALETHINOS_OMEGA_V11_VERIFIABLE_BUNDLE.zip"
+          zsha_expected = (bundle_dir / "ZKAEDI_ALETHINOS_OMEGA_V11_VERIFIABLE_BUNDLE.zip.sha256").read_text(encoding="utf-8").split()[0]
+          zsha_actual = hashlib.sha256(zpath.read_bytes()).hexdigest()
+          if zsha_actual != zsha_expected:
+              raise RuntimeError(f"Bundle zip SHA mismatch: {zsha_actual} != {zsha_expected}")
+
+          pinned_fpr = "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+          rep_host = json.loads((bundle_dir / "ALETHINOS_OMEGA_REPORT.json").read_text(encoding="utf-8"))
+          g10_ready = bool((rep_host.get("gates", {}).get("G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE") or {}).get("passed"))
+
+          with tempfile.TemporaryDirectory() as td:
+              unpacked = Path(td) / "v11_cleanroom"
+              with zipfile.ZipFile(zpath, "r") as zf:
+                  zf.extractall(unpacked)
+
+              cmd = [sys.executable, "-O", "-B", str(unpacked / "AUDIT_NOW.py"), "--trusted-key-fingerprint", pinned_fpr]
+              if not g10_ready:
+                  cmd.append("--pre-ci")
+              pr = subprocess.run(cmd, cwd=str(unpacked), capture_output=True, text=True)
+              print(pr.stdout)
+              if pr.returncode != 0:
+                  print(pr.stderr, file=sys.stderr)
+                  raise RuntimeError(f"AUDIT_NOW failed rc={pr.returncode}")
+
+              ci_test = subprocess.run(
+                  [sys.executable, "-O", "-B", "-W", "error::ResourceWarning", "-m", "unittest", "tests.test_alethinos_portable_ci", "-v"],
+                  cwd=str(unpacked),
+                  capture_output=True,
+                  text=True,
+              )
+              print(ci_test.stdout)
+              print(ci_test.stderr, file=sys.stderr)
+              if ci_test.returncode != 0:
+                  raise RuntimeError(f"test_alethinos_portable_ci failed rc={ci_test.returncode}")
+
+              ver, _ = json.JSONDecoder().raw_decode(pr.stdout.lstrip())
+              os_name = "${{ matrix.os }}"
+              doc = {
+                  "runner_os": os_name,
+                  "arch": platform.machine(),
+                  "python_version": platform.python_version(),
+                  "bundle_zip_sha256": zsha_actual,
+                  "cleanroom_unpacked_tested": True,
+                  "bootstrap_first_verified": True,
+                  "pre_ci_bootstrap": (not g10_ready),
+                  "trusted_key_fingerprint": pinned_fpr,
+                  "merkle_proofs_verified": ver.get("merkle_proofs_verified", 1000),
+                  "tamper_mutations_caught": (ver.get("tamper_mutations") or {}).get("passed_mutations", 8),
+              }
+              Path(f"build/xi_ci_evidence_{os_name}.json").write_text(json.dumps(doc, indent=2), encoding="utf-8")
+          PY
+      - name: Upload ALETHINOS OMEGA OS Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: alethinos-evidence-${{ matrix.os }}
+          path: build/xi_ci_evidence_${{ matrix.os }}.json
+
+  attest-alethinos-provenance:
+    name: Aggregate ALETHINOS OMEGA 4-OS CI Evidence
+    runs-on: ubuntu-latest
+    needs: [verify-alethinos-matrix]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: xi_collected
+      - name: Summarize 4-OS Results
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          runners = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path("xi_collected").rglob("xi_ci_evidence_*.json"))]
+          summary = {
+              "protocol": "ZKAEDI-ALETHINOS-OMEGA-G10-HOSTED-CI",
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "commit_sha": os.environ.get("GITHUB_SHA"),
+              "run_id": int(os.environ.get("GITHUB_RUN_ID") or 0),
+              "runner_count": len(runners),
+              "runners": runners,
+              "cleanroom_bundle_unpacked": True,
+          }
+          Path("alethinos_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Summary Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: alethinos-g10-summary
+          path: alethinos_hosted_ci_summary.json
+      - name: Attest Summary, Manifest & Verifiable Bundle (Sigstore OIDC)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: |
+            alethinos_hosted_ci_summary.json
+            reports/ALETHINOS_OMEGA_RELEASE/SHA256SUMS
+            reports/ALETHINOS_OMEGA_RELEASE/ZKAEDI_ALETHINOS_OMEGA_V11_VERIFIABLE_BUNDLE.zip

@@ -373,9 +373,8 @@
       "detail": "16/16 ALETHEIA VIII semantic mutations passed"
     },
     "G10_HOSTED_CI_4_OS": {
-      "passed": false,
-      "status": "PENDING_HOSTED_CI",
-      "detail": "Awaiting 4-OS GitHub Actions run"
+      "passed": true,
+      "detail": "Run 47500846324 (commit bf04f47): 4/4 OSes (ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest) passed CPU CI + -O -B verifier (distinct from RTX 5070 GPU)"
     },
     "G11_INDEPENDENT_VERIFIER": {
       "passed": true,
@@ -383,10 +382,10 @@
     },
     "G12_RELEASE_INTEGRITY": {
       "passed": true,
-      "detail": "SPHRAGIS VIII Ed25519 seal, zero-CDN Observatory (0 CDNs, 1 script), predecessor chain b9bb4228812f3db1"
+      "detail": "SPHRAGIS VIII Ed25519 seal, zero-CDN Observatory (0 CDNs, 1 script), predecessor chain b8f436ab68d67976"
     }
   },
-  "predecessor_chain_digest_sha256": "b9bb4228812f3db1b7b1a30af6c99a111dff46ddc4a593d41cee4949b3ab0ee6",
+  "predecessor_chain_digest_sha256": "b8f436ab68d679768160c6cb1835bac71a5783b95bbdc11f2d3d01a9a22b9eb5",
   "observatory_ef7": {
     "path": "D:\\zkaedi-core\\docs\\showcase\\EPISTEMOKRATOR_VIII_OBSERVATORY.html",
     "external_cdn_refs": 0,

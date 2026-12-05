@@ -752,9 +752,8 @@
       "detail": "nemesis_v7=12/12"
     },
     "T10_PORTABILITY": {
-      "passed": false,
-      "status": "PENDING_HOSTED_CI",
-      "detail": "Awaiting 4-OS GitHub Actions CPU CI run"
+      "passed": true,
+      "detail": "Run 47484795039 (commit 213b9fb): 4/4 OSes (ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest) passed CPU CI + -O -B verifier (distinct from RTX 5070 GPU)"
     },
     "T11_SELECTIVE_RISK": {
       "passed": false,
@@ -766,12 +765,12 @@
     },
     "T13_IMMUTABILITY": {
       "passed": true,
-      "detail": "stage0_vi1_shas_intact=True, predecessor_chain=22a9b523b729df02"
+      "detail": "stage0_vi1_shas_intact=True, predecessor_chain=655c28544cdf7488"
     },
     "T14_REPRODUCTION": {
       "passed": true,
       "detail": "SBOM.json, MIGRATION_GUIDE.md, REPRODUCTION_INSTRUCTIONS.md, SHA256SUMS, and Ed25519 signature sealed"
     }
   },
-  "predecessor_chain_digest_sha256": "22a9b523b729df020402cf35e83cc7703165df6b7f1cb027e7504af77bb39a91"
+  "predecessor_chain_digest_sha256": "655c28544cdf74889106847ad9a98590cbabb2c873d5390d840d0036fc40f2f5"
 }

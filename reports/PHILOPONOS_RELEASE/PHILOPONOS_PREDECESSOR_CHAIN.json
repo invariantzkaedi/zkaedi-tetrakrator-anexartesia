@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-PHILOPONOS-V7-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-05T05:36:18Z",
+  "generated_at": "2026-12-05T05:39:14Z",
   "predecessor_apodosis_v11": {
     "release_tag": "v11.0.0-apodosis",
     "release_report_sha256": "",
@@ -18,5 +18,5 @@
       "reports/PYKNOSIS_VI_RETENTION_REPORT.json"
     ]
   },
-  "chain_digest_sha256": "22a9b523b729df020402cf35e83cc7703165df6b7f1cb027e7504af77bb39a91"
+  "chain_digest_sha256": "655c28544cdf74889106847ad9a98590cbabb2c873d5390d840d0036fc40f2f5"
 }

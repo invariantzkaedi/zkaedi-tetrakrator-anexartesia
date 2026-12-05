@@ -1,0 +1,299 @@
+{
+  "protocol": "ZKAEDI-METRON-XI-5-BASELINE-PAIRED-100Q",
+  "paired_count": 100,
+  "B1_STANDALONE_1_5B_RAG": {
+    "model": "B1_STANDALONE_1_5B_RAG",
+    "total": 100,
+    "accepted": 100,
+    "accepted_correct": 25,
+    "accepted_incorrect": 75,
+    "abstained": 0,
+    "selective_accuracy": 0.25,
+    "selective_accuracy_wilson_95ci": [
+      0.1755,
+      0.343
+    ],
+    "coverage": 1.0,
+    "unconditional_accuracy": 0.25,
+    "aurc": 0.68429,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 20,
+        "accuracy": 0.45,
+        "risk": 0.55
+      },
+      {
+        "coverage": 0.4,
+        "n": 40,
+        "accuracy": 0.275,
+        "risk": 0.725
+      },
+      {
+        "coverage": 0.6,
+        "n": 60,
+        "accuracy": 0.2167,
+        "risk": 0.7833
+      },
+      {
+        "coverage": 0.8,
+        "n": 80,
+        "accuracy": 0.2125,
+        "risk": 0.7875
+      },
+      {
+        "coverage": 0.9,
+        "n": 90,
+        "accuracy": 0.2778,
+        "risk": 0.7222
+      },
+      {
+        "coverage": 1.0,
+        "n": 100,
+        "accuracy": 0.25,
+        "risk": 0.75
+      }
+    ],
+    "gpu_energy_j": 9353.376,
+    "estimated_15w_cpu_j": 0.0,
+    "wall_s": 178.556,
+    "completion_tokens": 2441,
+    "gpu_j_per_correct_answer": 374.14
+  },
+  "B2_STANDALONE_7B_RAG": {
+    "model": "B2_STANDALONE_7B_RAG",
+    "total": 100,
+    "accepted": 100,
+    "accepted_correct": 23,
+    "accepted_incorrect": 77,
+    "abstained": 0,
+    "selective_accuracy": 0.23,
+    "selective_accuracy_wilson_95ci": [
+      0.1584,
+      0.3215
+    ],
+    "coverage": 1.0,
+    "unconditional_accuracy": 0.23,
+    "aurc": 0.64791,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 20,
+        "accuracy": 0.6,
+        "risk": 0.4
+      },
+      {
+        "coverage": 0.4,
+        "n": 40,
+        "accuracy": 0.35,
+        "risk": 0.65
+      },
+      {
+        "coverage": 0.6,
+        "n": 60,
+        "accuracy": 0.2333,
+        "risk": 0.7667
+      },
+      {
+        "coverage": 0.8,
+        "n": 80,
+        "accuracy": 0.2125,
+        "risk": 0.7875
+      },
+      {
+        "coverage": 0.9,
+        "n": 90,
+        "accuracy": 0.2556,
+        "risk": 0.7444
+      },
+      {
+        "coverage": 1.0,
+        "n": 100,
+        "accuracy": 0.23,
+        "risk": 0.77
+      }
+    ],
+    "gpu_energy_j": 29935.018,
+    "estimated_15w_cpu_j": 0.0,
+    "wall_s": 586.891,
+    "completion_tokens": 2786,
+    "gpu_j_per_correct_answer": 1301.52
+  },
+  "B3_DETERMINISTIC_LOGOS_ONLY": {
+    "model": "B3_DETERMINISTIC_LOGOS_ONLY",
+    "total": 100,
+    "accepted": 25,
+    "accepted_correct": 25,
+    "accepted_incorrect": 0,
+    "abstained": 75,
+    "selective_accuracy": 1.0,
+    "selective_accuracy_wilson_95ci": [
+      0.8668,
+      1.0
+    ],
+    "coverage": 0.25,
+    "unconditional_accuracy": 0.25,
+    "aurc": 0.0,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 20,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "n": 40,
+        "accuracy": 0.625,
+        "risk": 0.375
+      },
+      {
+        "coverage": 0.6,
+        "n": 60,
+        "accuracy": 0.4167,
+        "risk": 0.5833
+      },
+      {
+        "coverage": 0.8,
+        "n": 80,
+        "accuracy": 0.3125,
+        "risk": 0.6875
+      },
+      {
+        "coverage": 0.9,
+        "n": 90,
+        "accuracy": 0.2778,
+        "risk": 0.7222
+      },
+      {
+        "coverage": 1.0,
+        "n": 100,
+        "accuracy": 0.35,
+        "risk": 0.65
+      }
+    ],
+    "gpu_energy_j": 0.0,
+    "estimated_15w_cpu_j": 0.001,
+    "wall_s": 0.0,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 0.0
+  },
+  "B4_DETERMINISTIC_LOGOS_ARISTON": {
+    "model": "B4_DETERMINISTIC_LOGOS_ARISTON",
+    "total": 100,
+    "accepted": 75,
+    "accepted_correct": 75,
+    "accepted_incorrect": 0,
+    "abstained": 25,
+    "selective_accuracy": 1.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9513,
+      1.0
+    ],
+    "coverage": 0.75,
+    "unconditional_accuracy": 0.75,
+    "aurc": 0.0,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 20,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "n": 40,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "n": 60,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "n": 80,
+        "accuracy": 0.9375,
+        "risk": 0.0625
+      },
+      {
+        "coverage": 0.9,
+        "n": 90,
+        "accuracy": 0.8333,
+        "risk": 0.1667
+      },
+      {
+        "coverage": 1.0,
+        "n": 100,
+        "accuracy": 0.85,
+        "risk": 0.15
+      }
+    ],
+    "gpu_energy_j": 0.0,
+    "estimated_15w_cpu_j": 0.001,
+    "wall_s": 0.0,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 0.0
+  },
+  "B5_ALETHINOS_OMEGA_ADAPTIVE": {
+    "model": "B5_ALETHINOS_OMEGA_ADAPTIVE",
+    "total": 100,
+    "accepted": 85,
+    "accepted_correct": 85,
+    "accepted_incorrect": 0,
+    "abstained": 15,
+    "selective_accuracy": 1.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9568,
+      1.0
+    ],
+    "coverage": 0.85,
+    "unconditional_accuracy": 0.85,
+    "aurc": 0.0,
+    "curve": [
+      {
+        "coverage": 0.2,
+        "n": 20,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "n": 40,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "n": 60,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "n": 80,
+        "accuracy": 1.0,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.9,
+        "n": 90,
+        "accuracy": 0.9556,
+        "risk": 0.0444
+      },
+      {
+        "coverage": 1.0,
+        "n": 100,
+        "accuracy": 0.95,
+        "risk": 0.05
+      }
+    ],
+    "gpu_energy_j": 9277.305,
+    "estimated_15w_cpu_j": 29.227,
+    "wall_s": 191.277,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 109.14
+  }
+}

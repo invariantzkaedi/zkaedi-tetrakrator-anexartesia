@@ -1,0 +1,569 @@
+{
+  "protocol": "ZKAEDI-AUTONOMIA-XI-KERNEL-REGISTRY",
+  "generated_at": "2026-12-05T21:13:16Z",
+  "ariston_sdk_manifest_entries": 22,
+  "ariston_sdk_manifest_sha256": "5d6294e001781409aeebbd72dc75a2d15c36db80f2b4f489727c26e3fc0eff64",
+  "ariston_wasm_exports": {
+    "valid": true,
+    "wasm_bytes": 61075,
+    "wasm_sha256": "13ba87ab00767c1b9665768a6423da2aa1b60229ea47a3474cd7b34fc34a7858",
+    "export_count": 133,
+    "has_code_section": true,
+    "missing_required": []
+  },
+  "total_kernels": 53,
+  "ariston_47_wasm32_passed": 47,
+  "ariston_47_native_ubsan_passed": 47,
+  "native_ubsan_scope": "PASS",
+  "native_cli_malformed_controls": {
+    "total": 6,
+    "rejected": 6,
+    "status": "PASS"
+  },
+  "zkaedi_core_6_passed": 6,
+  "max_wasm_vs_ref_err": 1.4437784301435386e-11,
+  "max_native_vs_ref_err": 1.4437784301435386e-11,
+  "all_53_passed": true,
+  "kernels": [
+    {
+      "name": "zcc_c_add",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_sub",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_mul",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_div",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_conj",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_abs",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 2.220446049250313e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 2.220446049250313e-16
+    },
+    {
+      "name": "zcc_c_arg",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_exp",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_sin",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 4.440892098500626e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_cos",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 2.220446049250313e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_log",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 2.220446049250313e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 1.1102230246251565e-16
+    },
+    {
+      "name": "zcc_c_trust_poly",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_trust_poly_deriv",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_cauchy_riemann_residual",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_contour_integral_circle",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-09,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 8.881784197001252e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 8.881784197001252e-16
+    },
+    {
+      "name": "zcc_winding_number_grid",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_hyper_signal_real",
+      "family": "dynamics",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 4.440892098500626e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 4.440892098500626e-16
+    },
+    {
+      "name": "zcc_hyper_signal_complex",
+      "family": "dynamics",
+      "route": "L3_ARISTON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 1.1102230246251565e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_golden_harmonic_eval",
+      "family": "dynamics",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_fft_radix2",
+      "family": "spectral",
+      "route": "L3_ARISTON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 5.218048215738236e-15,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 4.773959005888173e-15
+    },
+    {
+      "name": "zcc_spectral_energy",
+      "family": "spectral",
+      "route": "L3_ARISTON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 1.4210854715202004e-14
+    },
+    {
+      "name": "zcc_spectral_anomaly_score",
+      "family": "spectral",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 1.1102230246251565e-16
+    },
+    {
+      "name": "zcc_state_norm_sq",
+      "family": "physics",
+      "route": "L4_PHYSIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_schrodinger_cayley_step",
+      "family": "physics",
+      "route": "L4_PHYSIKON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 5.551115123125783e-17,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 5.551115123125783e-17
+    },
+    {
+      "name": "zcc_volterra_deg2_dim",
+      "family": "ml_volterra",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_volterra_deg2_features",
+      "family": "ml_volterra",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_ridge_fit",
+      "family": "ml_volterra",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 4.440892098500626e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 4.440892098500626e-16
+    },
+    {
+      "name": "zcc_ridge_predict",
+      "family": "ml_volterra",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_cauchy_riemann_neighborhood_probe",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_contour_integral_adaptive",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 8.881784197001252e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 8.881784197001252e-16
+    },
+    {
+      "name": "zcc_winding_number_contour_adaptive",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_sqrt",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_pow",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 6.661338147750939e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 2.220446049250313e-16
+    },
+    {
+      "name": "zcc_c_sinh",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 5.551115123125783e-17,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_cosh",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 1.1102230246251565e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_tanh",
+      "family": "complex",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 2.220446049250313e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 2.220446049250313e-16
+    },
+    {
+      "name": "zcc_c_poly_eval_and_deriv",
+      "family": "polynomial",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_c_newton_root",
+      "family": "polynomial",
+      "route": "L3_ARISTON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 2.361865139839758e-18,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 2.361865139839758e-18
+    },
+    {
+      "name": "zcc_c_residue_simple_pole",
+      "family": "complex_analytic",
+      "route": "L3_ARISTON",
+      "tol": 1e-09,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 8.881784197001252e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 4.440892098500626e-16
+    },
+    {
+      "name": "zcc_mandelbrot_escape",
+      "family": "fractal",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_julia_escape",
+      "family": "fractal",
+      "route": "L3_ARISTON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_mat_mul",
+      "family": "linalg",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_lu_solve",
+      "family": "linalg",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_csr_matvec",
+      "family": "linalg",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-12,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 0.0,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 0.0
+    },
+    {
+      "name": "zcc_quad_adaptive_simpson",
+      "family": "quadrature",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-10,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 1.6653345369377348e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 1.6653345369377348e-16
+    },
+    {
+      "name": "zcc_rk4_adaptive",
+      "family": "ode",
+      "route": "L3_ARISTON",
+      "tol": 1e-07,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 1.4437784301435386e-11,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 1.4437784301435386e-11
+    },
+    {
+      "name": "zcc_dual_autodiff",
+      "family": "autodiff",
+      "route": "L2_MATHEMATIKON",
+      "tol": 1e-11,
+      "wasm32_status": "PASS",
+      "wasm_max_err": 4.440892098500626e-16,
+      "native_ubsan_status": "PASS",
+      "native_max_err": 4.440892098500626e-16
+    },
+    {
+      "name": "zkaedi_hamiltonian_evolve",
+      "source": "src/hamiltonian.c + tools/zkaedi_hamiltonian_ref.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PASS",
+      "max_err": 0.0,
+      "sample_output": 0.6403036278
+    },
+    {
+      "name": "zkaedi_yoshida4_evolve",
+      "source": "src/hamiltonian.c + tools/zkaedi_hamiltonian_ref.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PASS",
+      "max_err": 0.0,
+      "sample_output": {
+        "q": -0.839073779,
+        "energy_drift": 7.048774652851364e-08
+      }
+    },
+    {
+      "name": "zkaedi_quantum_circuit_bloch",
+      "source": "tools/zkaedi_quantum_stabilizer.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PYTHON_REF",
+      "max_err": 0.0,
+      "sample_output": {
+        "norm": 1.0,
+        "entropy_q0": 1.0
+      }
+    },
+    {
+      "name": "zkaedi_quantum_polar_stabilize",
+      "source": "tools/zkaedi_quantum_stabilizer.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PYTHON_REF",
+      "max_err": 1.5700932073620226e-16,
+      "sample_output": {
+        "pre_defect": 0.005574624280059452,
+        "post_defect": 1.5700932073620226e-16,
+        "iters": 6
+      }
+    },
+    {
+      "name": "zkaedi_quantum_density_cptp",
+      "source": "tools/zkaedi_quantum_stabilizer.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PYTHON_REF",
+      "max_err": 1.1102230246251565e-16,
+      "sample_output": {
+        "post_trace_err": 1.1102230246251565e-16,
+        "min_eig": 0.3513258596796336
+      }
+    },
+    {
+      "name": "zkaedi_fhn_rk4_integrate",
+      "source": "tools/zkaedi_quantum_stabilizer.py",
+      "route": "L4_PHYSIKON",
+      "status": "PASS",
+      "native_c99_status": "PYTHON_REF",
+      "max_err": 1.417507e-09,
+      "sample_output": {
+        "final_v": 1.63656067,
+        "final_w": 0.75577988
+      }
+    }
+  ]
+}

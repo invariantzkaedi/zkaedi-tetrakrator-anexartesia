@@ -1,0 +1,130 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-ROUTE-CAPABILITY-MATRIX",
+  "generated_at": "2026-12-05T21:13:16Z",
+  "routes": {
+    "L0_MNEMOSYNE": {
+      "kind": "authenticated_cache",
+      "deterministic": true,
+      "gpu_required": false,
+      "capabilities": [
+        "8-tuple_key",
+        "transitive_import_dag",
+        "canon_math_key"
+      ]
+    },
+    "L1_LOGOS": {
+      "kind": "deterministic_source_ast",
+      "deterministic": true,
+      "gpu_required": false,
+      "capabilities": [
+        "python_ast",
+        "c99_macros_and_sigs",
+        "peribolos_containment"
+      ]
+    },
+    "L2_MATHEMATIKON": {
+      "kind": "direct_numerical_math",
+      "deterministic": true,
+      "gpu_required": false,
+      "kernels": [
+        "zcc_volterra_deg2_dim",
+        "zcc_volterra_deg2_features",
+        "zcc_ridge_fit",
+        "zcc_ridge_predict",
+        "zcc_mat_mul",
+        "zcc_lu_solve",
+        "zcc_csr_matvec",
+        "zcc_quad_adaptive_simpson",
+        "zcc_dual_autodiff"
+      ]
+    },
+    "L3_ARISTON": {
+      "kind": "complex_spectral_ode_root",
+      "deterministic": true,
+      "gpu_required": false,
+      "kernels": [
+        "zcc_c_add",
+        "zcc_c_sub",
+        "zcc_c_mul",
+        "zcc_c_div",
+        "zcc_c_conj",
+        "zcc_c_abs",
+        "zcc_c_arg",
+        "zcc_c_exp",
+        "zcc_c_sin",
+        "zcc_c_cos",
+        "zcc_c_log",
+        "zcc_c_trust_poly",
+        "zcc_c_trust_poly_deriv",
+        "zcc_cauchy_riemann_residual",
+        "zcc_contour_integral_circle",
+        "zcc_winding_number_grid",
+        "zcc_hyper_signal_real",
+        "zcc_hyper_signal_complex",
+        "zcc_golden_harmonic_eval",
+        "zcc_fft_radix2",
+        "zcc_spectral_energy",
+        "zcc_spectral_anomaly_score",
+        "zcc_cauchy_riemann_neighborhood_probe",
+        "zcc_contour_integral_adaptive",
+        "zcc_winding_number_contour_adaptive",
+        "zcc_c_sqrt",
+        "zcc_c_pow",
+        "zcc_c_sinh",
+        "zcc_c_cosh",
+        "zcc_c_tanh",
+        "zcc_c_poly_eval_and_deriv",
+        "zcc_c_newton_root",
+        "zcc_c_residue_simple_pole",
+        "zcc_mandelbrot_escape",
+        "zcc_julia_escape",
+        "zcc_rk4_adaptive"
+      ]
+    },
+    "L4_PHYSIKON": {
+      "kind": "hamiltonian_schrodinger_quantum",
+      "deterministic": true,
+      "gpu_required": false,
+      "kernels": [
+        "zcc_state_norm_sq",
+        "zcc_schrodinger_cayley_step",
+        "zkaedi_hamiltonian_evolve",
+        "zkaedi_yoshida4_evolve",
+        "zkaedi_quantum_circuit_bloch",
+        "zkaedi_quantum_polar_stabilize",
+        "zkaedi_quantum_density_cptp",
+        "zkaedi_fhn_rk4_integrate"
+      ]
+    },
+    "L5_NOESIS": {
+      "kind": "local_1p5b_lora_inference",
+      "deterministic": false,
+      "gpu_required": true,
+      "capabilities": [
+        "blind_semantic_summarization",
+        "kv_prefix_grouped"
+      ]
+    },
+    "L6_SOPHIA": {
+      "kind": "local_7b_escalated_inference",
+      "deterministic": false,
+      "gpu_required": true,
+      "capabilities": [
+        "hard_semantic_escalation",
+        "adaptive_ctx_trim"
+      ]
+    },
+    "L7_APORIA": {
+      "kind": "fail_closed_abstention",
+      "deterministic": true,
+      "gpu_required": false,
+      "capabilities": [
+        "unanswerable_block",
+        "nemesis_xi_guard",
+        "cross_backend_disagreement_block"
+      ]
+    }
+  },
+  "ariston_47_wasm32_passed": 47,
+  "zkaedi_core_6_passed": 6
+}

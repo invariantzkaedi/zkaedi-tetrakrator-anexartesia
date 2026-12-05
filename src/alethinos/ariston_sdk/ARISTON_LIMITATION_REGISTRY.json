@@ -1,0 +1,26 @@
+{
+  "schema": "ZCC_ARISTON_LIMITATION_REGISTRY_V1",
+  "generated_utc": "2026-12-05T14:33:38.713169+00:00",
+  "limitations": [
+    {
+      "id": "ALIM-01",
+      "topic": "ZCC Compiler Optimization Ceiling",
+      "description": "Eliminating helper calls cut ZCC warm single-op time from 1223.75 us to 795.2 us (1.54x faster), yet ZCC still does not register-allocate stack locals or auto-vectorize, leaving a ~6.1x gap vs GCC (129.7 us)."
+    },
+    {
+      "id": "ALIM-02",
+      "topic": "Holomorphic Neighborhood Sampling",
+      "description": "The 9-point Cauchy-Riemann probe rejects pointwise traps like |z|^2 at (0,0) but remains a numerical diagnostic rather than a symbolic proof across continuous open domains."
+    },
+    {
+      "id": "ALIM-03",
+      "topic": "Preserved ZCC-EAI-006 Negative Result",
+      "description": "Degree-2 Volterra (R2=+1.0) remains preserved as defeating the 512-feature Quantum Reservoir (R2=+0.0926) on delayed parity."
+    },
+    {
+      "id": "ALIM-04",
+      "topic": "Local Toolchain Scope & No AVX2/SPIR-V",
+      "description": "Qualified on local GCC, Clang, ZCC x86_64, freestanding WASM32, numpy, and mpmath. Hardware AVX2/SPIR-V and independent third-party witness execution remain outside this run."
+    }
+  ]
+}
