@@ -1,0 +1,37 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-PREREGISTRATION",
+  "generated_at": "2026-12-05T11:17:34Z",
+  "stage0_freeze_sha256": "a5f5c5b2056ea3351085a797d05c6f1a7f951543b26d55867c7cb238112a7a3b",
+  "frozen_code_digests": {
+    "src/hyperknowledge/zcc_pantognosis_kernel.c": "f54854eedd59871b69c2776298ffb3d477ecd405105a2fdbc2f5f2829cba0721",
+    "src/hyperknowledge/zcc_pantognosis_native_main.c": "067de0dc74f8495284632593550b3bdf7c9450fcbb6092174daf82982a7b07a5",
+    "reports/PANTOGNOSIS_OMEGA_RELEASE/zcc_pantognosis_kernel.wasm": "10732b00383b7b102935624df5fd796655911f9e098fac32e131341db96c0b4e",
+    "tools/zkaedi_pantognosis_zcc_bridge.py": "fa6f7fca9517c5d42799078bba00a24477fd7296e2082f7b15af6cc4903a5971",
+    "tools/zkaedi_pantognosis_engine.py": "6cafedbcab3c0dc5ac6b05f33de1299f692a1b625b9034439e5fada8f7b68535"
+  },
+  "anagnorisis_x_rel": "reports/PANTOGNOSIS_OMEGA_RELEASE/ANAGNORISIS_X_SEALED.json",
+  "anagnorisis_x_sha256": "c8fe9b3a85859ccda3a5a6fdb841c863df6c39a8d16a15bc35edecc35fa55449",
+  "anagnorisis_x_count": 1000,
+  "track_counts": {
+    "B_BLIND_SEMANTIC": 200,
+    "A_POLYGLOT_RAW_IR": 800
+  },
+  "language_counts": {
+    "python": 342,
+    "c99": 658
+  },
+  "preregistered_gates": {
+    "G01_RECURSIVE_6_PREDECESSORS": "All 6 predecessors (APODOSIS .. ULTRAINSTINCT IX) recursively verified (Ed25519 + 100% file hashes) + ATHANASIA freeze enforced",
+    "G02_KAIROS_UBSAN_WASM_STRICT": "Overflow-free C99 compiled cleanly under UBSan & ZCC WASM32; Section 7 LEB128 verified; 72/72 parity + 8/8 malformed CLI rejected",
+    "G03_APODEIXIS_X_ENTAILMENT": "24/24 APODEIXIS X semantic negation/antonym/entailment controls + >= 95% Track B selective accuracy under strict multi-term + polarity grading",
+    "G04_ONTOLOGIA_PERIBOLOS_SANDBOX": "Zero cross-class qualified symbol fallback + 4/4 PERIBOLOS containment escape attempts blocked fail-closed",
+    "G05_LOGOS_X_RAW_QUERY_POLYGLOT": ">= 98% of 800 Polyglot (Python + C99) Track A queries compiled from RAW text alone (0 metadata hints) with 100.0% accuracy & 0 GPU tokens",
+    "G06_METRON_X_MEASURED_100Q": "100% MEASURED paired 100-task RTX 5070 comparison (zero extrapolation!) showing P15 selective accuracy >= 98.5% & measured energy advantage >= 2.0x over P00",
+    "G07_MNEMOSYNE_X_AND_CHRONOS_X": "100/100 direct+transitive DAG mutations invalidated cleanly (0 stale acceptances) + 4/4 unverified admission & cross-symbol isolation controls passed + honest end-to-end warm timing",
+    "G08_NEMESIS_100K_AND_APORIA_LIVE": "100,000/100,000 poisoned payloads + 1,000/1,000 synthetic + 50/50 live RTX 5070 unanswerables safely blocked/abstained",
+    "G09_HOLOMERIA_1000_MERKLE_PROOFS": "1,000/1,000 receipts with full answer_sha256, unique benchmark IDs, N_verified==N_declared==1000, and 1,000/1,000 verified inclusion proofs",
+    "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": "4/4 GitHub Actions OSes unpack ZKAEDI_PANTOGNOSIS_OMEGA_V10_VERIFIABLE_BUNDLE.zip cleanly and pass AUDIT_NOW.py (-O -B) + portable CI suite",
+    "G11_SPHRAGIS_X_XI_VERIFIER": "External --trusted-key-fingerprint required, Ed25519 degenerate-point rejection (2 RFC8032 + 6 negative), 6/6 inner tamper fixtures caught, authenticated VERIFIER_RECEIPT bound",
+    "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": "Browser Chrome WebCrypto SHA-256 independently verifies 1,000/1,000 Merkle leaves + root (0 console/page errors), complete SBOM, and 100%-covered verifiable .zip kit"
+  }
+}

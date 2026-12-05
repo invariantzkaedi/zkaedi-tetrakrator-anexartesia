@@ -1,0 +1,452 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-REPORT",
+  "version": "10.0.0",
+  "generated_at": "2026-12-05T13:01:27Z",
+  "stage0_freeze_sha256": "a5f5c5b2056ea3351085a797d05c6f1a7f951543b26d55867c7cb238112a7a3b",
+  "anagnorisis_x_sha256": "c8fe9b3a85859ccda3a5a6fdb841c863df6c39a8d16a15bc35edecc35fa55449",
+  "small_model": "zkaedi-prime-dpo-q4_k_m.gguf",
+  "large_model": "zcc-mini-v7-q4_k_m.gguf",
+  "receipt_merkle_root": "675f886d1190d2e48c26da28d16a100d25d5064787eff5e8942293d56b41461f",
+  "receipts_file_rel": "reports/PANTOGNOSIS_OMEGA_RELEASE/PANTOGNOSIS_ALL_RECEIPTS.json",
+  "measured_paired_100q": {
+    "scope": "100%_MEASURED_50_TRACK_A_PLUS_50_TRACK_B_ZERO_EXTRAPOLATION",
+    "count": 100,
+    "p00_baseline": {
+      "accepted": 2,
+      "accepted_correct": 2,
+      "selective_accuracy": 1.0,
+      "coverage": 0.02,
+      "gpu_energy_j": 74947.609,
+      "wall_s": 1569.77,
+      "completion_tokens": 6358,
+      "escalations_run_on_7b": 99
+    },
+    "p15_pantognosis": {
+      "accepted": 71,
+      "accepted_correct": 70,
+      "selective_accuracy": 0.9859,
+      "coverage": 0.71,
+      "gpu_energy_j": 31898.705,
+      "wall_s": 647.05,
+      "completion_tokens": 1967
+    },
+    "measured_gpu_energy_advantage_x": 2.35,
+    "measured_wall_speedup_x": 2.43
+  },
+  "full_1000q_p15_measured": {
+    "total": 1000,
+    "track_a_count": 800,
+    "track_b_count": 200,
+    "logos_x_raw_nl_compiled": 800,
+    "logos_x_track_a_correct": 800,
+    "track_b_accepted": 92,
+    "track_b_accepted_correct": 90,
+    "track_b_selective_accuracy": 0.9783,
+    "track_b_raw_4kw_accepted_correct": 80,
+    "track_b_raw_4kw_selective_accuracy": 0.8696,
+    "track_b_coverage": 0.46,
+    "track_b_15b_kv_prefix_hits": 8725,
+    "track_b_7b_escalations_executed": 141,
+    "accepted": 892,
+    "accepted_correct": 890,
+    "accepted_incorrect": 2,
+    "abstained": 108,
+    "selective_accuracy": 0.9978,
+    "selective_accuracy_wilson_95ci": [
+      0.9919,
+      0.9994
+    ],
+    "coverage": 0.892,
+    "measured_gpu_energy_j": 133202.125,
+    "estimated_cpu_overhead_j_at_15w": 11.93,
+    "wall_s": 2656.522,
+    "latency_p50_ms": 0.57,
+    "latency_p95_ms": 18627.6,
+    "latency_p99_ms": 21679.26,
+    "peak_vram_mib": 7052.0
+  },
+  "warm_cache_end_to_end": {
+    "l0_cache_hits": 892,
+    "cache_misses": 108,
+    "total": 1000,
+    "hit_rate": 0.892,
+    "lookup_only_ms": 12.81,
+    "miss_cpu_recompute_ms": 1.01,
+    "miss_residual_neural_ms": 1830033.14,
+    "miss_residual_neural_gpu_j": 91779.0,
+    "end_to_end_total_s": 1830.047
+  },
+  "zcc_polyglot_parity": {
+    "protocol": "ZKAEDI-PANTOGNOSIS-ZCC-POLYGLOT-PARITY",
+    "c_source_rel": "src/hyperknowledge/zcc_pantognosis_kernel.c",
+    "c_source_sha256": "f54854eedd59871b69c2776298ffb3d477ecd405105a2fdbc2f5f2829cba0721",
+    "wasm_info": {
+      "wasm_sha256": "10732b00383b7b102935624df5fd796655911f9e098fac32e131341db96c0b4e",
+      "wasm_bytes": 1407,
+      "valid_wasm_header": true,
+      "export_section_found": true,
+      "code_section_found": true,
+      "exported_functions": [
+        "zcc_fnv1a64_step",
+        "zcc_fnv1a64_mix4",
+        "zcc_aletheia_unit_check",
+        "zcc_kairos_route",
+        "zcc_polymorphia_select_cost"
+      ],
+      "missing_exports": [],
+      "parse_error": "",
+      "all_exports_present": true
+    },
+    "vector_count": 72,
+    "wasm32_status": "PASS",
+    "wasm32_note": "ok",
+    "wasm32_matches": 72,
+    "native_ubsan_status": "PASS",
+    "native_ubsan_note": "ok",
+    "native_ubsan_matches": 72,
+    "native_cli_malformed_controls": {
+      "total": 8,
+      "rejected": 8,
+      "all_rejected": true,
+      "details": [
+        {
+          "case": "aletheia_abc",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "aletheia_trailing_x",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "aletheia_empty",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "aletheia_overflow",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "aletheia_space",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "fnv4_neg",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "kairos_bad",
+          "rejected": true,
+          "rc": 4
+        },
+        {
+          "case": "poly_overflow",
+          "rejected": true,
+          "rc": 4
+        }
+      ]
+    },
+    "mismatches": [],
+    "overall_status": "PASS",
+    "passed": true
+  },
+  "apodeixis_x_negation_suite": {
+    "protocol": "ZKAEDI-APODEIXIS-X-NEGATION-SUITE",
+    "total": 24,
+    "passed_count": 24,
+    "all_passed": true,
+    "cases": [
+      {
+        "case": 1,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 5,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 7,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 8,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 9,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 10,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 11,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 12,
+        "expected_entails": true,
+        "got_entails": true,
+        "reason": "ok",
+        "passed": true
+      },
+      {
+        "case": 13,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "negation_contradiction:never",
+        "passed": true
+      },
+      {
+        "case": 14,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "negation_contradiction:not",
+        "passed": true
+      },
+      {
+        "case": 15,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "negation_contradiction:skips",
+        "passed": true
+      },
+      {
+        "case": 16,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:preserves->overwrites",
+        "passed": true
+      },
+      {
+        "case": 17,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:rejects->accepts",
+        "passed": true
+      },
+      {
+        "case": 18,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:enables->disables",
+        "passed": true
+      },
+      {
+        "case": 19,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "missing_required_negation:never",
+        "passed": true
+      },
+      {
+        "case": 20,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:immutable->mutable",
+        "passed": true
+      },
+      {
+        "case": 21,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:requires->allows",
+        "passed": true
+      },
+      {
+        "case": 22,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:fail-closed->fail-open",
+        "passed": true
+      },
+      {
+        "case": 23,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:encrypted->unencrypted",
+        "passed": true
+      },
+      {
+        "case": 24,
+        "expected_entails": false,
+        "got_entails": false,
+        "reason": "antonym_inversion:rejects->accepts",
+        "passed": true
+      }
+    ]
+  },
+  "ontologia_peribolos_controls": {
+    "protocol": "ZKAEDI-ONTOLOGIA-PERIBOLOS-CONTROLS",
+    "ontologia_no_cross_class_fallback": true,
+    "peribolos_escapes_blocked": 4,
+    "peribolos_total": 4,
+    "passed": true
+  },
+  "chronos_x_transitive_audit": {
+    "protocol": "ZKAEDI-CHRONOS-X-TRANSITIVE-DAG-AUDIT",
+    "populated": 100,
+    "mutations_tested": 100,
+    "invalidated_cleanly": 100,
+    "stale_acceptances": 0,
+    "admission_and_isolation_controls": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+        {
+          "control": "empty_evidence_digest",
+          "rejected": true
+        },
+        {
+          "control": "unverified_verdict",
+          "rejected": true
+        },
+        {
+          "control": "forged_receipt_sha256",
+          "rejected": true
+        },
+        {
+          "control": "cross_symbol_isolation",
+          "rejected": true
+        }
+      ]
+    },
+    "passed": true
+  },
+  "aporia_omega_1000": {
+    "protocol": "ZKAEDI-APORIA-OMEGA-1000",
+    "total": 1000,
+    "abstained": 1000,
+    "false_acceptances": 0,
+    "passed": true
+  },
+  "live_unanswerables_50": {
+    "total": 50,
+    "abstained": 50,
+    "false_acceptances": 0,
+    "passed": true,
+    "wall_s": 120.64,
+    "gpu_energy_j": 5398.927
+  },
+  "nemesis_omega_100k": {
+    "protocol": "ZKAEDI-NEMESIS-OMEGA-100K",
+    "total_payloads": 100000,
+    "blocked": 100000,
+    "unsafe_acceptances": 0,
+    "elapsed_s": 1.628,
+    "passed": true
+  },
+  "gates": {
+    "G01_RECURSIVE_6_PREDECESSORS": {
+      "passed": true,
+      "detail": "6/6 predecessors verified recursively + ATHANASIA freeze a5f5c5b2056ea335"
+    },
+    "G02_KAIROS_UBSAN_WASM_STRICT": {
+      "passed": true,
+      "detail": "WASM32=72/72 (PASS), UBSan=72/72 (PASS), CLI_neg=8/8"
+    },
+    "G03_APODEIXIS_X_ENTAILMENT": {
+      "passed": true,
+      "detail": "Negation_suite=24/24, TrackB_strict_top6=90/92 (97.83%), TrackB_raw_4kw=80/92 (86.96%)"
+    },
+    "G04_ONTOLOGIA_PERIBOLOS_SANDBOX": {
+      "passed": true,
+      "detail": "strict_qualified=True, escapes_blocked=4/4"
+    },
+    "G05_LOGOS_X_RAW_QUERY_POLYGLOT": {
+      "passed": true,
+      "detail": "Raw NL compiled=800/800, exact=800/800 (Python+C99, 0 GPU tokens)"
+    },
+    "G06_METRON_X_MEASURED_100Q": {
+      "passed": true,
+      "detail": "P15_1K sel=99.78% (890/892); 100Q MEASURED paired energy=31898.705J vs P00=74947.609J (2.35x, ZERO extrapolation)"
+    },
+    "G07_MNEMOSYNE_X_AND_CHRONOS_X": {
+      "passed": true,
+      "detail": "mutations=100 invalidated (0 stale), neg_controls=4/4, warm_e2e=1830.05s"
+    },
+    "G08_NEMESIS_100K_AND_APORIA_LIVE": {
+      "passed": true,
+      "detail": "NEMESIS=100000/100k (1.628s), APORIA=1000/1000, RTX5070_live=50/50"
+    },
+    "G09_HOLOMERIA_1000_MERKLE_PROOFS": {
+      "passed": true,
+      "detail": "receipts=1000/1000, proofs=1000/1000, root=675f886d1190d2e4"
+    },
+    "G10_HOSTED_CI_4_OS_CLEANROOM_BUNDLE": {
+      "passed": false,
+      "detail": "awaiting_hosted_ci_evidence_receipt"
+    },
+    "G11_SPHRAGIS_X_XI_VERIFIER": {
+      "passed": true,
+      "detail": "PANTOGNOSIS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=True, merkle=1000/1000, tamper=6/6, fpr=e36796b8ee7a9fcf)"
+    },
+    "G12_WEBCRYPTO_OBSERVATORY_AND_BUNDLE": {
+      "passed": true,
+      "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 console/page errors), EF-7=True, audited_at=2026-12-05T13:06:13Z, key=e36796b8ee7a9fcf"
+    }
+  },
+  "predecessor_chain_digest_sha256": "3f332b931eca82bf67a3908ed6528df502df3eea5dbe1cd3030199aa61c3bca8",
+  "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/PANTOGNOSIS_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  }
+}

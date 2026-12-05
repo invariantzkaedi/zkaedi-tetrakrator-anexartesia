@@ -1,0 +1,47 @@
+{
+  "spdx_version": "SPDX-2.3-MINIMAL",
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-SBOM",
+  "generated_at": "2026-12-05T13:07:42Z",
+  "python_version": "3.15.2",
+  "external_python_dependencies": [],
+  "external_cdn_dependencies": [],
+  "pinned_release_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "pinned_release_key_id": "d2157ee73ce960ea",
+  "model_and_runtime_artifacts": {
+    "small_model_name": "zkaedi-prime-dpo-q4_k_m.gguf",
+    "small_model_sha256": "f7cc9b0b2acbe1902e4e72fdaddef4f3dfd58d2acd875bcaff32798431a465a8",
+    "small_adapter_rel": "build/zkaedi_core_agent.zcc_lora",
+    "small_adapter_sha256": "f2e88eba5a9ab41aca28a9fdf20f1ab67a9939341a1ba7d32fbe222ca98ac557",
+    "large_model_name": "zcc-mini-v7-q4_k_m.gguf",
+    "large_model_sha256": "48d266466f3d2957416bf70c102e0c581413db79fe61f55de2a3a692d893fceb",
+    "studio_binary_name": "zcc_gpu_lora_studio_linux",
+    "studio_binary_sha256": "1cc56dd948680b3ced0c6e978b21946021aab2b8e1b5bb4ceaf1c961ab0ceaad"
+  },
+  "zcc_kernel_c_rel": "src/hyperknowledge/zcc_pantognosis_kernel.c",
+  "zcc_kernel_c_sha256": "f54854eedd59871b69c2776298ffb3d477ecd405105a2fdbc2f5f2829cba0721",
+  "zcc_native_main_c_rel": "src/hyperknowledge/zcc_pantognosis_native_main.c",
+  "zcc_native_main_c_sha256": "067de0dc74f8495284632593550b3bdf7c9450fcbb6092174daf82982a7b07a5",
+  "zcc_kernel_wasm_rel": "reports/PANTOGNOSIS_OMEGA_RELEASE/zcc_pantognosis_kernel.wasm",
+  "zcc_kernel_wasm_sha256": "10732b00383b7b102935624df5fd796655911f9e098fac32e131341db96c0b4e",
+  "anagnorisis_x_count": 1000,
+  "anagnorisis_x_sha256": "c8fe9b3a85859ccda3a5a6fdb841c863df6c39a8d16a15bc35edecc35fa55449",
+  "receipt_merkle_root": "675f886d1190d2e48c26da28d16a100d25d5064787eff5e8942293d56b41461f",
+  "observatory_ef7": {
+    "rel_path": "docs/showcase/PANTOGNOSIS_OMEGA_OBSERVATORY.html",
+    "external_cdn_refs": 0,
+    "script_blocks": 1,
+    "ef7_compliant": true
+  },
+  "core_modules": [
+    "src/hyperknowledge/zcc_pantognosis_kernel.c",
+    "src/hyperknowledge/zcc_pantognosis_native_main.c",
+    "tools/zkaedi_pantognosis_zcc_bridge.py",
+    "tools/zkaedi_pantognosis_stage0.py",
+    "tools/zkaedi_pantognosis_engine.py",
+    "tools/zkaedi_pantognosis_championship.py",
+    "tools/zkaedi_pantognosis_observatory.py",
+    "tools/zkaedi_pantognosis_seal.py",
+    "tools/zkaedi_pantognosis_export.py",
+    "tools/PANTOGNOSIS_INDEPENDENT_VERIFIER.py"
+  ]
+}

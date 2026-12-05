@@ -1,0 +1,18 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-CHROME-WEBCRYPTO-AUDIT",
+  "audited_at": "2026-12-05T13:06:13Z",
+  "observatory_rel": "docs/showcase/PANTOGNOSIS_OMEGA_OBSERVATORY.html",
+  "ef7_compliant": true,
+  "hdr_webcrypto_text": "WEBCRYPTO MERKLE: 1000/1000 VERIFIED (MATCH)",
+  "webcrypto_merkle_verified": 1000,
+  "webcrypto_root": "675f886d1190d2e48c26da28d16a100d25d5064787eff5e8942293d56b41461f",
+  "expected_merkle_root": "675f886d1190d2e48c26da28d16a100d25d5064787eff5e8942293d56b41461f",
+  "console_error_count": 0,
+  "page_error_count": 0,
+  "failed_network_requests": 0,
+  "interactive_checks": {
+    "route_filter_llm_7b_escalation_rows": 141,
+    "search_filter_sqlite3_c_rows": 86,
+    "rerun_webcrypto_button_ok": true
+  }
+}

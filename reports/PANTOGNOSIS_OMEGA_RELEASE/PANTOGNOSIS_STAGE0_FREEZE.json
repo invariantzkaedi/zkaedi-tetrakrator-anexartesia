@@ -1,0 +1,60 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-STAGE0-FREEZE",
+  "generated_at": "2026-12-05T11:17:22Z",
+  "predecessors": {
+    "apodosis_v11_0_0": {
+      "name": "APODOSIS_v11.0.0",
+      "authenticated": true,
+      "files_verified": 29,
+      "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452",
+      "sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60"
+    },
+    "philoponos_v7_0": {
+      "name": "PHILOPONOS_v7.0",
+      "authenticated": true,
+      "files_verified": 16,
+      "sha256sums_sha256": "20ed167a7713c429a24fb4bbceca322f2dcedb8cda12e112631ba1f4229bd35d",
+      "sig_sha256": "a79a3ebd26b38bc390ef29dd8d066684e8b71adb094981c6f4741a11357f24af"
+    },
+    "philoponos_v7_1": {
+      "name": "PHILOPONOS_v7.1",
+      "authenticated": true,
+      "files_verified": 2,
+      "sha256sums_sha256": "d7918247a197c5bf8a04c89e1ad0d4e3efa109a36d94b88b3440a888b0bf2b50",
+      "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1"
+    },
+    "philoponos_v7_2": {
+      "name": "PHILOPONOS_v7.2",
+      "authenticated": true,
+      "files_verified": 3,
+      "sha256sums_sha256": "39a1b83ae0512898ee4e8ad4e809b81f0c675b98c7f0280358a780fbf0266b2c",
+      "sig_sha256": "0c0d5280716ab2e6fb75a7fe06789ba803e328d667f035abaed3a9a5ba5ea3aa"
+    },
+    "epistemokrator_v8_0": {
+      "name": "EPISTEMOKRATOR_v8.0",
+      "authenticated": true,
+      "files_verified": 13,
+      "sha256sums_sha256": "6ab3e8cb1ab45355b23148f4cfebdb6c66646ce999f57a463120429311cfe291",
+      "sig_sha256": "9e0ecfc817bc7ab62cface074d844bb499e4e18d53dd5b58ae79b2ffbe60592a"
+    },
+    "ultrainstinct_v9_0": {
+      "name": "ULTRAINSTINCT_v9.0",
+      "authenticated": true,
+      "files_verified": 14,
+      "sha256sums_sha256": "97eddcb78b1c81f4cbb29225db0bfb9a8cde93c51559ef710fd817ecc39255d4",
+      "sig_sha256": "0aaec13e5751aebfac3af11590c9a0823ab5e6ee665afafa1fd0f3b9e37887dd",
+      "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    }
+  },
+  "frozen_code_digests": {
+    "src/hyperknowledge/zcc_pantognosis_kernel.c": "f54854eedd59871b69c2776298ffb3d477ecd405105a2fdbc2f5f2829cba0721",
+    "src/hyperknowledge/zcc_pantognosis_native_main.c": "067de0dc74f8495284632593550b3bdf7c9450fcbb6092174daf82982a7b07a5",
+    "reports/PANTOGNOSIS_OMEGA_RELEASE/zcc_pantognosis_kernel.wasm": "10732b00383b7b102935624df5fd796655911f9e098fac32e131341db96c0b4e",
+    "tools/zkaedi_pantognosis_zcc_bridge.py": "fa6f7fca9517c5d42799078bba00a24477fd7296e2082f7b15af6cc4903a5971",
+    "tools/zkaedi_pantognosis_engine.py": "6cafedbcab3c0dc5ac6b05f33de1299f692a1b625b9034439e5fada8f7b68535"
+  },
+  "zcc_ubsan_parity_passed": true,
+  "apodeixis_x_negation_passed": true,
+  "ontologia_peribolos_passed": true,
+  "stage0_freeze_sha256": "a5f5c5b2056ea3351085a797d05c6f1a7f951543b26d55867c7cb238112a7a3b"
+}

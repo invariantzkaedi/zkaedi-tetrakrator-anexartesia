@@ -1,0 +1,60 @@
+{
+  "protocol": "ZKAEDI-PANTOGNOSIS-OMEGA-VERIFIER-RECEIPT",
+  "verified_at": "2026-12-05T13:06:45Z",
+  "ok": true,
+  "pre_ci_mode": true,
+  "hashed_files_checked": 15,
+  "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "openssl_ed25519_ok": null,
+  "sphragis_xi_self_test": {
+    "positive_rfc8032_passed": 2,
+    "negative_degenerate_rejected": 6,
+    "negative_total": 6,
+    "all_passed": true
+  },
+  "merkle_root": "675f886d1190d2e48c26da28d16a100d25d5064787eff5e8942293d56b41461f",
+  "merkle_receipts_verified": 1000,
+  "merkle_proofs_verified": 1000,
+  "wasm_bytes": 1407,
+  "wasm_section7_verified": true,
+  "relative_paths_only": true,
+  "predecessors_recursively_verified": 6,
+  "sha256sums_sha256": "12a325e33835da220bc4b1056823bf6a5dd6bcd0dddb9be5aff155d0b4d4d635",
+  "tamper_mutations": {
+    "total_mutations": 6,
+    "passed_mutations": 6,
+    "all_caught": true,
+    "details": [
+      {
+        "mutation": "unauthorized_external_key_fpr",
+        "caught": true,
+        "error": "untrusted_signing_authority:e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112!=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "mutation": "truncated_1_of_1000_receipts",
+        "caught": true,
+        "error": "cardinality_mismatch:bm=1000,decl=1000,rec=1,proofs=1000"
+      },
+      {
+        "mutation": "8byte_stub_wasm_no_exports",
+        "caught": true,
+        "error": "invalid_wasm_header_or_stub"
+      },
+      {
+        "mutation": "ed25519_identity_point_rejected",
+        "caught": true,
+        "error": "rejected_identity_point"
+      },
+      {
+        "mutation": "report_gate_tamper",
+        "caught": true,
+        "error": "gate_not_passed:G05_LOGOS_X_RAW_QUERY_POLYGLOT"
+      },
+      {
+        "mutation": "abs_path_leak_caught",
+        "caught": true,
+        "error": "caught_leaks:1"
+      }
+    ]
+  }
+}
