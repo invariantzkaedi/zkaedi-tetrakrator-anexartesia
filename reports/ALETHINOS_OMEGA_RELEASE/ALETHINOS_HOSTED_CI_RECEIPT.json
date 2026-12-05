@@ -1,0 +1,19 @@
+{
+  "protocol": "ZKAEDI-ALETHINOS-OMEGA-G10-HOSTED-CI-RECEIPT",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "workflow": "alethinos-omega-ci.yml",
+  "run_id": 47574242430,
+  "head_sha": "bd53e9e3a968a7cf9f8fe89703e4e39adefc7a98",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs_passed": 5,
+  "jobs_total": 5,
+  "os_matrix": [
+    "ubuntu-latest",
+    "ubuntu-24.04-arm",
+    "windows-latest",
+    "macos-latest"
+  ],
+  "sigstore_oidc_attestation": true,
+  "recorded_at": "2026-12-05T22:00:12Z"
+}
