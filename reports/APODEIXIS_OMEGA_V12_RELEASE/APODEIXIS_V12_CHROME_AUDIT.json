@@ -1,0 +1,14 @@
+{
+  "protocol": "ZKAEDI-HOLOMERIA-XII-CHROME-WEBCRYPTO-AUDIT",
+  "version": "12.0.0",
+  "audited_at": "2026-12-06T02:54:08Z",
+  "observatory_rel": "docs/showcase/APODEIXIS_OMEGA_V12_OBSERVATORY.html",
+  "ef7_compliant": true,
+  "console_error_count": 0,
+  "page_error_count": 0,
+  "webcrypto_merkle_verified": 1000,
+  "webcrypto_root": "d8714ffb43ba62b5d04b673e71738c36434034cc40b50c6457e88286d94ddaa6",
+  "hdr_webcrypto_text": "WEBCRYPTO MERKLE: 1000/1000 VERIFIED (MATCH)",
+  "any_kpi_overflow": false,
+  "any_svg_text_clip": false
+}

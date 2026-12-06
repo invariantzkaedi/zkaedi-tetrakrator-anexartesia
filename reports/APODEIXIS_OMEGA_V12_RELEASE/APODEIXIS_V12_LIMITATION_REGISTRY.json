@@ -18,9 +18,5 @@
       "detail": "C99 UBSan executes locally on WSL Linux x86-64 in 100k triple differential; hosted 4-OS x 2-Python cleanroom CI verifies Python + Node.js WASM32 across Windows/macOS/Linux x64/ARM64."
     }
   ],
-  "failed_or_pending_gates": [
-    "G01_SPHRAGIS_XIII_GATE_CONTRACT",
-    "G11_ANEXARTESIA_MARTYRIA_8JOB_CI",
-    "G12_HOLOMERIA_WEBCRYPTO_BUNDLE"
-  ]
+  "failed_or_pending_gates": []
 }

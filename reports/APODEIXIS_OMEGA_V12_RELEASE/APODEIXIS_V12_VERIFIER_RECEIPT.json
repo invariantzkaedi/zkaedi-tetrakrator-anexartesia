@@ -1,11 +1,11 @@
 {
   "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-VERIFIER-RECEIPT",
   "version": "12.0.0",
-  "verified_at": "2026-12-06T02:42:08Z",
+  "verified_at": "2026-12-06T02:54:32Z",
   "ok": true,
-  "pre_ci_mode": true,
-  "bootstrap_g11_mode": false,
-  "hashed_files_checked": 189,
+  "pre_ci_mode": false,
+  "bootstrap_g11_mode": true,
+  "hashed_files_checked": 192,
   "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "openssl_ed25519_ok": null,
   "sphragis_xiii_self_test": {
@@ -28,7 +28,7 @@
   "athanasia_8_predecessors_files_verified": 286,
   "ariston_sdk_files_verified": 22,
   "recomputed_gates": {
-    "G01_SPHRAGIS_XIII_GATE_CONTRACT": false,
+    "G01_SPHRAGIS_XIII_GATE_CONTRACT": true,
     "G02_AKRIBEIA_XII_TYPED_NUMERIC_20K": true,
     "G03_ORTHOTES_XII_MULTI_ORACLE_1000": true,
     "G04_ATHANASIA_XII_TRANSITIVE_FREEZE": true,
@@ -38,10 +38,10 @@
     "G08_NEMESIS_XII_1M_FALSIFICATION": true,
     "G09_BOSS_BATTLES_XII_12_OF_12": true,
     "G10_KAIROS_ANAGNORISIS_GPU_QUAL": true,
-    "G11_ANEXARTESIA_MARTYRIA_8JOB_CI": false,
-    "G12_HOLOMERIA_WEBCRYPTO_BUNDLE": false
+    "G11_ANEXARTESIA_MARTYRIA_8JOB_CI": true,
+    "G12_HOLOMERIA_WEBCRYPTO_BUNDLE": true
   },
-  "sha256sums_sha256": "0a18d32176fd8b21693274f757adb968972a9f18674136e1df8435bb8325ebd4",
+  "sha256sums_sha256": "036d9ae3b86bad396d3f5439c0d5f8ef8becccedac950278498c41f0648d5423",
   "tamper_mutations": {
     "total_mutations": 12,
     "passed_mutations": 12,

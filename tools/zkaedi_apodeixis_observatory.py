@@ -83,10 +83,10 @@ def build_apodeixis_observatory(repo_root: Path = REPO_ROOT) -> Path:
   .pill.ok {{ color: var(--ok); border-color: #166534; background: #052e16; }}
   .pill.warn {{ color: var(--warn); border-color: #854d0e; background: #422006; }}
   .pill.bad {{ color: var(--bad); border-color: #991b1b; background: #450a0a; }}
-  .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }}
+  .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }}
   .card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 14px; }}
   .kpi-label {{ color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }}
-  .kpi-val {{ font-size: 21px; font-weight: 800; margin: 5px 0 2px; font-family: var(--mono); }}
+  .kpi-val {{ font-size: 19px; font-weight: 800; margin: 5px 0 2px; font-family: var(--mono); overflow-wrap: anywhere; }}
   .kpi-sub {{ color: var(--muted); font-size: 12px; }}
   .grid2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; margin-bottom: 18px; }}
   .section-title {{ font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--accent); }}
@@ -277,11 +277,11 @@ async function verifyAll1000WebCrypto() {{
   ];
   const maxE = Math.max(1, ...bOrder.map(x => Number(x[1].gpu_energy_j || 0)));
   document.getElementById("svg-paired-chart").innerHTML =
-    '<svg viewBox="0 0 510 205">' +
+    '<svg viewBox="0 0 580 205">' +
     bOrder.map(([lbl, obj, col], idx) => {{
       const y = 14 + idx * 38;
       const e = Number(obj.gpu_energy_j || 0);
-      const w = e <= 0 ? 4 : Math.max(8, Math.round((e / maxE) * 195));
+      const w = e <= 0 ? 4 : Math.max(8, Math.round((e / maxE) * 175));
       const sel = (Number(obj.selective_accuracy || 0) * 100).toFixed(1) + "%";
       const cov = (Number(obj.coverage || 0) * 100).toFixed(0) + "%";
       const aurc = obj.accepted_prefix_aurc == null ? "N/A" : Number(obj.accepted_prefix_aurc).toFixed(3);

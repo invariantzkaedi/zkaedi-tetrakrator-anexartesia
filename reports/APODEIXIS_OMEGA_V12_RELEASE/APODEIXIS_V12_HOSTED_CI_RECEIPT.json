@@ -1,0 +1,141 @@
+{
+  "protocol": "ZKAEDI-MARTYRIA-XIII-HOSTED-CI-RECEIPT",
+  "version": "12.0.0",
+  "verified_at": "2026-12-06T02:51:11Z",
+  "repository": "invariantzkaedi/zkaedi-tetrakrator-anexartesia",
+  "run_id": 47600148950,
+  "head_sha": "d4d7425516a1b3844cc599bf6f7ad0c279e1041a",
+  "workflow_name": "ZKAEDI APODEIXIS OMEGA v12 Cleanroom Bundle Multi-Arch CI (G11)",
+  "run_url": "https://github.com/invariantzkaedi/zkaedi-tetrakrator-anexartesia/actions/runs/47600148950",
+  "conclusion": "success",
+  "jobs_total": 9,
+  "jobs_passed": 9,
+  "matrix_runners_passed": 8,
+  "runners": [
+    {
+      "runner_os": "macos-latest",
+      "python_minor": "3.12",
+      "arch": "arm64",
+      "python_version": "3.12.10",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "macos-latest",
+      "python_minor": "3.13",
+      "arch": "arm64",
+      "python_version": "3.13.17",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "ubuntu-24.04-arm",
+      "python_minor": "3.12",
+      "arch": "aarch64",
+      "python_version": "3.12.16",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "ubuntu-24.04-arm",
+      "python_minor": "3.13",
+      "arch": "aarch64",
+      "python_version": "3.13.18",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "ubuntu-latest",
+      "python_minor": "3.12",
+      "arch": "x86_64",
+      "python_version": "3.12.16",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "ubuntu-latest",
+      "python_minor": "3.13",
+      "arch": "x86_64",
+      "python_version": "3.13.18",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "windows-latest",
+      "python_minor": "3.12",
+      "arch": "AMD64",
+      "python_version": "3.12.10",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    },
+    {
+      "runner_os": "windows-latest",
+      "python_minor": "3.13",
+      "arch": "AMD64",
+      "python_version": "3.13.17",
+      "bundle_zip_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "pre_extraction_audit_ok": true,
+      "cleanroom_unpacked_tested": true,
+      "bootstrap_first_verified": true,
+      "pre_ci_bootstrap": true,
+      "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+      "merkle_proofs_verified": 1000,
+      "tamper_mutations_caught": 12
+    }
+  ],
+  "sigstore_attested": true,
+  "sigstore_subjects": {
+    "reports/APODEIXIS_OMEGA_V12_RELEASE/SHA256SUMS": {
+      "subject_sha256": "adb418ae6fced0fe9dc08d0b6c6910f8833a83a45878a3c4c6bf8b2691e77812",
+      "verified": true,
+      "attestation_count": 1
+    },
+    "reports/APODEIXIS_OMEGA_V12_RELEASE/ZKAEDI_APODEIXIS_OMEGA_V12_VERIFIABLE_BUNDLE.zip": {
+      "subject_sha256": "fdb39f4d4e40e3b4683b4e327555684237fb21155ea6872296b11ea7d1289c7b",
+      "verified": true,
+      "attestation_count": 1
+    }
+  }
+}

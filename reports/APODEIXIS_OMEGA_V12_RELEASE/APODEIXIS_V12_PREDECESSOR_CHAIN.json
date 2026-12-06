@@ -1,6 +1,6 @@
 {
   "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-PREDECESSOR-CHAIN",
-  "generated_at": "2026-12-06T02:43:10Z",
+  "generated_at": "2026-12-06T02:54:32Z",
   "predecessors_count": 8,
   "stage0_freeze_sha256": "76c3cc007e7178042968a6e28ae348d060870adb8906f20ae6b38ebee1e98d4e",
   "predecessors": {
@@ -85,5 +85,5 @@
       "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
     }
   },
-  "chain_digest_sha256": "51be9d6286869ff4dd15fcff3b7baf284cb1cae62fcc681e1d7c66fe8f85dd8c"
+  "chain_digest_sha256": "4fb212d61df20f1adf84e1e78d2d83d8763e5c6b340f93e9ff67732f2030cdf6"
 }

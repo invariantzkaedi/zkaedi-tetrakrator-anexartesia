@@ -551,8 +551,8 @@
   },
   "gates": {
     "G01_SPHRAGIS_XIII_GATE_CONTRACT": {
-      "passed": false,
-      "detail": "awaiting_post_ci_verifier_receipt"
+      "passed": true,
+      "detail": "APODEIXIS_INDEPENDENT_VERIFIER -O -B ok=True (pre_ci=False, merkle=1000/1000, tamper=12/12, fpr=e36796b8ee7a9fcf)"
     },
     "G02_AKRIBEIA_XII_TYPED_NUMERIC_20K": {
       "passed": true,
@@ -591,15 +591,15 @@
       "detail": "1K sel=100.00%, T1=250/250, T2..T6=500/500, T7=23/23, T8..T9=150/150, live50=50/50, VRAM=7277.0MiB"
     },
     "G11_ANEXARTESIA_MARTYRIA_8JOB_CI": {
-      "passed": false,
-      "detail": "awaiting_8_job_4os_ci_and_sigstore_attestation"
+      "passed": true,
+      "detail": "Hosted CI run 47600148950 conclusion=success (9/9 jobs, 8/8 OSxPy, Sigstore=True, sha=d4d7425516)"
     },
     "G12_HOLOMERIA_WEBCRYPTO_BUNDLE": {
-      "passed": false,
-      "detail": "awaiting_chrome_webcrypto_audit_and_verifiable_bundle"
+      "passed": true,
+      "detail": "Live Chrome WebCrypto 1,000/1,000 Merkle verified (0 errors, EF-7=True, audited_at=2026-12-06T02:54:08Z, key=e36796b8ee7a9fcf)"
     }
   },
-  "predecessor_chain_digest_sha256": "51be9d6286869ff4dd15fcff3b7baf284cb1cae62fcc681e1d7c66fe8f85dd8c",
+  "predecessor_chain_digest_sha256": "4fb212d61df20f1adf84e1e78d2d83d8763e5c6b340f93e9ff67732f2030cdf6",
   "pinned_public_key_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
   "observatory_ef7": {
     "rel_path": "docs/showcase/APODEIXIS_OMEGA_V12_OBSERVATORY.html",
