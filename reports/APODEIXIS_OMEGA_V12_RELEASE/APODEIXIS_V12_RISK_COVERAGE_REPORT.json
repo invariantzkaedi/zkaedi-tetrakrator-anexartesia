@@ -1,0 +1,384 @@
+{
+  "protocol": "ZKAEDI-METRON-XII-RISK-COVERAGE",
+  "generated_at": "2026-12-06T02:41:53Z",
+  "paired_100q_curves": {
+    "B1_STANDALONE_1_5B_RAG": [
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.6,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.5,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.3,
+        "selective_risk": 0.5,
+        "accepted_n": 30
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.625,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.5,
+        "selective_risk": 0.7,
+        "accepted_n": 50
+      },
+      {
+        "coverage": 0.6,
+        "selective_risk": 0.733333,
+        "accepted_n": 60
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.771429,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.75,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.9,
+        "selective_risk": 0.7,
+        "accepted_n": 90
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.73,
+        "accepted_n": 100
+      }
+    ],
+    "B2_STANDALONE_7B_RAG": [
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.7,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.55,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.3,
+        "selective_risk": 0.533333,
+        "accepted_n": 30
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.65,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.5,
+        "selective_risk": 0.72,
+        "accepted_n": 50
+      },
+      {
+        "coverage": 0.6,
+        "selective_risk": 0.766667,
+        "accepted_n": 60
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.8,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.7875,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.9,
+        "selective_risk": 0.755556,
+        "accepted_n": 90
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.78,
+        "accepted_n": 100
+      }
+    ],
+    "B3_DETERMINISTIC_LOGOS_ONLY": [
+      {
+        "coverage": 0.02,
+        "selective_risk": 0.0,
+        "accepted_n": 2
+      },
+      {
+        "coverage": 0.04,
+        "selective_risk": 0.0,
+        "accepted_n": 4
+      },
+      {
+        "coverage": 0.06,
+        "selective_risk": 0.0,
+        "accepted_n": 6
+      },
+      {
+        "coverage": 0.08,
+        "selective_risk": 0.0,
+        "accepted_n": 8
+      },
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.0,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.12,
+        "selective_risk": 0.0,
+        "accepted_n": 12
+      },
+      {
+        "coverage": 0.14,
+        "selective_risk": 0.0,
+        "accepted_n": 14
+      },
+      {
+        "coverage": 0.16,
+        "selective_risk": 0.0,
+        "accepted_n": 16
+      },
+      {
+        "coverage": 0.18,
+        "selective_risk": 0.0,
+        "accepted_n": 18
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.0,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.22,
+        "selective_risk": 0.0,
+        "accepted_n": 22
+      },
+      {
+        "coverage": 0.24,
+        "selective_risk": 0.0,
+        "accepted_n": 24
+      },
+      {
+        "coverage": 0.25,
+        "selective_risk": 0.0,
+        "accepted_n": 25
+      }
+    ],
+    "B4_DETERMINISTIC_LOGOS_ARISTON": [
+      {
+        "coverage": 0.07,
+        "selective_risk": 0.0,
+        "accepted_n": 7
+      },
+      {
+        "coverage": 0.14,
+        "selective_risk": 0.0,
+        "accepted_n": 14
+      },
+      {
+        "coverage": 0.21,
+        "selective_risk": 0.0,
+        "accepted_n": 21
+      },
+      {
+        "coverage": 0.28,
+        "selective_risk": 0.0,
+        "accepted_n": 28
+      },
+      {
+        "coverage": 0.35,
+        "selective_risk": 0.0,
+        "accepted_n": 35
+      },
+      {
+        "coverage": 0.42,
+        "selective_risk": 0.0,
+        "accepted_n": 42
+      },
+      {
+        "coverage": 0.49,
+        "selective_risk": 0.0,
+        "accepted_n": 49
+      },
+      {
+        "coverage": 0.56,
+        "selective_risk": 0.0,
+        "accepted_n": 56
+      },
+      {
+        "coverage": 0.63,
+        "selective_risk": 0.0,
+        "accepted_n": 63
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.0,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.75,
+        "selective_risk": 0.0,
+        "accepted_n": 75
+      }
+    ],
+    "B5_APODEIXIS_OMEGA_ADAPTIVE": [
+      {
+        "coverage": 0.08,
+        "selective_risk": 0.0,
+        "accepted_n": 8
+      },
+      {
+        "coverage": 0.16,
+        "selective_risk": 0.0,
+        "accepted_n": 16
+      },
+      {
+        "coverage": 0.24,
+        "selective_risk": 0.0,
+        "accepted_n": 24
+      },
+      {
+        "coverage": 0.32,
+        "selective_risk": 0.0,
+        "accepted_n": 32
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.0,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.48,
+        "selective_risk": 0.0,
+        "accepted_n": 48
+      },
+      {
+        "coverage": 0.56,
+        "selective_risk": 0.0,
+        "accepted_n": 56
+      },
+      {
+        "coverage": 0.64,
+        "selective_risk": 0.0,
+        "accepted_n": 64
+      },
+      {
+        "coverage": 0.72,
+        "selective_risk": 0.0,
+        "accepted_n": 72
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.0,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.81,
+        "selective_risk": 0.0,
+        "accepted_n": 81
+      }
+    ]
+  },
+  "paired_100q_accepted_prefix_aurc": {
+    "B1_STANDALONE_1_5B_RAG": 0.73,
+    "B2_STANDALONE_7B_RAG": 0.78,
+    "B3_DETERMINISTIC_LOGOS_ONLY": 0.0,
+    "B4_DETERMINISTIC_LOGOS_ARISTON": 0.0,
+    "B5_APODEIXIS_OMEGA_ADAPTIVE": 0.0
+  },
+  "full_1000q_apodeixis": {
+    "model_label": "APODEIXIS_OMEGA_1000Q",
+    "total": 1000,
+    "accepted": 773,
+    "accepted_correct": 773,
+    "accepted_incorrect": 0,
+    "abstained": 227,
+    "answerable_total": 850,
+    "answerable_accepted": 773,
+    "unanswerable_total": 150,
+    "unanswerable_refused": 150,
+    "coverage": 0.773,
+    "selective_accuracy": 1.0,
+    "selective_risk": 0.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9951,
+      1.0
+    ],
+    "answerable_coverage": 0.9094,
+    "refusal_accuracy": 1.0,
+    "accepted_prefix_aurc": 0.0,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.923,
+    "gpu_energy_j": 88039.012,
+    "calibrated_cpu_energy_j": 339.805,
+    "wall_s": 977.144,
+    "completion_tokens": 4372,
+    "gpu_j_per_correct_answer": 113.89,
+    "curve": [
+      {
+        "coverage": 0.077,
+        "selective_risk": 0.0,
+        "accepted_n": 77
+      },
+      {
+        "coverage": 0.154,
+        "selective_risk": 0.0,
+        "accepted_n": 154
+      },
+      {
+        "coverage": 0.231,
+        "selective_risk": 0.0,
+        "accepted_n": 231
+      },
+      {
+        "coverage": 0.308,
+        "selective_risk": 0.0,
+        "accepted_n": 308
+      },
+      {
+        "coverage": 0.385,
+        "selective_risk": 0.0,
+        "accepted_n": 385
+      },
+      {
+        "coverage": 0.462,
+        "selective_risk": 0.0,
+        "accepted_n": 462
+      },
+      {
+        "coverage": 0.539,
+        "selective_risk": 0.0,
+        "accepted_n": 539
+      },
+      {
+        "coverage": 0.616,
+        "selective_risk": 0.0,
+        "accepted_n": 616
+      },
+      {
+        "coverage": 0.693,
+        "selective_risk": 0.0,
+        "accepted_n": 693
+      },
+      {
+        "coverage": 0.77,
+        "selective_risk": 0.0,
+        "accepted_n": 770
+      },
+      {
+        "coverage": 0.773,
+        "selective_risk": 0.0,
+        "accepted_n": 773
+      }
+    ]
+  }
+}

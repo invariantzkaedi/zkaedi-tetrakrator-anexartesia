@@ -1,0 +1,89 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-PREDECESSOR-CHAIN",
+  "generated_at": "2026-12-06T02:43:10Z",
+  "predecessors_count": 8,
+  "stage0_freeze_sha256": "76c3cc007e7178042968a6e28ae348d060870adb8906f20ae6b38ebee1e98d4e",
+  "predecessors": {
+    "apodosis_v11_0_0": {
+      "name": "APODOSIS_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 29,
+      "missing_files": 0,
+      "sha256sums_sha256": "a9ff1b8ba1d099651c3841241ac1a1fb6d20107c95f2c54984c01703c33c5452",
+      "sig_sha256": "0800d0e0b02911b01a66374a5c44852f1a1062f7acafefb9fa08f3d031b0be60",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_0": {
+      "name": "PHILOPONOS_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 16,
+      "missing_files": 0,
+      "sha256sums_sha256": "20ed167a7713c429a24fb4bbceca322f2dcedb8cda12e112631ba1f4229bd35d",
+      "sig_sha256": "a79a3ebd26b38bc390ef29dd8d066684e8b71adb094981c6f4741a11357f24af",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_1": {
+      "name": "PHILOPONOS_V7_1_PATCH",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 2,
+      "missing_files": 0,
+      "sha256sums_sha256": "d7918247a197c5bf8a04c89e1ad0d4e3efa109a36d94b88b3440a888b0bf2b50",
+      "sig_sha256": "8db188531c756510d1123f01345b4a56732ca2c04df994b68c6e3ba4f71043c1",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "philoponos_v7_2": {
+      "name": "PHILOPONOS_V7_2_STAGE0",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 3,
+      "missing_files": 0,
+      "sha256sums_sha256": "39a1b83ae0512898ee4e8ad4e809b81f0c675b98c7f0280358a780fbf0266b2c",
+      "sig_sha256": "0c0d5280716ab2e6fb75a7fe06789ba803e328d667f035abaed3a9a5ba5ea3aa",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "epistemokrator_v8_0": {
+      "name": "EPISTEMOKRATOR_V8_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 13,
+      "missing_files": 0,
+      "sha256sums_sha256": "6ab3e8cb1ab45355b23148f4cfebdb6c66646ce999f57a463120429311cfe291",
+      "sig_sha256": "9e0ecfc817bc7ab62cface074d844bb499e4e18d53dd5b58ae79b2ffbe60592a",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "ultrainstinct_v9_0": {
+      "name": "ULTRAINSTINCT_OMEGA_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 14,
+      "missing_files": 0,
+      "sha256sums_sha256": "97eddcb78b1c81f4cbb29225db0bfb9a8cde93c51559ef710fd817ecc39255d4",
+      "sig_sha256": "0aaec13e5751aebfac3af11590c9a0823ab5e6ee665afafa1fd0f3b9e37887dd",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "pantognosis_v10_0": {
+      "name": "PANTOGNOSIS_OMEGA_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 17,
+      "missing_files": 0,
+      "sha256sums_sha256": "fc99518b8c22a04e1affa7ad2a56b102fde902a6e7e5ccea228494335e013ada",
+      "sig_sha256": "e29b27e8cbe009e69f82793e28bc84b785cfb1d51d78a1f80cb6d2542bc64b1a",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    },
+    "alethinos_v11_0": {
+      "name": "ALETHINOS_OMEGA_RELEASE",
+      "authenticated": true,
+      "full_payload_verified": true,
+      "files_verified": 192,
+      "missing_files": 0,
+      "sha256sums_sha256": "7c2968f412ece52a12e5ac4fc1ce1cdc4293f6ec3fc7a340f71f31294094619e",
+      "sig_sha256": "e3b62c522d7b997bf4d84041a0a1d242df8cbb68d03b190863fe4d710a7752d0",
+      "public_key_pem_sha256": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+    }
+  },
+  "chain_digest_sha256": "51be9d6286869ff4dd15fcff3b7baf284cb1cae62fcc681e1d7c66fe8f85dd8c"
+}

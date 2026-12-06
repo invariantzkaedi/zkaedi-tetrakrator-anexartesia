@@ -1,0 +1,61 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-GPU-TELEMETRY",
+  "generated_at": "2026-12-06T02:41:53Z",
+  "segments": {
+    "B1_standalone_1_5b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 582,
+      "duration_s": 174.337,
+      "energy_j": 9153.348,
+      "mean_power_w": 52.5,
+      "peak_vram_mib": 3361.0
+    },
+    "B2_standalone_7b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1938,
+      "duration_s": 610.57,
+      "energy_j": 30118.365,
+      "mean_power_w": 49.33,
+      "peak_vram_mib": 7277.0
+    },
+    "T7_1_5b_100q": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1450,
+      "duration_s": 448.46,
+      "energy_j": 22773.006,
+      "mean_power_w": 50.78,
+      "peak_vram_mib": 3761.0
+    },
+    "T7_7b_escalations": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 1349,
+      "duration_s": 405.706,
+      "energy_j": 20837.839,
+      "mean_power_w": 51.36,
+      "peak_vram_mib": 6922.0
+    },
+    "T7_7b_blind_judge": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 2504,
+      "duration_s": 765.768,
+      "energy_j": 39345.333,
+      "mean_power_w": 51.38,
+      "peak_vram_mib": 6947.0
+    },
+    "live_unanswerables_50": {
+      "integration_method": "trapezoidal_nvidia_smi",
+      "sampling_interval_ms": 250,
+      "sample_count": 340,
+      "duration_s": 105.256,
+      "energy_j": 5082.834,
+      "mean_power_w": 48.29,
+      "peak_vram_mib": 3736.0
+    }
+  },
+  "peak_vram_mib": 7277.0
+}

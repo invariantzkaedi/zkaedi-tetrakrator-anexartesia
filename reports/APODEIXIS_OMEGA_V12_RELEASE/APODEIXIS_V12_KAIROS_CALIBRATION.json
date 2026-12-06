@@ -1,0 +1,66 @@
+{
+  "protocol": "ZKAEDI-KAIROS-XII-CALIBRATION",
+  "generated_at": "2026-12-06T01:55:13Z",
+  "nvml_idle_gpu_baseline": {
+    "duration_s": 5.07,
+    "sampling_interval_ms": 250,
+    "sample_count": 19,
+    "idle_gpu_watts_mean": 12.614,
+    "idle_gpu_watts_std": 0.346,
+    "idle_baseline_vram_mib": 2017.0
+  },
+  "cpu_paired_repeats": {
+    "methodology": "process_time_28w_plus_pkg_6w_calibrated",
+    "repeats": 5,
+    "deterministic_items_per_repeat": 80,
+    "wall_s_mean": 2.0782,
+    "wall_s_std": 0.1098,
+    "cpu_process_s_mean": 0.6969,
+    "peak_tracemalloc_mib_max": 4.751,
+    "cpu_energy_j_mean": 31.9818,
+    "cpu_energy_j_std": 1.7643,
+    "cpu_j_per_deterministic_item": 0.39977,
+    "runs": [
+      {
+        "repeat": 1,
+        "items_executed": 80,
+        "wall_s": 2.2567,
+        "cpu_process_s": 0.7656,
+        "peak_tracemalloc_mib": 4.751,
+        "calibrated_cpu_energy_j": 34.9777
+      },
+      {
+        "repeat": 2,
+        "items_executed": 80,
+        "wall_s": 1.9889,
+        "cpu_process_s": 0.6719,
+        "peak_tracemalloc_mib": 4.735,
+        "calibrated_cpu_energy_j": 30.7458
+      },
+      {
+        "repeat": 3,
+        "items_executed": 80,
+        "wall_s": 2.0225,
+        "cpu_process_s": 0.6875,
+        "peak_tracemalloc_mib": 4.735,
+        "calibrated_cpu_energy_j": 31.3852
+      },
+      {
+        "repeat": 4,
+        "items_executed": 80,
+        "wall_s": 1.9699,
+        "cpu_process_s": 0.75,
+        "peak_tracemalloc_mib": 4.735,
+        "calibrated_cpu_energy_j": 32.8193
+      },
+      {
+        "repeat": 5,
+        "items_executed": 80,
+        "wall_s": 2.1531,
+        "cpu_process_s": 0.6094,
+        "peak_tracemalloc_mib": 4.735,
+        "calibrated_cpu_energy_j": 29.981
+      }
+    ]
+  }
+}

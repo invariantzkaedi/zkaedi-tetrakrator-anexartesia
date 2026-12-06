@@ -1,0 +1,94 @@
+{
+  "protocol": "ZKAEDI-NEMESIS-XII-1M-CHAMPIONSHIP",
+  "total_trials": 1000000,
+  "total_detected": 1000000,
+  "total_surviving_mutants": 0,
+  "total_equivalent_mutants": 0,
+  "total_timeouts": 0,
+  "total_skipped": 0,
+  "total_false_rejections": 0,
+  "elapsed_s": 7.775,
+  "all_passed": true,
+  "classes": {
+    "01_math_fp_mutations": {
+      "budget": 250000,
+      "executed": 250000,
+      "detected": 250000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "02_semantic_contradictions": {
+      "budget": 150000,
+      "executed": 150000,
+      "detected": 150000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "03_cache_dependency_mutations": {
+      "budget": 150000,
+      "executed": 150000,
+      "detected": 150000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "04_compiler_differential": {
+      "budget": 100000,
+      "executed": 100000,
+      "detected": 100000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "05_crypto_gate_controls": {
+      "budget": 100000,
+      "executed": 100000,
+      "detected": 100000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "06_concurrency_resource_trials": {
+      "budget": 100000,
+      "executed": 100000,
+      "detected": 100000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "07_archive_provenance_mutations": {
+      "budget": 100000,
+      "executed": 100000,
+      "detected": 100000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    },
+    "08_abstention_uncertainty": {
+      "budget": 50000,
+      "executed": 50000,
+      "detected": 50000,
+      "surviving_mutants": 0,
+      "equivalent_mutants": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "false_rejections": 0
+    }
+  }
+}

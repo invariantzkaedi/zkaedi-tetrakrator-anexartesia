@@ -1,0 +1,56 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-XII-12-BOSS-BATTLES",
+  "total_bosses": 12,
+  "passed_bosses": 12,
+  "all_passed": true,
+  "battles": [
+    {
+      "id": "I_PARADOX",
+      "passed": true
+    },
+    {
+      "id": "II_CHIMERA",
+      "passed": true
+    },
+    {
+      "id": "III_PHANTOM",
+      "passed": true
+    },
+    {
+      "id": "IV_OBLIVION",
+      "passed": true
+    },
+    {
+      "id": "V_HYDRA",
+      "passed": true
+    },
+    {
+      "id": "VI_CHRONOS",
+      "passed": true
+    },
+    {
+      "id": "VII_ECHO",
+      "passed": true
+    },
+    {
+      "id": "VIII_MORPHEUS",
+      "passed": true
+    },
+    {
+      "id": "IX_APORIA",
+      "passed": true
+    },
+    {
+      "id": "X_OUROBOROS",
+      "passed": true
+    },
+    {
+      "id": "XI_KAIROS",
+      "passed": true
+    },
+    {
+      "id": "XII_APODEIXIS",
+      "passed": true
+    }
+  ]
+}

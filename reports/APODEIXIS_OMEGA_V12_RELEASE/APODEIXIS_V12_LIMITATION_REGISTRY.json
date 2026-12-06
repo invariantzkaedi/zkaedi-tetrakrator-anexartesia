@@ -1,0 +1,26 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-LIMITATIONS",
+  "generated_at": "2026-12-06T02:41:53Z",
+  "limitations": [
+    {
+      "id": "LIM-XII-01",
+      "category": "model_scale",
+      "detail": "T7 semantic dual/triple adjudication: 23/23 strict-top6, 23/23 raw-4kw, 22/23 blind-adj; 7B judge reviewed 79 candidates."
+    },
+    {
+      "id": "LIM-XII-02",
+      "category": "cpu_energy_methodology",
+      "detail": "GPU energy is measured via 250ms NVML trapezoidal integration; CPU energy uses 5-repeat process_time x 28W + wall x 6W package calibration (non-RAPL host)."
+    },
+    {
+      "id": "LIM-XII-03",
+      "category": "cleanroom_ubsan_scope",
+      "detail": "C99 UBSan executes locally on WSL Linux x86-64 in 100k triple differential; hosted 4-OS x 2-Python cleanroom CI verifies Python + Node.js WASM32 across Windows/macOS/Linux x64/ARM64."
+    }
+  ],
+  "failed_or_pending_gates": [
+    "G01_SPHRAGIS_XIII_GATE_CONTRACT",
+    "G11_ANEXARTESIA_MARTYRIA_8JOB_CI",
+    "G12_HOLOMERIA_WEBCRYPTO_BUNDLE"
+  ]
+}

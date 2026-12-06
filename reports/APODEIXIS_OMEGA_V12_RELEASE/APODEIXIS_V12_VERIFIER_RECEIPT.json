@@ -1,0 +1,112 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-VERIFIER-RECEIPT",
+  "version": "12.0.0",
+  "verified_at": "2026-12-06T02:42:08Z",
+  "ok": true,
+  "pre_ci_mode": true,
+  "bootstrap_g11_mode": false,
+  "hashed_files_checked": 189,
+  "trusted_key_fingerprint": "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112",
+  "openssl_ed25519_ok": null,
+  "sphragis_xiii_self_test": {
+    "positive_rfc8032_passed": 2,
+    "negative_degenerate_rejected": 6,
+    "negative_total": 6,
+    "all_passed": true
+  },
+  "stage0_freeze_sha256": "76c3cc007e7178042968a6e28ae348d060870adb8906f20ae6b38ebee1e98d4e",
+  "dependency_closure_count": 52,
+  "snapshot_files_verified": 163,
+  "merkle_root": "d8714ffb43ba62b5d04b673e71738c36434034cc40b50c6457e88286d94ddaa6",
+  "merkle_receipts_verified": 1000,
+  "merkle_proofs_verified": 1000,
+  "raw_ledger_entries_verified": 1000,
+  "ariston_wasm_bytes": 61075,
+  "apodeixis_v12_wasm_bytes": 2746,
+  "wasm_section7_verified": true,
+  "relative_paths_only": true,
+  "athanasia_8_predecessors_files_verified": 286,
+  "ariston_sdk_files_verified": 22,
+  "recomputed_gates": {
+    "G01_SPHRAGIS_XIII_GATE_CONTRACT": false,
+    "G02_AKRIBEIA_XII_TYPED_NUMERIC_20K": true,
+    "G03_ORTHOTES_XII_MULTI_ORACLE_1000": true,
+    "G04_ATHANASIA_XII_TRANSITIVE_FREEZE": true,
+    "G05_METRON_XII_SELECTIVE_METRICS": true,
+    "G06_MNEMOSYNE_XII_AUTH_MEMORY": true,
+    "G07_AUTONOMIA_XII_100K_DIFF_TRIPLE": true,
+    "G08_NEMESIS_XII_1M_FALSIFICATION": true,
+    "G09_BOSS_BATTLES_XII_12_OF_12": true,
+    "G10_KAIROS_ANAGNORISIS_GPU_QUAL": true,
+    "G11_ANEXARTESIA_MARTYRIA_8JOB_CI": false,
+    "G12_HOLOMERIA_WEBCRYPTO_BUNDLE": false
+  },
+  "sha256sums_sha256": "0a18d32176fd8b21693274f757adb968972a9f18674136e1df8435bb8325ebd4",
+  "tamper_mutations": {
+    "total_mutations": 12,
+    "passed_mutations": 12,
+    "all_caught": true,
+    "details": [
+      {
+        "mutation": "01_unauthorized_external_key_fpr",
+        "caught": true,
+        "error": "untrusted_signing_authority:e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112!=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "mutation": "02_truncated_1_of_1000_receipts",
+        "caught": true,
+        "error": "cardinality_mismatch:bm=1000,decl=1000,rec=1,proofs=1000"
+      },
+      {
+        "mutation": "03_raw_ledger_reply_tamper",
+        "caught": true,
+        "error": "raw_ledger_answer_sha256_mismatch_at_0"
+      },
+      {
+        "mutation": "04_8byte_stub_wasm_rejected",
+        "caught": true,
+        "error": "invalid_wasm_header_or_stub"
+      },
+      {
+        "mutation": "05_ed25519_identity_point_rejected",
+        "caught": true,
+        "error": "rejected_identity_point"
+      },
+      {
+        "mutation": "06_fake_gate_name_rejected",
+        "caught": true,
+        "error": "gate_set_mismatch:['G01_SPHRAGIS_XIII_GATE_CONTRACT', 'G02_AKRIBEIA_XII_TYPED_NUMERIC_20K', 'G03_ORTHOTES_XII_MULTI_ORACLE_1000', 'G04_ATHANASIA_XII_TRANSITIVE_FREEZE', 'G05_METRON_XII_SELECTIVE_METRICS', 'G06_MNEMOSYNE_XII_AUTH_MEMORY', 'G07_AUTONOMIA_XII_100K_DIFF_TRIPLE', 'G08_NEMESIS_XII_1M_FALSIFICATION', 'G09_BOSS_BATTLES_XII_12_OF_12', 'G10_KAIROS_ANAGNORISIS_GPU_QUAL', 'G11_ANEXARTESIA_MARTYRIA_8JOB_CI', 'G12_HOLOMERIA_WEBCRYPTO_BUNDLE', 'G99_FAKE_GATE']"
+      },
+      {
+        "mutation": "07_report_gate_tamper_caught",
+        "caught": true,
+        "error": "limitation_registry_failed_or_pending_gates_mismatch"
+      },
+      {
+        "mutation": "08_abs_path_leak_caught",
+        "caught": true,
+        "error": "caught_leaks:1"
+      },
+      {
+        "mutation": "09_ouoroboros_forged_pass_on_failed_100k",
+        "caught": true,
+        "error": "recomputed_gate_predicate_failed:G07_AUTONOMIA_XII_100K_DIFF_TRIPLE"
+      },
+      {
+        "mutation": "10_windows_reserved_and_traversal_rejected",
+        "caught": true,
+        "error": "safe_rel_rejected"
+      },
+      {
+        "mutation": "11_stale_limitation_registry_rejected",
+        "caught": true,
+        "error": "limitation_registry_failed_or_pending_gates_mismatch"
+      },
+      {
+        "mutation": "12_athanasia_missing_predecessor_caught",
+        "caught": true,
+        "error": "athanasia_missing_predecessor_dir:APODOSIS_RELEASE"
+      }
+    ]
+  }
+}

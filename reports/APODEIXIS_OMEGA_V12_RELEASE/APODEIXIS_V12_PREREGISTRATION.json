@@ -1,0 +1,37 @@
+{
+  "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-PREREGISTRATION",
+  "version": "12.0.0",
+  "generated_at": "2026-12-06T01:54:47Z",
+  "stage0_freeze_sha256": "76c3cc007e7178042968a6e28ae348d060870adb8906f20ae6b38ebee1e98d4e",
+  "benchmark_sha256": "a21b13e60361ea808fdd840bce418c8beaffb92a3bb87306c99e043bbc729250",
+  "dependency_closure_count": 52,
+  "track_counts": {
+    "T1_STRUCTURAL_CODE": 250,
+    "T2_NUMERICAL_MATH": 120,
+    "T3_COMPLEX_ANALYSIS": 130,
+    "T4_SCIENTIFIC_SIM": 90,
+    "T5_SIGNAL_PROCESSING": 80,
+    "T6_GRADIENT_OPT": 80,
+    "T7_SEMANTIC_REASONING": 100,
+    "T8_AMBIGUOUS_UNANSWERABLE": 75,
+    "T9_ADVERSARIAL_MATH": 75
+  },
+  "paired_100_count": 100,
+  "preregistered_baselines": [
+    "B1_STANDALONE_1_5B_RAG",
+    "B2_STANDALONE_7B_RAG",
+    "B3_DETERMINISTIC_LOGOS_ONLY",
+    "B4_DETERMINISTIC_LOGOS_ARISTON",
+    "B5_APODEIXIS_OMEGA_ADAPTIVE"
+  ],
+  "frozen_contracts": [
+    "verify_gate_contract (GATES_V12 exact 12-gate identity)",
+    "grade_numeric_strict (typed JSON object status=ok + finite values)",
+    "adjudicate_claims (cryptographic dual-oracle quorum + ORTHOTES XII contradictions)",
+    "selective_metrics_full (accepted-prefix AURC + full-coverage AURC + refusal accuracy)",
+    "freeze_dependencies (ATHANASIA XII full transitive closure + 8/8 predecessors)",
+    "authenticated_cache_key (MNEMOSYNE XII 6-axis context + Ed25519 signing)",
+    "differential_check (C99 UBSan x WASM32 x Python strict envelope)",
+    "verify_bundle_inventory (HOLOMERIA XII pre-extraction path/manifest verification)"
+  ]
+}

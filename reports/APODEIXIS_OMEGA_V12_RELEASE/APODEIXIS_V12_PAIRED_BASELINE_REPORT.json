@@ -1,0 +1,434 @@
+{
+  "protocol": "ZKAEDI-METRON-XII-5-BASELINE-PAIRED-100Q",
+  "paired_count": 100,
+  "B1_STANDALONE_1_5B_RAG": {
+    "model_label": "B1_STANDALONE_1_5B_RAG",
+    "total": 100,
+    "accepted": 100,
+    "accepted_correct": 27,
+    "accepted_incorrect": 73,
+    "abstained": 0,
+    "answerable_total": 90,
+    "answerable_accepted": 90,
+    "unanswerable_total": 10,
+    "unanswerable_refused": 0,
+    "coverage": 1.0,
+    "selective_accuracy": 0.27,
+    "selective_risk": 0.73,
+    "selective_accuracy_wilson_95ci": [
+      0.1927,
+      0.3643
+    ],
+    "answerable_coverage": 1.0,
+    "refusal_accuracy": 0.0,
+    "accepted_prefix_aurc": 0.73,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.27,
+    "gpu_energy_j": 9153.348,
+    "calibrated_cpu_energy_j": 0.0,
+    "wall_s": 174.38,
+    "completion_tokens": 2424,
+    "gpu_j_per_correct_answer": 339.01,
+    "curve": [
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.6,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.5,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.3,
+        "selective_risk": 0.5,
+        "accepted_n": 30
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.625,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.5,
+        "selective_risk": 0.7,
+        "accepted_n": 50
+      },
+      {
+        "coverage": 0.6,
+        "selective_risk": 0.733333,
+        "accepted_n": 60
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.771429,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.75,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.9,
+        "selective_risk": 0.7,
+        "accepted_n": 90
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.73,
+        "accepted_n": 100
+      }
+    ]
+  },
+  "B2_STANDALONE_7B_RAG": {
+    "model_label": "B2_STANDALONE_7B_RAG",
+    "total": 100,
+    "accepted": 100,
+    "accepted_correct": 22,
+    "accepted_incorrect": 78,
+    "abstained": 0,
+    "answerable_total": 90,
+    "answerable_accepted": 90,
+    "unanswerable_total": 10,
+    "unanswerable_refused": 0,
+    "coverage": 1.0,
+    "selective_accuracy": 0.22,
+    "selective_risk": 0.78,
+    "selective_accuracy_wilson_95ci": [
+      0.15,
+      0.3107
+    ],
+    "answerable_coverage": 1.0,
+    "refusal_accuracy": 0.0,
+    "accepted_prefix_aurc": 0.78,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.22,
+    "gpu_energy_j": 30118.365,
+    "calibrated_cpu_energy_j": 0.0,
+    "wall_s": 610.619,
+    "completion_tokens": 2630,
+    "gpu_j_per_correct_answer": 1369.02,
+    "curve": [
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.7,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.55,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.3,
+        "selective_risk": 0.533333,
+        "accepted_n": 30
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.65,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.5,
+        "selective_risk": 0.72,
+        "accepted_n": 50
+      },
+      {
+        "coverage": 0.6,
+        "selective_risk": 0.766667,
+        "accepted_n": 60
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.8,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.7875,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.9,
+        "selective_risk": 0.755556,
+        "accepted_n": 90
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.78,
+        "accepted_n": 100
+      }
+    ]
+  },
+  "B3_DETERMINISTIC_LOGOS_ONLY": {
+    "model_label": "B3_DETERMINISTIC_LOGOS_ONLY",
+    "total": 100,
+    "accepted": 25,
+    "accepted_correct": 25,
+    "accepted_incorrect": 0,
+    "abstained": 75,
+    "answerable_total": 90,
+    "answerable_accepted": 25,
+    "unanswerable_total": 10,
+    "unanswerable_refused": 10,
+    "coverage": 0.25,
+    "selective_accuracy": 1.0,
+    "selective_risk": 0.0,
+    "selective_accuracy_wilson_95ci": [
+      0.8668,
+      1.0
+    ],
+    "answerable_coverage": 0.2778,
+    "refusal_accuracy": 1.0,
+    "accepted_prefix_aurc": 0.0,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.35,
+    "gpu_energy_j": 0.0,
+    "calibrated_cpu_energy_j": 9.994,
+    "wall_s": 0.0,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 0.0,
+    "curve": [
+      {
+        "coverage": 0.02,
+        "selective_risk": 0.0,
+        "accepted_n": 2
+      },
+      {
+        "coverage": 0.04,
+        "selective_risk": 0.0,
+        "accepted_n": 4
+      },
+      {
+        "coverage": 0.06,
+        "selective_risk": 0.0,
+        "accepted_n": 6
+      },
+      {
+        "coverage": 0.08,
+        "selective_risk": 0.0,
+        "accepted_n": 8
+      },
+      {
+        "coverage": 0.1,
+        "selective_risk": 0.0,
+        "accepted_n": 10
+      },
+      {
+        "coverage": 0.12,
+        "selective_risk": 0.0,
+        "accepted_n": 12
+      },
+      {
+        "coverage": 0.14,
+        "selective_risk": 0.0,
+        "accepted_n": 14
+      },
+      {
+        "coverage": 0.16,
+        "selective_risk": 0.0,
+        "accepted_n": 16
+      },
+      {
+        "coverage": 0.18,
+        "selective_risk": 0.0,
+        "accepted_n": 18
+      },
+      {
+        "coverage": 0.2,
+        "selective_risk": 0.0,
+        "accepted_n": 20
+      },
+      {
+        "coverage": 0.22,
+        "selective_risk": 0.0,
+        "accepted_n": 22
+      },
+      {
+        "coverage": 0.24,
+        "selective_risk": 0.0,
+        "accepted_n": 24
+      },
+      {
+        "coverage": 0.25,
+        "selective_risk": 0.0,
+        "accepted_n": 25
+      }
+    ]
+  },
+  "B4_DETERMINISTIC_LOGOS_ARISTON": {
+    "model_label": "B4_DETERMINISTIC_LOGOS_ARISTON",
+    "total": 100,
+    "accepted": 75,
+    "accepted_correct": 75,
+    "accepted_incorrect": 0,
+    "abstained": 25,
+    "answerable_total": 90,
+    "answerable_accepted": 75,
+    "unanswerable_total": 10,
+    "unanswerable_refused": 10,
+    "coverage": 0.75,
+    "selective_accuracy": 1.0,
+    "selective_risk": 0.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9513,
+      1.0
+    ],
+    "answerable_coverage": 0.8333,
+    "refusal_accuracy": 1.0,
+    "accepted_prefix_aurc": 0.0,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.85,
+    "gpu_energy_j": 0.0,
+    "calibrated_cpu_energy_j": 31.982,
+    "wall_s": 0.0,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 0.0,
+    "curve": [
+      {
+        "coverage": 0.07,
+        "selective_risk": 0.0,
+        "accepted_n": 7
+      },
+      {
+        "coverage": 0.14,
+        "selective_risk": 0.0,
+        "accepted_n": 14
+      },
+      {
+        "coverage": 0.21,
+        "selective_risk": 0.0,
+        "accepted_n": 21
+      },
+      {
+        "coverage": 0.28,
+        "selective_risk": 0.0,
+        "accepted_n": 28
+      },
+      {
+        "coverage": 0.35,
+        "selective_risk": 0.0,
+        "accepted_n": 35
+      },
+      {
+        "coverage": 0.42,
+        "selective_risk": 0.0,
+        "accepted_n": 42
+      },
+      {
+        "coverage": 0.49,
+        "selective_risk": 0.0,
+        "accepted_n": 49
+      },
+      {
+        "coverage": 0.56,
+        "selective_risk": 0.0,
+        "accepted_n": 56
+      },
+      {
+        "coverage": 0.63,
+        "selective_risk": 0.0,
+        "accepted_n": 63
+      },
+      {
+        "coverage": 0.7,
+        "selective_risk": 0.0,
+        "accepted_n": 70
+      },
+      {
+        "coverage": 0.75,
+        "selective_risk": 0.0,
+        "accepted_n": 75
+      }
+    ]
+  },
+  "B5_APODEIXIS_OMEGA_ADAPTIVE": {
+    "model_label": "B5_APODEIXIS_OMEGA_ADAPTIVE",
+    "total": 100,
+    "accepted": 81,
+    "accepted_correct": 81,
+    "accepted_incorrect": 0,
+    "abstained": 19,
+    "answerable_total": 90,
+    "answerable_accepted": 81,
+    "unanswerable_total": 10,
+    "unanswerable_refused": 10,
+    "coverage": 0.81,
+    "selective_accuracy": 1.0,
+    "selective_risk": 0.0,
+    "selective_accuracy_wilson_95ci": [
+      0.9547,
+      1.0
+    ],
+    "answerable_coverage": 0.9,
+    "refusal_accuracy": 1.0,
+    "accepted_prefix_aurc": 0.0,
+    "full_coverage_aurc": null,
+    "overall_correct_and_abstained_rate": 0.91,
+    "gpu_energy_j": 6740.159,
+    "calibrated_cpu_energy_j": 31.982,
+    "wall_s": 124.682,
+    "completion_tokens": 0,
+    "gpu_j_per_correct_answer": 83.21,
+    "curve": [
+      {
+        "coverage": 0.08,
+        "selective_risk": 0.0,
+        "accepted_n": 8
+      },
+      {
+        "coverage": 0.16,
+        "selective_risk": 0.0,
+        "accepted_n": 16
+      },
+      {
+        "coverage": 0.24,
+        "selective_risk": 0.0,
+        "accepted_n": 24
+      },
+      {
+        "coverage": 0.32,
+        "selective_risk": 0.0,
+        "accepted_n": 32
+      },
+      {
+        "coverage": 0.4,
+        "selective_risk": 0.0,
+        "accepted_n": 40
+      },
+      {
+        "coverage": 0.48,
+        "selective_risk": 0.0,
+        "accepted_n": 48
+      },
+      {
+        "coverage": 0.56,
+        "selective_risk": 0.0,
+        "accepted_n": 56
+      },
+      {
+        "coverage": 0.64,
+        "selective_risk": 0.0,
+        "accepted_n": 64
+      },
+      {
+        "coverage": 0.72,
+        "selective_risk": 0.0,
+        "accepted_n": 72
+      },
+      {
+        "coverage": 0.8,
+        "selective_risk": 0.0,
+        "accepted_n": 80
+      },
+      {
+        "coverage": 0.81,
+        "selective_risk": 0.0,
+        "accepted_n": 81
+      }
+    ]
+  }
+}

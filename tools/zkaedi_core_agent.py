@@ -382,6 +382,23 @@ _SELF_AGENT_FILES = frozenset(
         "tests/test_pantognosis_portable_ci.py",
         "tests/test_alethinos_portable_ci.py",
         "tests/test_alethinos_omega.py",
+        "tools/apodeixis_v12/__init__.py",
+        "tools/apodeixis_v12/contracts.py",
+        "tools/apodeixis_v12/orthotes.py",
+        "tools/apodeixis_v12/mnemosyne.py",
+        "tools/apodeixis_v12/athanasia.py",
+        "tools/apodeixis_v12/autonomia.py",
+        "tools/apodeixis_v12/nemesis.py",
+        "tools/zkaedi_apodeixis_stage0.py",
+        "tools/zkaedi_apodeixis_championship.py",
+        "tools/zkaedi_apodeixis_observatory.py",
+        "tools/zkaedi_apodeixis_seal.py",
+        "tools/zkaedi_martyria_verify.py",
+        "tools/zkaedi_apodeixis_export.py",
+        "tools/APODEIXIS_INDEPENDENT_VERIFIER.py",
+        "tests/test_apodeixis_v12_contracts.py",
+        "tests/test_apodeixis_v12_portable_ci.py",
+        "tests/test_apodeixis_v12_omega.py",
     }
 )
 

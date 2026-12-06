@@ -1,0 +1,15 @@
+{
+  "protocol": "ZKAEDI-MNEMOSYNE-XII-AUTH-MEMORY",
+  "passed": true,
+  "dependency_axes_invalidated": 6,
+  "dependency_axes_total": 6,
+  "tampered_receipt_rejected": true,
+  "ttl_expiration_enforced": true,
+  "privacy_filter_blocked": true,
+  "concurrent_writes_total": 160,
+  "concurrent_write_errors": 0,
+  "crash_recovery_hit": true,
+  "compression_ratio": 3.183,
+  "lru_evictions": 144,
+  "heap_entries_bounded": 16
+}

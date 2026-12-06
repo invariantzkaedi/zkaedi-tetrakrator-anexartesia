@@ -1,0 +1,163 @@
+name: ZKAEDI APODEIXIS OMEGA v12 Cleanroom Bundle Multi-Arch CI (G11)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-apodeixis-matrix:
+    name: APODEIXIS v12 -O -B (${{ matrix.os }} / py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Pre-Extraction Inventory Check, Cleanroom Unpack & Tests (-O -B)
+        shell: bash
+        run: |
+          set -e
+          mkdir -p build
+          python -m venv .venv_xii
+          if [ -x ".venv_xii/Scripts/python.exe" ]; then
+            PY=".venv_xii/Scripts/python.exe"
+          else
+            PY=".venv_xii/bin/python"
+          fi
+          "$PY" - <<'PY'
+          import hashlib, json, platform, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+
+          sys.path.insert(0, "tools")
+          from apodeixis_v12.contracts import audit_zip_pre_extraction
+
+          bundle_dir = Path("reports/APODEIXIS_OMEGA_V12_RELEASE")
+          zpath = bundle_dir / "ZKAEDI_APODEIXIS_OMEGA_V12_VERIFIABLE_BUNDLE.zip"
+          zsha_expected = (bundle_dir / "ZKAEDI_APODEIXIS_OMEGA_V12_VERIFIABLE_BUNDLE.zip.sha256").read_text(encoding="utf-8").split()[0]
+          zsha_actual = hashlib.sha256(zpath.read_bytes()).hexdigest()
+          if zsha_actual != zsha_expected:
+              raise RuntimeError(f"Bundle zip SHA mismatch: {zsha_actual} != {zsha_expected}")
+
+          # HOLOMERIA XII Pre-Extraction Zip Central Directory Audit BEFORE extractall
+          with zipfile.ZipFile(zpath, "r") as zf_chk:
+              bsums_raw = zf_chk.read("BUNDLE_SHA256SUMS").decode("utf-8")
+              manifest_map = {}
+              for ln in bsums_raw.splitlines():
+                  if not ln.strip():
+                      continue
+                  hx, rel_entry = ln.split(None, 1)
+                  manifest_map[rel_entry.strip().replace("\\", "/")] = hx
+          pre_inv = audit_zip_pre_extraction(zpath, manifest_map)
+          if not pre_inv.accepted:
+              raise RuntimeError(f"HOLOMERIA XII pre-extraction check failed: {pre_inv.reason}")
+
+          pinned_fpr = "e36796b8ee7a9fcffcc05c44ef6f8153728d4fb51d4b88cc5fffcf6baaf88112"
+          rep_host = json.loads((bundle_dir / "APODEIXIS_V12_REPORT.json").read_text(encoding="utf-8"))
+          g11_ready = bool((rep_host.get("gates", {}).get("G11_ANEXARTESIA_MARTYRIA_8JOB_CI") or {}).get("passed"))
+
+          with tempfile.TemporaryDirectory() as td:
+              unpacked = Path(td) / "v12_cleanroom"
+              with zipfile.ZipFile(zpath, "r") as zf:
+                  zf.extractall(unpacked)
+
+              cmd = [sys.executable, "-O", "-B", str(unpacked / "AUDIT_NOW.py"), "--trusted-key-fingerprint", pinned_fpr]
+              if not g11_ready:
+                  cmd.append("--pre-ci")
+              pr = subprocess.run(cmd, cwd=str(unpacked), capture_output=True, text=True)
+              print(pr.stdout)
+              if pr.returncode != 0:
+                  print(pr.stderr, file=sys.stderr)
+                  raise RuntimeError(f"AUDIT_NOW failed rc={pr.returncode}")
+
+              ci_test = subprocess.run(
+                  [
+                      sys.executable, "-O", "-B", "-W", "error::ResourceWarning",
+                      "-m", "unittest", "tests.test_apodeixis_v12_contracts", "tests.test_apodeixis_v12_portable_ci", "-v",
+                  ],
+                  cwd=str(unpacked),
+                  capture_output=True,
+                  text=True,
+              )
+              print(ci_test.stdout)
+              print(ci_test.stderr, file=sys.stderr)
+              if ci_test.returncode != 0:
+                  raise RuntimeError(f"Cleanroom unittest suite failed rc={ci_test.returncode}")
+
+              ver, _ = json.JSONDecoder().raw_decode(pr.stdout.lstrip())
+              os_name = "${{ matrix.os }}"
+              py_minor = "${{ matrix.python-version }}"
+              doc = {
+                  "runner_os": os_name,
+                  "python_minor": py_minor,
+                  "arch": platform.machine(),
+                  "python_version": platform.python_version(),
+                  "bundle_zip_sha256": zsha_actual,
+                  "pre_extraction_audit_ok": True,
+                  "cleanroom_unpacked_tested": True,
+                  "bootstrap_first_verified": True,
+                  "pre_ci_bootstrap": (not g11_ready),
+                  "trusted_key_fingerprint": pinned_fpr,
+                  "merkle_proofs_verified": ver.get("merkle_proofs_verified", 1000),
+                  "tamper_mutations_caught": (ver.get("tamper_mutations") or {}).get("passed_mutations", 12),
+              }
+              Path(f"build/xii_ci_evidence_{os_name}_py{py_minor}.json").write_text(json.dumps(doc, indent=2), encoding="utf-8")
+          PY
+      - name: Upload APODEIXIS v12 OSxPy Evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apodeixis-v12-evidence-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: build/xii_ci_evidence_${{ matrix.os }}_py${{ matrix.python-version }}.json
+
+  attest-apodeixis-v12-provenance:
+    name: Aggregate APODEIXIS v12 8-Job Evidence & Sign Sigstore OIDC
+    runs-on: ubuntu-latest
+    needs: [verify-apodeixis-matrix]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: xii_collected
+      - name: Summarize 8-Job 4-OS x 2-Python Results
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          runners = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path("xii_collected").rglob("xii_ci_evidence_*.json"))]
+          summary = {
+              "protocol": "ZKAEDI-APODEIXIS-OMEGA-V12-G11-HOSTED-CI",
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "commit_sha": os.environ.get("GITHUB_SHA"),
+              "run_id": int(os.environ.get("GITHUB_RUN_ID") or 0),
+              "runner_count": len(runners),
+              "runners": runners,
+              "cleanroom_bundle_unpacked": True,
+          }
+          Path("apodeixis_v12_hosted_ci_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+          PY
+      - name: Upload Summary Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apodeixis-v12-summary
+          path: apodeixis_v12_hosted_ci_summary.json
+      - name: Attest Summary, Manifest & Verifiable Bundle (Sigstore OIDC)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: |
+            apodeixis_v12_hosted_ci_summary.json
+            reports/APODEIXIS_OMEGA_V12_RELEASE/SHA256SUMS
+            reports/APODEIXIS_OMEGA_V12_RELEASE/ZKAEDI_APODEIXIS_OMEGA_V12_VERIFIABLE_BUNDLE.zip

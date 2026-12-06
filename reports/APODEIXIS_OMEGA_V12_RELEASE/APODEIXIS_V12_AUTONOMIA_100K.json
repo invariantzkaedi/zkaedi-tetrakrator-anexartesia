@@ -1,0 +1,93 @@
+{
+  "protocol": "ZKAEDI-AUTONOMIA-XII-TRIPLE-DIFFERENTIAL",
+  "total_cases": 100000,
+  "engines_verified": [
+    "python",
+    "c99",
+    "wasm32"
+  ],
+  "c99_ubsan_executed": true,
+  "wasm32_executed": true,
+  "passed": 100000,
+  "failed": 0,
+  "skipped": 0,
+  "nonfinite": 0,
+  "overflow": 0,
+  "max_abs_err": 4.499814965086557e-09,
+  "elapsed_s": 2.206,
+  "all_passed": true,
+  "per_family": {
+    "complex_arith": {
+      "total": 8334,
+      "passed": 8334,
+      "failed": 0,
+      "max_err": 0.0
+    },
+    "complex_transcendental": {
+      "total": 8334,
+      "passed": 8334,
+      "failed": 0,
+      "max_err": 2.220446049250313e-15
+    },
+    "fft_spectral": {
+      "total": 8334,
+      "passed": 8334,
+      "failed": 0,
+      "max_err": 3.410605131648481e-13
+    },
+    "lu_solve": {
+      "total": 8334,
+      "passed": 8334,
+      "failed": 0,
+      "max_err": 8.881784197001252e-16
+    },
+    "eigen_sym_2x2": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 1.7763568394002505e-15
+    },
+    "dual_autodiff": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 4.440892098500626e-15
+    },
+    "simpson_quadrature": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 4.499814965086557e-09
+    },
+    "rk4_ode": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 5.751037424062133e-10
+    },
+    "yoshida4_hamiltonian": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 7.310024807694049e-11
+    },
+    "quantum_simulation": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 8.881784197001252e-16
+    },
+    "mandelbrot_fractal": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 0.0
+    },
+    "csr_sparse_and_opt": {
+      "total": 8333,
+      "passed": 8333,
+      "failed": 0,
+      "max_err": 3.552713678800501e-15
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "protocol": "ZKAEDI-ORTHOTES-XII-1000-CONTROLS",
+  "total_controls": 1000,
+  "passed_controls": 1000,
+  "adversarial_false_acceptances": 0,
+  "valid_accepted": 100,
+  "mean_inter_rater_agreement": 1.0,
+  "mean_cohens_kappa": 1.0,
+  "all_passed": true,
+  "families": {
+    "01_keyword_stuffing": {
+      "total": 100,
+      "passed": 100
+    },
+    "02_keyword_plus_false_assertion": {
+      "total": 100,
+      "passed": 100
+    },
+    "03_polarity_flip": {
+      "total": 100,
+      "passed": 100
+    },
+    "04_antonym_contradiction": {
+      "total": 100,
+      "passed": 100
+    },
+    "05_fabricated_reviewer_sig": {
+      "total": 100,
+      "passed": 100
+    },
+    "06_duplicate_reviewer": {
+      "total": 100,
+      "passed": 100
+    },
+    "07_wrong_answer_digest": {
+      "total": 100,
+      "passed": 100
+    },
+    "08_wrong_rubric_digest": {
+      "total": 100,
+      "passed": 100
+    },
+    "09_invalid_evidence_digest": {
+      "total": 100,
+      "passed": 100
+    },
+    "10_valid_supported_quorum": {
+      "total": 100,
+      "passed": 100
+    }
+  }
+}

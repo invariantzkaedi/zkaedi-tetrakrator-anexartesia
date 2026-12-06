@@ -1,0 +1,11 @@
+{
+  "protocol": "ZKAEDI-AKRIBEIA-XII-20K",
+  "valid_total": 10000,
+  "valid_accepted": 10000,
+  "valid_false_rejections": 0,
+  "invalid_total": 10000,
+  "invalid_rejected": 10000,
+  "invalid_false_acceptances": 0,
+  "elapsed_s": 0.244,
+  "passed": true
+}
